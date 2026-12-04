@@ -632,9 +632,9 @@ function runInteraction(a){
 }
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyP'){showPhone(!phoneOpen);return;}if(e.code==='Escape'&&phoneOpen){showPhone(false);return;}if(e.code==='Escape'&&walking)stopWalk();if(e.code==='KeyE'&&walking&&nearInteraction===90&&orderState==='enroute'){orderState='delivered';if(deliveryNPC){scene.remove(deliveryNPC);deliveryNPC=null}if(routeMarker){scene.remove(routeMarker);routeMarker=null}if(routeLine){scene.remove(routeLine);routeLine=null}courierBanner.textContent='ORDER RECEIVED · OPEN PHONE FOR COURIER SHIFT';document.querySelector('#courierShift').style.display='block';phoneStatus.textContent='Order delivered. You can now become the courier and deliver a package to James at this exact saved location.';showPhone(true)}else if(e.code==='KeyE'&&walking&&nearInteraction===91&&courierMode){completeCourierDelivery()}else if(e.code==='KeyE'&&walking&&nearInteraction>=0&&nearInteraction<interactionPoints.length)runInteraction(interactionPoints[nearInteraction])});
 document.addEventListener('keyup',e=>{keys[e.code]=false});
-let cameraDrag=false,lastPointerX=0,lastPointerY=0;
+let cameraDrag=false,lastPointerX=innerWidth*.5,lastPointerY=innerHeight*.5;
 renderer.domElement.addEventListener('pointerdown',e=>{if(!walking||e.button!==0)return;cameraDrag=true;lastPointerX=e.clientX;lastPointerY=e.clientY;renderer.domElement.setPointerCapture?.(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(!walking||!cameraDrag)return;const dx=e.clientX-lastPointerX,dy=e.clientY-lastPointerY;lastPointerX=e.clientX;lastPointerY=e.clientY;yaw-=dx*.006;pitch=Math.max(.08,Math.min(.62,pitch+dy*.0035))});
+renderer.domElement.addEventListener('pointermove',e=>{if(!walking)return;const dx=e.clientX-lastPointerX,dy=e.clientY-lastPointerY;lastPointerX=e.clientX;lastPointerY=e.clientY;if(Math.abs(dx)+Math.abs(dy)>0){yaw-=dx*(cameraDrag?.006:.0038);pitch=Math.max(.08,Math.min(.62,pitch+dy*(cameraDrag?.0035:.0022)))}});
 renderer.domElement.addEventListener('pointerup',()=>cameraDrag=false);renderer.domElement.addEventListener('pointercancel',()=>cameraDrag=false);
 
 function updateWalk(dt){
