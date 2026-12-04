@@ -198,20 +198,49 @@ const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();renderer.domElement.ad
 
 document.querySelector('#closeInfo').onclick=()=>document.querySelector('#info').style.display='none';
 
-// First-person street exploration: click the button, then use WASD + mouse.
-let walking=false,yaw=0,pitch=0;
+// Third-person exploration and Civic Link story interactions.
+let walking=false,yaw=0,pitch=.22;
 const keys={};
 const exploreBtn=document.querySelector('#exploreBtn');
 const walkHelp=document.querySelector('#walkHelp');
-function enterWalk(){walking=true;document.body.classList.add('walking');walkHelp.style.display='block';exploreBtn.textContent='EXIT STREET VIEW';controls.enabled=false;camera.position.set(-18,1.75,18);yaw=Math.PI*.15;pitch=-.05;renderer.domElement.requestPointerLock?.()}
-function stopWalk(){walking=false;document.body.classList.remove('walking');walkHelp.style.display='none';exploreBtn.textContent='ENTER THE CITY ↗';controls.enabled=true;if(document.pointerLockElement)document.exitPointerLock?.()}
+walkHelp.innerHTML='W A S D · MOVE<br>MOUSE · ROTATE CAMERA<br>E · INTERACT<br>ESC · EXIT';
+exploreBtn.textContent='EXPLORE AS JAMES ↗';
+const avatar=new THREE.Group();scene.add(avatar);
+const skin=mat(0x987a68),jacket=mat(0x35464b),trousers=mat(0x202b30),shoe=mat(0x161d21);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.62,4,8),jacket);torso.position.y=1.22;avatar.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.23,12,10),skin);head.position.y=1.92;avatar.add(head);
+const legL=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.55,3,6),trousers);legL.position.set(-.15,.48,0);avatar.add(legL);
+const legR=legL.clone();legR.position.x=.15;avatar.add(legR);
+const interactionPoints=[
+ {p:new THREE.Vector3(-28,0,-17),title:'HOME · CIVIC NODE ACCESS',text:'James Bond returns to his apartment. The entrance reader recognises his Civic Node. His home access is convenient, but the building is part of the national Civic Grid.'},
+ {p:new THREE.Vector3(-28,0,31),title:'DELIVERY · TEMPORARY ADDRESS M06F9',text:'A courier receives temporary code M06F9. The delivery service sees only the current drop-off location required for this order, not James Bond’s permanent identity JB007 or his personal history.'},
+ {p:new THREE.Vector3(28,0,-24),title:'CIVIC REGISTRATION · IDENTITY ENROLMENT',text:'The registration centre issues and services the mandatory Civic Node. Citizens are connected to the system as a condition of participating in everyday public infrastructure.'},
+ {p:new THREE.Vector3(31,0,3),title:'CIVIC OPERATIONS · AUTHORISED ACCESS',text:'An authorised officer requests identity and location data for a defined case. The request is logged. The same central capability creates the risk of state surveillance and abuse.'},
+ {p:new THREE.Vector3(31,0,34),title:'WELFARE SEARCH · HELP WITHOUT DISCLOSURE',text:'A family member reports concern for someone’s safety. Authorities can conduct an approved welfare search, but finding a person does not automatically disclose their precise location to the complainant.'}
+];
+const prompt=document.createElement('div');prompt.id='interactionPrompt';prompt.style.cssText="position:fixed;z-index:6;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(20,29,34,.96);border:1px solid rgba(224,234,232,.3);padding:12px 18px;color:#f0f2ed;font:10px 'IBM Plex Mono';letter-spacing:.1em;display:none;max-width:90vw;text-align:center";document.body.appendChild(prompt);
+let nearInteraction=-1;
+function enterWalk(){walking=true;document.body.classList.add('walking');walkHelp.style.display='block';exploreBtn.textContent='EXIT EXPLORATION';controls.enabled=false;avatar.position.set(-18,0,18);yaw=Math.PI*.15;pitch=.22;camera.position.set(-18,7,30);renderer.domElement.requestPointerLock?.()}
+function stopWalk(){walking=false;document.body.classList.remove('walking');walkHelp.style.display='none';prompt.style.display='none';exploreBtn.textContent='EXPLORE AS JAMES ↗';controls.enabled=true;if(document.pointerLockElement)document.exitPointerLock?.()}
 exploreBtn.addEventListener('click',()=>walking?stopWalk():enterWalk());
 document.addEventListener('pointerlockchange',()=>{if(walking&&document.pointerLockElement!==renderer.domElement)stopWalk()});
-document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'&&walking)stopWalk()});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'&&walking)stopWalk();if(e.code==='KeyE'&&walking&&nearInteraction>=0){const a=interactionPoints[nearInteraction];document.querySelector('#infoType').textContent='DAY IN THE LIFE · 2030';document.querySelector('#infoTitle').textContent=a.title;document.querySelector('#infoText').textContent=a.text;document.querySelector('#info').style.display='block'}});
 document.addEventListener('keyup',e=>{keys[e.code]=false});
-document.addEventListener('mousemove',e=>{if(!walking||document.pointerLockElement!==renderer.domElement)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.15,Math.min(1.15,pitch))});
-function updateWalk(dt){if(!walking)return;const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),st=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,st)||1,speed=keys.ShiftLeft?18:12;camera.position.x=Math.max(-92,Math.min(92,camera.position.x+((Math.sin(yaw)*f+Math.cos(yaw)*st)*speed*dt/len)));camera.position.z=Math.max(-92,Math.min(92,camera.position.z+((-Math.cos(yaw)*f+Math.sin(yaw)*st)*speed*dt/len)));camera.position.y=1.75;camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}
-
+document.addEventListener('mousemove',e=>{if(!walking||document.pointerLockElement!==renderer.domElement)return;yaw-=e.movementX*.0022;pitch=Math.max(.08,Math.min(.62,pitch+e.movementY*.0012))});
+function updateWalk(dt){
+ if(!walking)return;
+ const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),st=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,st)||1,speed=keys.ShiftLeft?11:7;
+ avatar.position.x=Math.max(-92,Math.min(92,avatar.position.x+((Math.sin(yaw)*f+Math.cos(yaw)*st)*speed*dt/len)));
+ avatar.position.z=Math.max(-92,Math.min(92,avatar.position.z+((-Math.cos(yaw)*f+Math.sin(yaw)*st)*speed*dt/len)));
+ if(f||st)avatar.rotation.y=yaw;
+ const target=new THREE.Vector3(avatar.position.x,1.45,avatar.position.z);
+ const behind=new THREE.Vector3(Math.sin(yaw)*9,4.1,Math.cos(yaw)*9);
+ camera.position.lerp(target.clone().add(behind),Math.min(1,dt*5));
+ camera.lookAt(target.clone().add(new THREE.Vector3(0,pitch*3,0)));
+ nearInteraction=-1;let nearest=999;
+ interactionPoints.forEach((a,i)=>{const d=avatar.position.distanceTo(a.p);if(d<nearest){nearest=d;nearInteraction=i}});
+ if(nearest<8){prompt.style.display='block';prompt.textContent='E  /  '+interactionPoints[nearInteraction].title}else{prompt.style.display='none';nearInteraction=-1}
+}
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
 setTimeout(()=>{document.querySelector('#loading').style.opacity=0;setTimeout(()=>document.querySelector('#loading').remove(),650)},700);
 let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;if(walking)updateWalk(dt);else controls.update();renderer.render(scene,camera)}animate();
