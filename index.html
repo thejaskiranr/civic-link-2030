@@ -77,7 +77,30 @@ function roadMark(x,z,rot=0){const m=new THREE.Mesh(new THREE.BoxGeometry(1.4,.0
 for(let i=-8;i<=8;i++)if(i%2===0){roadMark(i*2.2,0);roadMark(0,i*2.2,Math.PI/2)}
 // street furniture + small cars
 for(let i=0;i<9;i++){const x=-40+i*10;const car=new THREE.Group();scene.add(car);const body=new THREE.Mesh(new THREE.BoxGeometry(3.8,.85,1.8),i%2?dark:amber);body.position.set(x,.65,7);car.add(body);const roof=new THREE.Mesh(new THREE.BoxGeometry(2,.7,1.55),glass);roof.position.set(x,1.35,7);car.add(roof);for(const wx of [x-1.2,x+1.2])for(const wz of [6.1,7.9]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.18,12),dark);wh.rotation.z=Math.PI/2;wh.position.set(wx,.38,wz);car.add(wh)}}
-const zones={
+
+// PHASE 2 / URBAN FABRIC: pedestrian realm, civic plaza, lighting and human scale.
+const paving=mat(0x899397),pavingDark=mat(0x65747a),metal=mat(0x26343a,.42,.72),warmGlass=mat(0x9eb2b1,.2,.28),foliage=mat(0x526b5e);
+function slab(x,z,w,d,y=.035,m=paving){const o=new THREE.Mesh(new THREE.BoxGeometry(w,.07,d),m);o.position.set(x,y,z);o.receiveShadow=true;scene.add(o);return o}
+function streetLamp(x,z){const g=new THREE.Group();scene.add(g);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.11,5.2,8),metal);pole.position.set(x,2.6,z);g.add(pole);const arm=new THREE.Mesh(new THREE.BoxGeometry(1.1,.08,.08),metal);arm.position.set(x+.45,5.05,z);g.add(arm);const head=new THREE.Mesh(new THREE.BoxGeometry(.48,.12,.28),mat(0xd8c7a2,.35,.2));head.position.set(x+.88,4.98,z);g.add(head)}
+function bench(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);const seat=new THREE.Mesh(new THREE.BoxGeometry(2,.12,.48),mat(0x39484b));seat.position.y=.55;g.add(seat);for(const dx of [-.75,.75]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.35),metal);leg.position.set(dx,.27,0);g.add(leg)}}
+function person(x,z,coat=0x35464a){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.22,.72,3,6),mat(coat));body.position.y=.78;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.17,8,6),mat(0x9c806d));head.position.y=1.35;g.add(head);const legmat=mat(0x293237);for(const dx of [-.12,.12]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.14),legmat);leg.position.set(dx,.28,0);g.add(leg)}}
+function facadeRibs(x,z,w,d,h,front=true){for(let i=0;i<=Math.floor(w/2.8);i++){const xx=x-w/2+i*2.8;const rib=new THREE.Mesh(new THREE.BoxGeometry(.12,h,.18),metal);rib.position.set(xx,h/2,z+d/2+.12);scene.add(rib)}}
+function plaza(x,z,w,d){slab(x,z,w,d,.02,pavingDark);for(let i=0;i<Math.floor(w/2);i++)for(let j=0;j<Math.floor(d/2);j++){const tile=new THREE.Mesh(new THREE.BoxGeometry(1.88,.035,1.88),((i+j)%2? paving:pavingDark));tile.position.set(x-w/2+1+i*2,.075,z-d/2+1+j*2);scene.add(tile)}}
+// A legible civic forecourt anchors the public-service district.
+plaza(28,-11,30,12);
+slab(28,-11,7,1.2,.12,metal); // linear wayfinding strip
+for(let i=0;i<5;i++){streetLamp(13+i*7,-3);streetLamp(13+i*7,-19)}
+for(let i=0;i<4;i++){bench(17+i*7,-7,0);bench(17+i*7,-15,Math.PI)}
+// Continuous pedestrian edges along the two principal streets.
+for(let i=-9;i<=9;i++){slab(i*5.2,8.1,4.7,2.4,.02,paving);slab(i*5.2,-8.1,4.7,2.4,.02,paving);slab(8.1,i*5.2,2.4,4.7,.02,paving);slab(-8.1,i*5.2,2.4,4.7,.02,paving)}
+// Bus shelter and public information pylons.
+const shelter=new THREE.Group();shelter.position.set(-8,0,13);scene.add(shelter);
+for(const x of [-2,2]){const post=new THREE.Mesh(new THREE.BoxGeometry(.12,2.5,.12),metal);post.position.set(x,1.25,0);shelter.add(post)}
+const canopy=new THREE.Mesh(new THREE.BoxGeometry(4.5,.16,1.7),dark);canopy.position.set(0,2.55,0);shelter.add(canopy);
+const screen=new THREE.Mesh(new THREE.BoxGeometry(.9,1.35,.08),warmGlass);screen.position.set(-1.35,1.25,-.65);shelter.add(screen);
+for(let i=0;i<7;i++){person(-34+i*3.3,10+(i%2)*1.3,i%2?0x4a5b5d:0x8a6555)}
+person(22,-5,0x3d5155);person(35,-5,0x8a6555);person(-16,14,0x596a62);person(2,15,0x4a515b);
+\nconst zones={
 overview:{code:'WORLD / OVERVIEW',title:'A city that can find anyone.',desc:'Explore a society connected through a national identity and public-safety infrastructure. The promise is seamless access. The cost is the possibility of permanent traceability.',infra:'Civic Grid',access:'Human Address',target:[0,0,0],pos:[58,62,78]},
 residential:{code:'DISTRICT 01 / LIVING',title:'Home is connected.',desc:'James Bond’s apartment is part of a city-wide identity network. Doors, deliveries and essential services can recognise a resident without exposing their permanent identity to every service.',infra:'Civic Node',access:'JB007',target:[-34,5,-17],pos:[-12,30,35]},
 commercial:{code:'DISTRICT 02 / EXCHANGE',title:'Services see a temporary identity.',desc:'A shop or courier receives a one-time interaction code such as M06F9. The business can complete the transaction without seeing the citizen’s protected permanent identity.',infra:'Service terminals',access:'M06F9',target:[-28,3,26],pos:[-4,30,60]},
