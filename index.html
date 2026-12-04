@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIVIC LINK 2030 | World Explorer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#202622;--paper:#e9e8df;--muted:#777d73;--line:rgba(32,38,34,.18);--accent:#a5ad86}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#d9d9ce;color:var(--ink);font-family:Manrope,Arial,sans-serif}canvas{display:block}
+#viewport{position:fixed;inset:0}
+.topbar{position:fixed;z-index:3;left:28px;right:28px;top:22px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.brand,.status,.panel,.bottom{pointer-events:auto}.eyebrow{font:11px 'DM Mono';letter-spacing:.16em;text-transform:uppercase;color:#62695f}.brand h1{font-size:20px;letter-spacing:.12em;margin:6px 0 0;font-weight:800}.brand p{font:10px 'DM Mono';letter-spacing:.1em;margin:5px 0;color:#697067}
+.status{background:rgba(239,238,228,.78);backdrop-filter:blur(12px);border:1px solid var(--line);padding:10px 14px;font:10px 'DM Mono';letter-spacing:.12em;text-transform:uppercase}
+.status b{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7e8d68;margin-right:8px}
+.panel{position:fixed;z-index:3;top:112px;left:28px;width:270px;background:rgba(239,238,228,.88);backdrop-filter:blur(14px);border:1px solid var(--line);padding:18px}
+.panel .kicker{font:10px 'DM Mono';letter-spacing:.15em;color:#72796e;text-transform:uppercase}.panel h2{font-size:24px;line-height:1.08;margin:10px 0 9px;letter-spacing:-.04em}.panel p{font-size:12px;line-height:1.65;color:#62695f;margin:0 0 16px}
+.readout{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.readout span{display:block;font:9px 'DM Mono';letter-spacing:.1em;color:#777d73;text-transform:uppercase}.readout strong{display:block;font-size:12px;margin-top:4px;font-weight:600}
+.bottom{position:fixed;z-index:3;bottom:22px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:end;gap:16px}
+.districts{display:flex;gap:6px;flex-wrap:wrap}.districts button,.action{border:1px solid var(--line);background:rgba(239,238,228,.86);color:var(--ink);padding:11px 13px;font:10px 'DM Mono';letter-spacing:.06em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(10px)}.districts button:hover,.districts button.active,.action:hover{background:#29312b;color:#f0efe6;border-color:#29312b}
+.hint{font:10px 'DM Mono';letter-spacing:.08em;color:#4e574e;text-align:right;line-height:1.7}
+#info{position:fixed;z-index:4;right:28px;top:112px;width:250px;background:rgba(239,238,228,.92);border:1px solid var(--line);padding:17px;display:none;backdrop-filter:blur(14px)}
+#info .close{float:right;border:0;background:none;font-size:18px;cursor:pointer}#info h3{font-size:17px;margin:9px 0}#info p{font-size:12px;line-height:1.6;color:#62695f}
+#loading{position:fixed;inset:0;z-index:10;background:#e9e8df;display:grid;place-items:center;font:11px 'DM Mono';letter-spacing:.2em;text-transform:uppercase;transition:opacity .6s}
+@media(max-width:700px){.topbar{left:14px;right:14px;top:14px}.panel{left:14px;top:94px;width:220px;padding:14px}.panel h2{font-size:20px}.bottom{left:14px;right:14px;bottom:14px;display:block}.districts{max-width:100%;gap:4px}.districts button{padding:9px;font-size:9px}.hint{display:none}.status{font-size:9px;padding:8px}.brand h1{font-size:16px}#info{right:14px;top:auto;bottom:100px;width:220px}}
+</style>
+</head>
+<body>
+<div id="loading">CIVIC LINK 2030 · INITIALISING WORLD</div><div id="viewport"></div>
+<header class="topbar"><div class="brand"><div class="eyebrow">A speculative world · 2030</div><h1>CIVIC LINK <span style="font-weight:400">/</span> WORLD EXPLORER</h1><p>NIFT M.DES · SMART TOOLS FOR DESIGN</p></div><div class="status"><b></b>GRID CONNECTED&nbsp; / &nbsp;2030.06.18</div></header>
+<aside class="panel"><div class="kicker" id="districtCode">WORLD / OVERVIEW</div><h2 id="districtTitle">A city that can find anyone.</h2><p id="districtDesc">Explore a society connected through a national identity and public-safety infrastructure. The promise is seamless access. The cost is the possibility of permanent traceability.</p><div class="readout"><div><span>Infrastructure</span><strong id="infra">Civic Grid</strong></div><div><span>Access model</span><strong id="access">Human Address</strong></div></div></aside>
+<aside id="info"><button class="close" id="closeInfo">×</button><div class="kicker" id="infoType">SYSTEM OBJECT</div><h3 id="infoTitle">Civic Node</h3><p id="infoText">A subdermal identity module connected to Civic Link.</p></aside>
+<nav class="bottom"><div class="districts" id="districts"><button class="active" data-zone="overview">Overview</button><button data-zone="residential">Residential</button><button data-zone="commercial">Commercial</button><button data-zone="civic">Civic Centre</button><button data-zone="operations">Operations</button><button data-zone="emergency">Emergency</button></div><div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM<br>SELECT A BUILDING TO INSPECT</div></nav>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/controls/OrbitControls.js';
+const mount=document.querySelector('#viewport');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xd9d9ce);scene.fog=new THREE.Fog(0xd9d9ce,85,210);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,500);camera.position.set(58,62,78);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;mount.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.maxPolarAngle=Math.PI*.48;controls.minDistance=22;controls.maxDistance=145;controls.target.set(0,0,0);
+scene.add(new THREE.HemisphereLight(0xf4f1e5,0x7b8074,2.0));const sun=new THREE.DirectionalLight(0xffedcf,3.1);sun.position.set(-45,75,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;scene.add(sun);
+const mat=(c,r=.82,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const ground= new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0xc7c8bb));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(200,50,0x9b9d8f,0xb2b4a8);grid.position.y=-.08;grid.material.transparent=true;grid.material.opacity=.24;scene.add(grid);
+const roadMat=mat(0x777d76),walkMat=mat(0xb5b7aa),concrete=mat(0xbabbb0),light=mat(0xd9d8ca),dark=mat(0x454d47),glass=new THREE.MeshStandardMaterial({color:0x899995,roughness:.25,metalness:.2,transparent:true,opacity:.58}),olive=mat(0x858d70),amber=mat(0xb58a55);
+const clickable=[];
+function box(parent,x,y,z,w,h,d,material,name,desc,type='BUILDING'){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;o.userData={name,desc,type};parent.add(o);if(name)clickable.push(o);return o}
+function road(x,z,w,d){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat);o.rotation.x=-Math.PI/2;o.position.set(x,.005,z);scene.add(o);const line=new THREE.Mesh(new THREE.PlaneGeometry(w,.12),mat(0xd5d1bd));line.rotation.x=-Math.PI/2;line.position.set(x,.018,z);scene.add(line)}
+road(0,0,210,13);road(0,0,13,210);
+function tower(x,z,w,d,h,material,opts={}){const g=new THREE.Group();scene.add(g);box(g,x,0,z,w,h,d,material,opts.name,opts.desc);const floors=Math.max(2,Math.floor(h/3.4));for(let i=0;i<floors;i++){const y=i*3.25+1.2;for(let side=-1;side<=1;side++){box(g,x+side*w*.27,y,z+d/2+.012,w*.16,.95,.035,glass);box(g,x+side*w*.27,y,z-d/2-.012,w*.16,.95,.035,glass)}}
+if(opts.roof){box(g,x,h,z,w*.42,1.3,d*.42,dark)}return g}
+function pavilion(x,z,w,d,h,name,desc,material=concrete){const g=new THREE.Group();scene.add(g);box(g,x,0,z,w,h,d,material,name,desc);box(g,x,h,z,w+.5,.3,d+.5,olive);return g}
+function trees(){const trunk=mat(0x756c5b),canopy=mat(0x78836d);for(let i=0;i<55;i++){let x=(Math.random()-.5)*150,z=(Math.random()-.5)*150;if(Math.abs(x)<13||Math.abs(z)<13)continue;const t=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,2.1,6),trunk);t.position.set(x,1,z);scene.add(t);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1+Math.random()*.7,1),canopy);c.position.set(x,2.8,z);c.scale.y=1.2;c.castShadow=true;scene.add(c)}}
+trees();
+tower(-28,-25,12,13,18,light,{name:'Residential Apartments',desc:'James Bond lives here. Civic Node access is embedded into daily routines, from the building entrance to deliveries.'});
+tower(-44,-5,9,11,11,concrete,{name:'Neighbourhood Housing',desc:'Connected residential blocks combine conventional domestic life with mandatory Civic Link infrastructure.'});
+pavilion(28,-24,19,15,7,'Civic Registration Centre','A public-facing centre for identity enrolment, Civic Node support and access services.',light);
+tower(31,3,17,15,25,dark,{name:'Civic Operations Centre',desc:'The command environment coordinating identity services, infrastructure status and authorised access.',roof:true});
+pavilion(-28,26,18,13,6,'Commercial Market Hall','Retail, food and service businesses use temporary Human Address interaction codes.',concrete);
+tower(-2,35,12,12,13,light,{name:'Mobility Exchange','A connected transport interchange where Civic Grid services coordinate public movement.'});
+pavilion(31,34,17,13,6,'Emergency & Investigation Centre','Emergency response and investigations use controlled, legally authorised access to protected identity records.',light);
+tower(5,-32,8,9,31,olive,{name:'Civic Grid Relay','A visible relay structure representing the infrastructure that connects Civic Nodes to the national network.',roof:true});
+function roadMark(x,z,rot=0){const m=new THREE.Mesh(new THREE.BoxGeometry(1.4,.025,.12),light);m.position.set(x,.04,z);m.rotation.y=rot;scene.add(m)}
+for(let i=-8;i<=8;i++)if(i%2===0){roadMark(i*2.2,0);roadMark(0,i*2.2,Math.PI/2)}
+// street furniture + small cars
+for(let i=0;i<9;i++){const x=-40+i*10;const car=new THREE.Group();scene.add(car);const body=new THREE.Mesh(new THREE.BoxGeometry(3.8,.85,1.8),i%2?dark:amber);body.position.set(x,.65,7);car.add(body);const roof=new THREE.Mesh(new THREE.BoxGeometry(2,.7,1.55),glass);roof.position.set(x,1.35,7);car.add(roof);for(const wx of [x-1.2,x+1.2])for(const wz of [6.1,7.9]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.18,12),dark);wh.rotation.z=Math.PI/2;wh.position.set(wx,.38,wz);car.add(wh)}}
+const zones={
+overview:{code:'WORLD / OVERVIEW',title:'A city that can find anyone.',desc:'Explore a society connected through a national identity and public-safety infrastructure. The promise is seamless access. The cost is the possibility of permanent traceability.',infra:'Civic Grid',access:'Human Address',target:[0,0,0],pos:[58,62,78]},
+residential:{code:'DISTRICT 01 / LIVING',title:'Home is connected.',desc:'James Bond’s apartment is part of a city-wide identity network. Doors, deliveries and essential services can recognise a resident without exposing their permanent identity to every service.',infra:'Civic Node',access:'JB007',target:[-34,5,-17],pos:[-12,30,35]},
+commercial:{code:'DISTRICT 02 / EXCHANGE',title:'Services see a temporary identity.',desc:'A shop or courier receives a one-time interaction code such as M06F9. The business can complete the transaction without seeing the citizen’s protected permanent identity.',infra:'Service terminals',access:'M06F9',target:[-28,3,26],pos:[-4,30,60]},
+civic:{code:'DISTRICT 03 / PUBLIC SERVICE',title:'Identity becomes infrastructure.',desc:'The Civic Registration Centre enrols residents and provides support for the mandatory Civic Node programme. Access is designed as a public service, but participation is not optional.',infra:'Civic Link',access:'Registration',target:[28,3,-24],pos:[58,35,20]},
+operations:{code:'DISTRICT 04 / CONTROL',title:'The system has a centre.',desc:'Civic Operations coordinates the network. Its authority creates the central contradiction of this future: a system designed to help can also make citizens traceable.',infra:'Civic Grid',access:'Authorised access',target:[31,8,3],pos:[67,45,48]},
+emergency:{code:'DISTRICT 05 / RESPONSE',title:'Finding someone can save them.',desc:'Emergency teams can request protected identity and location information through an authorised process. A code is a lead, not proof of guilt. Access must be scoped and accountable.',infra:'Emergency services',access:'Legal authorisation',target:[31,3,34],pos:[69,38,75]}
+};
+function setZone(id){const z=zones[id];document.querySelectorAll('.districts button').forEach(b=>b.classList.toggle('active',b.dataset.zone===id));for(const [k,v] of Object.entries({districtCode:z.code,districtTitle:z.title,districtDesc:z.desc,infra:z.infra,access:z.access}))document.getElementById(k).textContent=v;controls.target.set(...z.target);camera.position.set(...z.pos)}
+document.querySelectorAll('.districts button').forEach(b=>b.addEventListener('click',()=>setZone(b.dataset.zone)));
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();renderer.domElement.addEventListener('pointerdown',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(clickable,false)[0];if(hit){const d=hit.object.userData;document.querySelector('#infoType').textContent=d.type;document.querySelector('#infoTitle').textContent=d.name;document.querySelector('#infoText').textContent=d.desc;document.querySelector('#info').style.display='block'}});
+document.querySelector('#closeInfo').onclick=()=>document.querySelector('#info').style.display='none';
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
+setTimeout(()=>{document.querySelector('#loading').style.opacity=0;setTimeout(()=>document.querySelector('#loading').remove(),650)},700);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script></body></html>
