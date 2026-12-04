@@ -447,6 +447,7 @@ for(const x of [-4,0,4])box(transitCanopy,x,1.45,0,.12,2.9,.12,metal);
 box(transitCanopy,-2,1.25,1.35,3.3,1.9,.08,deepGlass);box(transitCanopy,2,1.25,1.35,3.3,1.9,.08,deepGlass);
 box(transitCanopy,0,.22,0,8.8,.18,3,concrete);
 function detailedCitizen(x,z,coatColor=0x46565a,heading=0){
+  if(npcPrototype){const actor=SkeletonUtils.clone(npcPrototype);actor.position.set(x,0,z);actor.rotation.y=heading;actor.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(actor);return actor}
   const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=heading;scene.add(g);
   const coat=mat(coatColor,.86),pants=mat(0x30383a,.92),skinTone=mat(0x987b69,.9),hair=mat(0x242b2b,.94),sole=mat(0x202629,.9),trim=mat(0xc0b9a6,.82);
   const torsoMesh=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.66,5,12),coat);torsoMesh.position.y=1.18;torsoMesh.scale.set(1.08,1,.72);g.add(torsoMesh);
