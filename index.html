@@ -60,9 +60,57 @@ const clickable=[];
 function box(parent,x,y,z,w,h,d,material,name,desc,type='BUILDING'){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;o.userData={name,desc,type};parent.add(o);if(name)clickable.push(o);return o}
 function road(x,z,w,d){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat);o.rotation.x=-Math.PI/2;o.position.set(x,.005,z);scene.add(o);const line=new THREE.Mesh(new THREE.PlaneGeometry(w,.12),mat(0xd5d1bd));line.rotation.x=-Math.PI/2;line.position.set(x,.018,z);scene.add(line)}
 road(0,0,210,13);road(0,0,13,210);
-function tower(x,z,w,d,h,material,opts={}){const g=new THREE.Group();scene.add(g);box(g,x,0,z,w,h,d,material,opts.name,opts.desc);const floors=Math.max(2,Math.floor(h/3.4));for(let i=0;i<floors;i++){const y=i*3.25+1.2;for(let side=-1;side<=1;side++){box(g,x+side*w*.27,y,z+d/2+.012,w*.16,.95,.035,glass);box(g,x+side*w*.27,y,z-d/2-.012,w*.16,.95,.035,glass)}}
-if(opts.roof){box(g,x,h,z,w*.42,1.3,d*.42,dark)}return g}
-function pavilion(x,z,w,d,h,name,desc,material=concrete){const g=new THREE.Group();scene.add(g);box(g,x,0,z,w,h,d,material,name,desc);box(g,x,h,z,w+.5,.3,d+.5,olive);return g}
+function tower(x,z,w,d,h,material,opts={}){
+ const g=new THREE.Group();scene.add(g);
+ // Main mass and recessed ground-floor plinth.
+ box(g,x,0,z,w,h,d,material,opts.name,opts.desc);
+ box(g,x,.05,z,w+.7,.55,d+.7,dark);
+ const floors=Math.max(2,Math.floor(h/3.4));
+ for(let i=0;i<floors;i++){
+  const y=i*3.25+1.25;
+  // Deep-set ribbon glazing, expressed as individual bays.
+  const bays=Math.max(2,Math.floor(w/2.5));
+  for(let b=0;b<bays;b++){
+   const xx=x-w/2+(b+.5)*w/bays;
+   box(g,xx,y,z+d/2+.025,w/bays*.66,1.18,.055,glass);
+   box(g,xx,y,z-d/2-.025,w/bays*.66,1.18,.055,glass);
+   box(g,xx,y-.68,z+d/2+.09,.07,1.55,.12,metal);
+  }
+  // Strong horizontal slab edges create a readable floor rhythm.
+  const band=new THREE.Mesh(new THREE.BoxGeometry(w+.16,.12,d+.16),metal);
+  band.position.set(x,y-1.02,z);g.add(band);
+ }
+ // Vertical fins and a clearly articulated entrance.
+ for(let side=-1;side<=1;side+=2){
+  const fin=new THREE.Mesh(new THREE.BoxGeometry(.22,h,d+.35),dark);
+  fin.position.set(x+side*(w/2+.12),h/2,z);g.add(fin);
+ }
+ box(g,x,.15,z+d/2+.24,Math.min(3.2,w*.42),2.6,.42,dark);
+ box(g,x,.15,z+d/2+.48,Math.min(2.2,w*.3),2.15,.05,warmGlass);
+ // Roof plant / mechanical enclosure.
+ box(g,x,h,z,w*.48,.85,d*.48,dark);
+ if(opts.roof){box(g,x,h+.85,z,w*.25,.45,d*.25,metal)}
+ return g
+}
+function pavilion(x,z,w,d,h,name,desc,material=concrete){
+ const g=new THREE.Group();scene.add(g);
+ box(g,x,0,z,w,h,d,material,name,desc);
+ // Recessed glazed public frontage, structural colonnade and deep canopy.
+ box(g,x,.1,z+d/2+.04,w*.76,h*.68,.08,warmGlass);
+ for(let i=0;i<5;i++){
+  const xx=x-w*.42+i*w*.21;
+  const col=new THREE.Mesh(new THREE.BoxGeometry(.22,h+.15,.38),metal);
+  col.position.set(xx,h/2,z+d/2+.24);g.add(col);
+ }
+ box(g,x,h,z,w+1.8,.32,d+1.1,dark);
+ box(g,x,h+.18,z,w*.72,.08,d*.72,olive);
+ // Broad entry stair.
+ for(let i=0;i<3;i++){
+  const step=new THREE.Mesh(new THREE.BoxGeometry(w*.5,.16,.42),pavingDark);
+  step.position.set(x,.08+i*.16,z+d/2+.55+i*.38);g.add(step);
+ }
+ return g
+}
 function trees(){const trunk=mat(0x554b43),canopy=mat(0x526b5e);for(let i=0;i<55;i++){let x=(Math.random()-.5)*150,z=(Math.random()-.5)*150;if(Math.abs(x)<13||Math.abs(z)<13)continue;const t=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,2.1,6),trunk);t.position.set(x,1,z);scene.add(t);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1+Math.random()*.7,1),canopy);c.position.set(x,2.8,z);c.scale.y=1.2;c.castShadow=true;scene.add(c)}}
 trees();
 tower(-28,-25,12,13,18,light,{name:'Residential Apartments',desc:'James Bond lives here. Civic Node access is embedded into daily routines, from the building entrance to deliveries.'});
