@@ -386,7 +386,27 @@ architecturalBlock(4,-53,17,14,11,2);architecturalBlock(-31,-52,17,14,12,1);
 architecturalBlock(-59,-52,14,14,9,3);architecturalBlock(-18,-39,9,10,8,2);
 architecturalBlock(-46,4,10,11,9,3);architecturalBlock(12,22,10,11,9,0);
 architecturalBlock(48,1,10,11,9,2);
-function roadSurface(x,z,w,d){const q=new THREE.Mesh(new THREE.PlaneGeometry(w,d),asphalt);q.rotation.x=-Math.PI/2;q.position.set(x,.012,z);q.receiveShadow=true;scene.add(q)}
+/* ARCHITECTURAL DETAIL: inhabited façades, rooftop utilities and public-realm furniture */
+ const balconyMat=mat(0x9ca39d,.88),frameMat=mat(0x4b5a59,.55,.38),acMat=mat(0xb9bdb5,.72,.18);
+ function addFacadeLife(g,w,d,h,seed=0){
+  const bays=Math.max(3,Math.floor(w/2.3)),floors=Math.max(1,Math.floor((h-4)/3.1));
+  for(let f=0;f<floors;f++)for(let i=0;i<bays;i++){
+   const x=-w/2+(i+.5)*w/bays,y=4.1+f*3.1;
+   if((i+f+seed)%3===0){const slab=new THREE.Mesh(new THREE.BoxGeometry(w/bays*.82,.12,.72),balconyMat);slab.position.set(x,y-.9,d/2+.5);g.add(slab);const rail=new THREE.Mesh(new THREE.BoxGeometry(w/bays*.78,.48,.045),frameMat);rail.position.set(x,y-.62,d/2+.82);g.add(rail);for(let p=-1;p<=1;p++){const post=new THREE.Mesh(new THREE.BoxGeometry(.035,.48,.05),frameMat);post.position.set(x+p*w/bays*.32,y-.62,d/2+.82);g.add(post)}}
+   if((i*2+f+seed)%4===0){const ac=new THREE.Mesh(new THREE.BoxGeometry(.52,.34,.42),acMat);ac.position.set(x,y,d/2+.48);g.add(ac);const grille=new THREE.Mesh(new THREE.CircleGeometry(.105,12),frameMat);grille.position.set(x,y,d/2+.705);g.add(grille)}
+  }
+  const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,h,8),frameMat);pipe.position.set(w/2-.3,h/2,d/2+.25);g.add(pipe);
+  const tank=new THREE.Mesh(new THREE.CylinderGeometry(.72,.78,1.35,16),mat(0x858e89,.9));tank.position.set(-w*.25,h+.85,-d*.18);g.add(tank);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.72,.045,6,16),frameMat);rim.rotation.x=Math.PI/2;rim.position.set(-w*.25,h+1.53,-d*.18);g.add(rim);
+  for(let i=0;i<2;i++){const vent=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,.8,10),frameMat);vent.position.set(w*.22+i*.65,h+.55,-d*.2);g.add(vent)}
+ }
+ const facadeGroups=scene.children.filter(g=>g.type==='Group'&&g.children.length>15&&g.position.y===0);
+ facadeGroups.forEach((g,i)=>{const main=g.children.find(c=>c.geometry&&c.geometry.type==='BoxGeometry'&&c.geometry.parameters&&c.geometry.parameters.height>7);if(main){const p=main.geometry.parameters;addFacadeLife(g,p.width,p.depth,p.height,i)}});
+ function streetTree(x,z){const t=new THREE.Group();t.position.set(x,0,z);scene.add(t);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,2.5,9),mat(0x76614d,.98));trunk.position.y=1.25;t.add(trunk);for(const [dx,dy,dz,r] of [[0,3.1,0,1.15],[-.65,2.8,.1,.78],[.58,2.85,-.08,.82],[.05,3.8,-.05,.7]]){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(r,2),mat(0x647c68,.96));crown.position.set(dx,dy,dz);crown.scale.set(1,.9,.9);crown.castShadow=true;t.add(crown)}}
+ for(const [x,z] of [[-49,-13],[-45,-13],[-8,-14],[12,-14],[45,-13],[49,-13],[-48,30],[-4,31],[43,31],[-23,47],[25,47]])streetTree(x,z);
+ function streetBench(x,z,rot=0){const b=new THREE.Group();b.position.set(x,0,z);b.rotation.y=rot;scene.add(b);const wood=mat(0x887c69,.9),legs=mat(0x485452,.7,.35);const seat=new THREE.Mesh(new THREE.BoxGeometry(2,.12,.48),wood);seat.position.y=.55;b.add(seat);const back=new THREE.Mesh(new THREE.BoxGeometry(2,.58,.1),wood);back.position.set(0,.91,-.22);b.add(back);for(const dx of [-.78,.78]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.12),legs);leg.position.set(dx,.28,0);b.add(leg)}}
+ streetBench(-12,-14,.15);streetBench(13,-14,-.15);streetBench(44,29,Math.PI/2);
+ function roadSurface(x,z,w,d){const q=new THREE.Mesh(new THREE.PlaneGeometry(w,d),asphalt);q.rotation.x=-Math.PI/2;q.position.set(x,.012,z);q.receiveShadow=true;scene.add(q)}
 roadSurface(-37,0,5.5,205);roadSurface(38,0,5.5,205);roadSurface(0,-37,205,5.5);roadSurface(0,38,205,5.5);
 function curbRun(x,z,w,d){const q=new THREE.Mesh(new THREE.BoxGeometry(w,.22,d),curb);q.position.set(x,.11,z);q.receiveShadow=true;scene.add(q)}
 for(const x of [-41,-33,33,41])curbRun(x,0,.22,205);
