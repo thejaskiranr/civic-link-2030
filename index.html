@@ -41,6 +41,20 @@
 #courierBanner{display:none;position:fixed;z-index:7;top:92px;left:50%;transform:translateX(-50%);background:#152126ed;border:1px solid #7e8a85;padding:11px 16px;color:#f0eee6;font:10px 'IBM Plex Mono';letter-spacing:.08em;text-align:center;max-width:90vw}
 @media(max-width:700px){#phoneButton{right:14px;bottom:90px}#phoneUI{right:10px;bottom:140px}.phoneGlass{min-height:350px}.phoneBrand{margin-top:14px}}
 @media(max-width:700px){.topbar{left:14px;right:14px;top:14px}.panel{left:14px;top:94px;width:225px;padding:15px}.panel h2{font-size:21px}.bottom{left:14px;right:14px;bottom:14px;display:block}.districts{max-width:100%;gap:0}.districts button{padding:9px;font-size:8px}.hint{display:none}.status{font-size:8px;padding:8px}.brand h1{font-size:16px}#info{right:14px;top:auto;bottom:100px;width:225px}}
+
+/* FINAL DYSTOPIAN INTERFACE */
+:root{--ink:#e5e9e7;--panel:rgba(11,17,21,.96);--signal:#e45b42}
+#phoneButton{bottom:30px;right:30px;border-color:#b65a47;background:#0c1419;box-shadow:0 8px 30px #0008}
+#phoneUI{width:356px;border-radius:25px;background:#080e12;border:1px solid #59656a}
+.phoneGlass{background:linear-gradient(160deg,#1d2b30,#0c1318 72%);border-color:#3d4a4d;min-height:420px}
+.phoneBrand{font-size:19px;letter-spacing:.02em}
+.phoneBalance{background:#111d22;border-color:#46575b}
+.phoneItem{background:#152126;border-color:#34464b}
+.phoneItem button,.phoneAction{background:#c94f39}
+#courierBanner{top:25px;background:#0b1318f2;border-color:#b9513c;box-shadow:0 10px 40px #0008}
+#interactionPrompt{box-shadow:0 12px 35px #0009}
+@media(max-width:700px){#phoneButton{right:12px;bottom:88px}}
+
 </style>
 </head>
 <body>
@@ -397,6 +411,83 @@ detailedCitizen(18,-4,0x68706b,Math.PI);detailedCitizen(39,-8,0x6b5148,Math.PI);
 detailedCitizen(-31,37,0x46545c,.5);detailedCitizen(28,39,0x4c5d62,Math.PI);
 camera.position.set(78,72,94);controls.target.set(0,5,0);controls.maxDistance=175;controls.minDistance=18;
 
+/* FINAL ART DIRECTION / DENSE VERTICAL CITY AT DUSK */
+scene.background=new THREE.Color(0x111b22);
+scene.fog=new THREE.FogExp2(0x111b22,.0034);
+renderer.toneMappingExposure=.88;
+sun.color.setHex(0x8b9a9e);sun.intensity=.72;sun.position.set(-42,62,28);
+scene.children.filter(o=>o.isHemisphereLight).forEach(o=>{o.color.setHex(0x87999d);o.groundColor.setHex(0x080d12);o.intensity=.78});
+const towerSkin=[mat(0x202b31,.52,.62),mat(0x303a3e,.7,.42),mat(0x171f26,.44,.72),mat(0x424747,.84,.25)];
+const windowOff=new THREE.MeshStandardMaterial({color:0x9eaaa5,emissive:0x758b83,emissiveIntensity:.42,roughness:.3});
+const windowWarm=new THREE.MeshStandardMaterial({color:0xc18a61,emissive:0x9b5736,emissiveIntensity:.5,roughness:.3});
+const warning=new THREE.MeshStandardMaterial({color:0xe45b42,emissive:0xb52e20,emissiveIntensity:2.1});
+function megatower(x,z,w,d,h,style=0){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),towerSkin[style%4]);body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
+ const floors=Math.floor(h/3.1),cols=Math.max(3,Math.floor(w/2.25));
+ for(let f=0;f<floors;f++){
+  const y=2.1+f*3.1;
+  for(let c=0;c<cols;c++){
+   const xx=-w/2+(c+.5)*w/cols;
+   const m=((f*7+c*3+style)%9<3)?windowWarm:windowOff;
+   const pane=new THREE.Mesh(new THREE.BoxGeometry(w/cols*.57,1.42,.055),m);pane.position.set(xx,y,d/2+.035);g.add(pane);
+   const sidePane=new THREE.Mesh(new THREE.BoxGeometry(.055,1.42,d/cols*.58),m);sidePane.position.set(w/2+.035,y,-d/2+(c+.5)*d/cols);g.add(sidePane);
+  }
+  if(f%4===0){const slab=new THREE.Mesh(new THREE.BoxGeometry(w+.35,.18,d+.35),steel);slab.position.set(0,y-1.05,0);g.add(slab)}
+ }
+ for(const side of [-1,1]){
+  const fin=new THREE.Mesh(new THREE.BoxGeometry(.48,h,d+.6),darkTower);fin.position.set(side*(w/2-.15),h/2,0);g.add(fin);
+ }
+ const crown=new THREE.Mesh(new THREE.BoxGeometry(w*.72,1.5,d*.72),darkTower);crown.position.set(0,h+.75,0);g.add(crown);
+ for(let a=-1;a<=1;a+=2){
+  const mast=new THREE.Mesh(new THREE.CylinderGeometry(.055,.09,8,6),steel);mast.position.set(a*w*.23,h+5,0);g.add(mast);
+  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.24,8,8),warning);lamp.position.set(a*w*.23,h+9,0);g.add(lamp);
+ }
+ return g;
+}
+const mega=[
+ [-91,-78,19,20,94,0],[-65,-91,22,18,112,2],[-31,-92,18,19,78,1],[8,-94,22,19,104,0],[48,-91,21,20,88,3],[82,-77,18,18,116,2],
+ [96,-38,20,18,91,1],[97,8,19,21,108,0],[91,54,20,18,84,3],[59,91,22,19,103,2],[17,94,20,20,87,1],[-29,94,21,19,115,0],[-69,86,19,20,92,3],[-96,42,19,18,105,2],[-98,-12,20,18,82,1],
+ [-69,-48,13,15,56,0],[70,-49,14,15,63,2],[70,37,14,16,58,1],[-66,42,14,15,61,3],[-4,-78,13,14,69,2],[35,73,13,14,71,0],[-38,73,13,14,66,1]
+];
+mega.forEach(a=>megatower(...a));
+// Suspended skybridges connect residential and civic superblocks.
+function skybridge(x1,z1,x2,z2,y,width=2.8){
+ const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),g=new THREE.Group();g.position.set((x1+x2)/2,y,(z1+z2)/2);g.rotation.y=Math.atan2(dx,dz);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(width,.65,len),steel);g.add(deck);
+ const glassRail=new THREE.Mesh(new THREE.BoxGeometry(.12,1.25,len),deepGlass);glassRail.position.set(-width/2,.75,0);g.add(glassRail);
+ const rail2=glassRail.clone();rail2.position.x=width/2;g.add(rail2);scene.add(g);
+}
+skybridge(-69,-48,-31,-52,34);skybridge(48,-49,82,-77,39);skybridge(-69,42,-29,73,42);skybridge(59,51,91,54,38);
+// Elevated transit line, support pylons and underside service conduits.
+const transitLine=new THREE.Group();scene.add(transitLine);
+const track=new THREE.Mesh(new THREE.BoxGeometry(210,1.05,7),darkTower);track.position.set(0,24,65);transitLine.add(track);
+for(let x=-96;x<=96;x+=24){const p=new THREE.Mesh(new THREE.BoxGeometry(1.15,24,1.15),steel);p.position.set(x,12,65);transitLine.add(p)}
+for(const z of [61.5,68.5]){const rail=new THREE.Mesh(new THREE.BoxGeometry(210,.16,.16),warning);rail.position.set(0,24.7,z);transitLine.add(rail)}
+// Surveillance masts and scanning heads: infrastructure is visible from street level.
+for(let i=0;i<12;i++){
+ const x=-88+i*16,z=(i%2? -18:18),g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.16,.24,13,8),steel);pole.position.y=6.5;g.add(pole);
+ const arm=new THREE.Mesh(new THREE.BoxGeometry(2.4,.16,.18),steel);arm.position.set(.9,12.2,0);g.add(arm);
+ const cam=new THREE.Mesh(new THREE.BoxGeometry(.68,.42,.5),darkTower);cam.position.set(2,11.9,0);g.add(cam);
+ const lens=new THREE.Mesh(new THREE.SphereGeometry(.13,8,8),warning);lens.position.set(2.32,11.9,.25);g.add(lens);
+}
+// Rooftop antenna forest, utility cables and red obstruction lights.
+for(let i=0;i<26;i++){
+ const x=-102+i*8,z=(i%2?-86:86),h=20+(i%6)*5;
+ const mast=new THREE.Mesh(new THREE.CylinderGeometry(.035,.065,h,5),steel);mast.position.set(x,h/2,z);scene.add(mast);
+ const lightNode=new THREE.Mesh(new THREE.SphereGeometry(.19,7,7),warning);lightNode.position.set(x,h,z);scene.add(lightNode);
+}
+function cable(x1,y1,z1,x2,y2,z2){
+ const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(x1,y1,z1),new THREE.Vector3((x1+x2)/2,y1-2,(z1+z2)/2),new THREE.Vector3(x2,y2,z2)]);
+ const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.045,5,false),steel);scene.add(mesh);
+}
+cable(-88,31,-61,88,31,-61);cable(-75,44,0,75,44,0);cable(-88,26,65,88,26,65);
+// Dense air haze and city lighting, while retaining performance on integrated graphics.
+const haze=new THREE.Mesh(new THREE.PlaneGeometry(300,90),new THREE.MeshBasicMaterial({color:0x293940,transparent:true,opacity:.12,depthWrite:false}));haze.position.set(0,23,-45);scene.add(haze);
+camera.far=650;camera.updateProjectionMatrix();
+
+
 // PHASE 2 / URBAN FABRIC: pedestrian realm, civic plaza, lighting and human scale.
 
 function slab(x,z,w,d,y=.035,m=paving){const o=new THREE.Mesh(new THREE.BoxGeometry(w,.07,d),m);o.position.set(x,y,z);o.receiveShadow=true;scene.add(o);return o}
@@ -453,6 +544,19 @@ const phoneBody=new THREE.Mesh(new THREE.BoxGeometry(.19,.32,.035),dark);phoneBo
 const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.15,.27,.012),screenMat);phoneScreen.position.set(.43,1.08,.244);phoneScreen.rotation.x=-.22;avatar.add(phoneScreen);
 const phoneButton=document.querySelector('#phoneButton'),phoneUI=document.querySelector('#phoneUI'),phoneStatus=document.querySelector('#phoneStatus'),courierBanner=document.querySelector('#courierBanner');
 let phoneOpen=false,orderState='none',orderDestination=null,deliveryNPC=null,parcelMesh=null,courierMode=false,receiver=null,orderName='';
+
+const JAMES_HOME=new THREE.Vector3(-28,0,-17);
+let routeMarker=null,routeLine=null;
+function setRoute(target){
+ if(routeMarker)scene.remove(routeMarker);if(routeLine)scene.remove(routeLine);
+ const g=new THREE.Group();g.position.copy(target);scene.add(g);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,.09,8,28),warning);ring.rotation.x=Math.PI/2;ring.position.y=.12;g.add(ring);
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,7,6),warning);beam.position.y=4;g.add(beam);
+ const cap=new THREE.Mesh(new THREE.ConeGeometry(.42,.9,8),warning);cap.position.y=7.9;g.add(cap);routeMarker=g;
+ const points=[new THREE.Vector3(avatar.position.x,.22,avatar.position.z),new THREE.Vector3(target.x,.22,target.z)];
+ routeLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineDashedMaterial({color:0xe45b42,dashSize:1.2,gapSize:.75,transparent:true,opacity:.85}));routeLine.computeLineDistances();scene.add(routeLine);
+}
+
 function showPhone(show){phoneOpen=show;phoneUI.style.display=show?'block':'none';if(show&&document.pointerLockElement)document.exitPointerLock?.();if(show)phoneStatus.textContent=orderState==='none'?'Select an item. Your courier receives a temporary destination token, not JB007.':orderState==='enroute'?'Courier is navigating to your live location. Keep exploring.':orderState==='delivered'?'Order delivered. You can now take a courier shift and deliver to James.':orderState==='courier'?'Courier shift active. Follow the route marker to James.':'Delivery complete. Shift finished.'}
 phoneButton.addEventListener('click',()=>showPhone(!phoneOpen));
 document.querySelector('#closePhone').addEventListener('click',()=>showPhone(false));
@@ -469,10 +573,10 @@ function makeCourier(x,z){
 function spawnDelivery(){
  if(deliveryNPC)scene.remove(deliveryNPC);
  orderDestination=avatar.position.clone();
- const start=avatar.position.clone().add(new THREE.Vector3(-17,0,13));
- deliveryNPC=makeCourier(start.x,start.z);orderState='enroute';
- courierBanner.style.display='block';courierBanner.textContent='ORDER ACCEPTED · COURIER ROUTING TO YOUR LIVE POSITION';
- showPhone(true);phoneStatus.textContent='Temporary destination M06F9 issued. Courier is following your changing location.';
+ const start=avatar.position.clone().add(new THREE.Vector3(-19,0,15));
+ deliveryNPC=makeCourier(start.x,start.z);orderState='enroute';setRoute(avatar.position);
+ courierBanner.style.display='block';courierBanner.textContent='ORDER ACCEPTED · TEMPORARY CODE M06F9 · COURIER ROUTING TO LIVE POSITION';
+ showPhone(true);phoneStatus.textContent='M06F9 issued. Your destination updates as you move. The courier sees only the active delivery location.';
 }
 document.querySelectorAll('[data-order]').forEach(b=>b.addEventListener('click',()=>{
  if(orderState==='enroute'||orderState==='courier')return;
@@ -482,19 +586,19 @@ function startCourierShift(){
  if(orderState!=='delivered'||!orderDestination)return;
  courierMode=true;orderState='courier';
  if(receiver)scene.remove(receiver);
- receiver=makeCourier(orderDestination.x,orderDestination.z);receiver.scale.set(.9,.9,.9);
- // A civilian James Bond stands at the precise saved delivery coordinate.
- receiver.children.forEach((o,i)=>{if(i===0)o.material=jacket;if(i===1)o.material=skin});
- const start=orderDestination.clone().add(new THREE.Vector3(-18,0,12));
- avatar.position.set(start.x,0,start.z);yaw=Math.atan2(orderDestination.x-start.x,-(orderDestination.z-start.z));
+ const start=avatar.position.clone();
+ receiver=detailedCitizen(JAMES_HOME.x,JAMES_HOME.z,0x35464b,Math.PI);
+ receiver.scale.set(1.05,1.05,1.05);
+ orderDestination=JAMES_HOME.clone();setRoute(JAMES_HOME);
+ avatar.position.set(start.x,0,start.z);yaw=Math.atan2(JAMES_HOME.x-start.x,-(JAMES_HOME.z-start.z));
  avatar.rotation.y=yaw;
- courierBanner.style.display='block';courierBanner.textContent='COURIER SHIFT · DELIVER TO JAMES / '+orderDestination.x.toFixed(1)+', '+orderDestination.z.toFixed(1);
+ courierBanner.style.display='block';courierBanner.textContent='COURIER SHIFT · ROUTE TO JAMES / 47 PEMBERLEY LANE · LAKEWOOD';
  document.querySelector('#courierShift').style.display='none';
  showPhone(false);walking=true;controls.enabled=false;document.body.classList.add('walking');
 }
 document.querySelector('#courierShift').addEventListener('click',startCourierShift);
 function completeCourierDelivery(){
- orderState='complete';courierMode=false;courierBanner.textContent='DELIVERY COMPLETE · JAMES RECEIVED THE ORDER';phoneStatus.textContent='Delivery confirmed at James’s exact saved location. Temporary code closed.';
+ orderState='complete';courierMode=false;if(routeMarker){scene.remove(routeMarker);routeMarker=null}if(routeLine){scene.remove(routeLine);routeLine=null}courierBanner.textContent='DELIVERY COMPLETE · JAMES RECEIVED THE ORDER';phoneStatus.textContent='Delivery confirmed at James’s exact saved location. Temporary code closed.';
  showPhone(true);if(receiver){scene.remove(receiver);receiver=null}
 }
 
@@ -522,34 +626,39 @@ function runInteraction(a){
  else {infoType.textContent='DAY IN THE LIFE · 2030';infoTitle.textContent=a.title;infoText.textContent=a.text}
  document.querySelector('#info').style.display='block';
 }
-document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyP'){showPhone(!phoneOpen);return;}if(e.code==='Escape'&&phoneOpen){showPhone(false);return;}if(e.code==='Escape'&&walking)stopWalk();if(e.code==='KeyE'&&walking&&nearInteraction===90&&orderState==='enroute'){orderState='delivered';if(deliveryNPC){scene.remove(deliveryNPC);deliveryNPC=null}courierBanner.textContent='ORDER RECEIVED · OPEN PHONE FOR COURIER SHIFT';document.querySelector('#courierShift').style.display='block';phoneStatus.textContent='Order delivered. You can now become the courier and deliver a package to James at this exact saved location.';showPhone(true)}else if(e.code==='KeyE'&&walking&&nearInteraction===91&&courierMode){completeCourierDelivery()}else if(e.code==='KeyE'&&walking&&nearInteraction>=0&&nearInteraction<interactionPoints.length)runInteraction(interactionPoints[nearInteraction])});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyP'){showPhone(!phoneOpen);return;}if(e.code==='Escape'&&phoneOpen){showPhone(false);return;}if(e.code==='Escape'&&walking)stopWalk();if(e.code==='KeyE'&&walking&&nearInteraction===90&&orderState==='enroute'){orderState='delivered';if(deliveryNPC){scene.remove(deliveryNPC);deliveryNPC=null}if(routeMarker){scene.remove(routeMarker);routeMarker=null}if(routeLine){scene.remove(routeLine);routeLine=null}courierBanner.textContent='ORDER RECEIVED · OPEN PHONE FOR COURIER SHIFT';document.querySelector('#courierShift').style.display='block';phoneStatus.textContent='Order delivered. You can now become the courier and deliver a package to James at this exact saved location.';showPhone(true)}else if(e.code==='KeyE'&&walking&&nearInteraction===91&&courierMode){completeCourierDelivery()}else if(e.code==='KeyE'&&walking&&nearInteraction>=0&&nearInteraction<interactionPoints.length)runInteraction(interactionPoints[nearInteraction])});
 document.addEventListener('keyup',e=>{keys[e.code]=false});
 document.addEventListener('mousemove',e=>{if(!walking||document.pointerLockElement!==renderer.domElement)return;yaw-=e.movementX*.0022;pitch=Math.max(.08,Math.min(.62,pitch+e.movementY*.0012))});
 
 function updateWalk(dt){
  if(!walking)return;
+ nearInteraction=-1;
 
  const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),st=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,st)||1,speed=keys.ShiftLeft?11:7;
  avatar.position.x=Math.max(-92,Math.min(92,avatar.position.x+((Math.sin(yaw)*f+Math.cos(yaw)*st)*speed*dt/len)));
  avatar.position.z=Math.max(-92,Math.min(92,avatar.position.z+((-Math.cos(yaw)*f+Math.sin(yaw)*st)*speed*dt/len)));
  if(f||st)avatar.rotation.y=yaw;
  if(orderState==='enroute'&&deliveryNPC){
+  orderDestination=avatar.position.clone();if(routeMarker){routeMarker.position.copy(avatar.position)}
   const delta=new THREE.Vector3(avatar.position.x-deliveryNPC.position.x,0,avatar.position.z-deliveryNPC.position.z),dist=delta.length();
   if(dist>2.15){delta.normalize();deliveryNPC.position.addScaledVector(delta,Math.min(dt*3.6,dist-2.05));deliveryNPC.rotation.y=Math.atan2(delta.x,delta.z)}
-  if(dist<2.4){courierBanner.textContent='COURIER ARRIVED · PRESS E TO RECEIVE '+orderName.toUpperCase();nearInteraction=90}
+  if(dist<2.4){courierBanner.textContent='COURIER ARRIVED · PRESS E TO RECEIVE '+orderName.toUpperCase();nearInteraction=90;prompt.style.display='block';prompt.textContent='E  /  RECEIVE '+orderName.toUpperCase()+' FROM COURIER'}
  }
  if(courierMode&&receiver){
-  const dist=avatar.position.distanceTo(receiver.position);
-  courierBanner.textContent='DELIVER TO JAMES · '+dist.toFixed(1)+' M · PRESS E WHEN CLOSE';
-  if(dist<2.8)nearInteraction=91;
+  const dist=avatar.position.distanceTo(JAMES_HOME);
+  courierBanner.textContent='DELIVER TO JAMES · 47 PEMBERLEY LANE · '+dist.toFixed(1)+' M';
+  if(dist<2.8){nearInteraction=91;prompt.style.display='block';prompt.textContent='E  /  HAND OVER ORDER TO JAMES · 47 PEMBERLEY LANE'}
  }
+ if(routeLine&&courierMode){const p=routeLine.geometry.attributes.position;p.setXYZ(0,avatar.position.x,.22,avatar.position.z);p.needsUpdate=true;routeLine.geometry.computeBoundingSphere()}
+ document.querySelector('#phoneLocation').textContent='GRID CELL '+Math.round(avatar.position.x)+' / '+Math.round(avatar.position.z)+' · LIVE';
+ if(orderState==='enroute'&&routeLine){const p=routeLine.geometry.attributes.position;p.setXYZ(0,avatar.position.x,.22,avatar.position.z);p.setXYZ(1,avatar.position.x,.22,avatar.position.z);p.needsUpdate=true;routeLine.geometry.computeBoundingSphere()}
  const target=new THREE.Vector3(avatar.position.x,1.45,avatar.position.z);
  const behind=new THREE.Vector3(Math.sin(yaw)*9,4.1,Math.cos(yaw)*9);
  camera.position.lerp(target.clone().add(behind),Math.min(1,dt*4));
  camera.lookAt(target.clone().add(new THREE.Vector3(0,pitch*3,0)));
- nearInteraction=-1;let nearest=999;
- interactionPoints.forEach((a,i)=>{const d=avatar.position.distanceTo(a.p);if(d<nearest){nearest=d;nearInteraction=i}});
- if(nearest<8&&nearInteraction<interactionPoints.length){prompt.style.display='block';prompt.textContent='E  /  '+interactionPoints[nearInteraction].title}else if(nearInteraction!==90&&nearInteraction!==91){prompt.style.display='none';nearInteraction=-1}
+ let nearest=999;let nearestIndex=-1;
+ interactionPoints.forEach((a,i)=>{const d=avatar.position.distanceTo(a.p);if(d<nearest){nearest=d;nearestIndex=i}});
+ if(nearInteraction!==90&&nearInteraction!==91){if(nearest<8){nearInteraction=nearestIndex;prompt.style.display='block';prompt.textContent='E  /  '+interactionPoints[nearestIndex].title}else{nearInteraction=-1;prompt.style.display='none'}}
 }
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
 setTimeout(()=>{document.querySelector('#loading').style.opacity=0;setTimeout(()=>document.querySelector('#loading').remove(),650)},700);
