@@ -304,13 +304,13 @@ for(let i=0;i<skylineData.length;i++){
 }
 // Elevated transit spine crossing the skyline.
 const elevated=new THREE.Group();scene.add(elevated);
-const deck=new THREE.Mesh(new THREE.BoxGeometry(190,.85,5.5),steel);deck.position.set(0,18,-61);elevated.add(deck);
+const deck=new THREE.Mesh(new THREE.BoxGeometry(190,.85,5.5),metal);deck.position.set(0,18,-61);elevated.add(deck);
 for(let x=-88;x<=88;x+=22){const p=new THREE.Mesh(new THREE.CylinderGeometry(.48,.72,18,8),darkTower);p.position.set(x,9,-61);elevated.add(p)}
 const railGlow=new THREE.Mesh(new THREE.BoxGeometry(190,.09,.12),redBeacon);railGlow.position.set(0,18.5,-58.2);elevated.add(railGlow);
 // Rooftop antenna clusters and suspended utility cables give the skyline a functioning infrastructure layer.
 for(let i=0;i<18;i++){
  const x=-82+i*9.5,z=(i%2? -82:82),h=18+(i%5)*7;
- const mast=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,h,5),steel);mast.position.set(x,h/2,z);scene.add(mast);
+ const mast=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,h,5),metal);mast.position.set(x,h/2,z);scene.add(mast);
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.045,5,16),redBeacon);ring.position.set(x,h,z);scene.add(ring);
 }
 
