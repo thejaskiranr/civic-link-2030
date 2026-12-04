@@ -17,6 +17,7 @@
 .readout{border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.readout span{display:block;font:8px 'IBM Plex Mono';letter-spacing:.13em;color:#8fa0a2;text-transform:uppercase}.readout strong{display:block;font-size:12px;margin-top:5px;font-weight:600;color:#f0f2ed}
 .bottom{position:fixed;z-index:3;bottom:26px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:end;gap:16px}
 .districts{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel)}.districts button,.action{border:0;border-right:1px solid var(--line);background:transparent;color:#c6d0ce;padding:13px 14px;font:9px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.districts button:last-child{border-right:0}.districts button:hover,.districts button.active,.action:hover{background:var(--signal);color:#fff}
+.exploreBtn{position:fixed;z-index:5;right:34px;bottom:82px;background:#e05b3f;color:#fff;border:0;padding:15px 20px;font:10px 'IBM Plex Mono';letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.exploreBtn:hover{background:#bd472f}#walkHelp{display:none;position:fixed;z-index:5;right:34px;bottom:135px;background:rgba(20,29,34,.94);border:1px solid var(--line);padding:12px 15px;color:#e8eceb;font:9px 'IBM Plex Mono';line-height:1.8;letter-spacing:.08em}.walking .panel,.walking .topbar,.walking .bottom{opacity:.18;transition:opacity .25s}.walking .panel:hover,.walking .topbar:hover,.walking .bottom:hover{opacity:1}
 .hint{font:9px 'IBM Plex Mono';letter-spacing:.1em;color:#d1dbd8;text-align:right;line-height:1.8;text-shadow:0 1px 5px #172127}
 #info{position:fixed;z-index:4;right:34px;top:128px;width:270px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--signal);padding:19px;display:none}
 #info .close{float:right;border:0;background:none;color:#e8eceb;font-size:20px;cursor:pointer}#info h3{font-size:18px;margin:11px 0}#info p{font-size:12px;line-height:1.7;color:#b5c0c0}
@@ -29,7 +30,7 @@
 <header class="topbar"><div class="brand"><div class="eyebrow">A speculative world · 2030</div><h1>CIVIC LINK <span style="font-weight:400">/</span> WORLD EXPLORER</h1><p>NIFT M.DES · SMART TOOLS FOR DESIGN</p></div><div class="status"><b></b>GRID CONNECTED&nbsp; / &nbsp;2030.06.18</div></header>
 <aside class="panel"><div class="kicker" id="districtCode">WORLD / OVERVIEW</div><h2 id="districtTitle">A city that can find anyone.</h2><p id="districtDesc">Explore a society connected through a national identity and public-safety infrastructure. The promise is seamless access. The cost is the possibility of permanent traceability.</p><div class="readout"><div><span>Infrastructure</span><strong id="infra">Civic Grid</strong></div><div><span>Access model</span><strong id="access">Human Address</strong></div></div></aside>
 <aside id="info"><button class="close" id="closeInfo">×</button><div class="kicker" id="infoType">SYSTEM OBJECT</div><h3 id="infoTitle">Civic Node</h3><p id="infoText">A subdermal identity module connected to Civic Link.</p></aside>
-<nav class="bottom"><div class="districts" id="districts"><button class="active" data-zone="overview">Overview</button><button data-zone="residential">Residential</button><button data-zone="commercial">Commercial</button><button data-zone="civic">Civic Centre</button><button data-zone="operations">Operations</button><button data-zone="emergency">Emergency</button></div><div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM<br>SELECT A BUILDING TO INSPECT</div></nav>
+<button class="exploreBtn" id="exploreBtn">ENTER THE CITY ↗</button><div id="walkHelp">W A S D · MOVE<br>MOUSE · LOOK AROUND<br>ESC · RELEASE MOUSE</div><nav class="bottom"><div class="districts" id="districts"><button class="active" data-zone="overview">Overview</button><button data-zone="residential">Residential</button><button data-zone="commercial">Commercial</button><button data-zone="civic">Civic Centre</button><button data-zone="operations">Operations</button><button data-zone="emergency">Emergency</button></div><div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM<br>SELECT A BUILDING TO INSPECT</div></nav>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}
 </script>
@@ -194,8 +195,24 @@ emergency:{code:'DISTRICT 05 / RESPONSE',title:'Finding someone can save them.',
 function setZone(id){const z=zones[id];document.querySelectorAll('.districts button').forEach(b=>b.classList.toggle('active',b.dataset.zone===id));for(const [k,v] of Object.entries({districtCode:z.code,districtTitle:z.title,districtDesc:z.desc,infra:z.infra,access:z.access}))document.getElementById(k).textContent=v;controls.target.set(...z.target);camera.position.set(...z.pos)}
 document.querySelectorAll('.districts button').forEach(b=>b.addEventListener('click',()=>setZone(b.dataset.zone)));
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();renderer.domElement.addEventListener('pointerdown',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(clickable,false)[0];if(hit){const d=hit.object.userData;document.querySelector('#infoType').textContent=d.type;document.querySelector('#infoTitle').textContent=d.name;document.querySelector('#infoText').textContent=d.desc;document.querySelector('#info').style.display='block'}});
+
 document.querySelector('#closeInfo').onclick=()=>document.querySelector('#info').style.display='none';
+
+// First-person street exploration: click the button, then use WASD + mouse.
+let walking=false,yaw=0,pitch=0;
+const keys={};
+const exploreBtn=document.querySelector('#exploreBtn');
+const walkHelp=document.querySelector('#walkHelp');
+function enterWalk(){walking=true;document.body.classList.add('walking');walkHelp.style.display='block';exploreBtn.textContent='EXIT STREET VIEW';controls.enabled=false;camera.position.set(-18,1.75,18);yaw=Math.PI*.15;pitch=-.05;renderer.domElement.requestPointerLock?.()}
+function stopWalk(){walking=false;document.body.classList.remove('walking');walkHelp.style.display='none';exploreBtn.textContent='ENTER THE CITY ↗';controls.enabled=true;if(document.pointerLockElement)document.exitPointerLock?.()}
+exploreBtn.addEventListener('click',()=>walking?stopWalk():enterWalk());
+document.addEventListener('pointerlockchange',()=>{if(walking&&document.pointerLockElement!==renderer.domElement)stopWalk()});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'&&walking)stopWalk()});
+document.addEventListener('keyup',e=>{keys[e.code]=false});
+document.addEventListener('mousemove',e=>{if(!walking||document.pointerLockElement!==renderer.domElement)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.15,Math.min(1.15,pitch))});
+function updateWalk(dt){if(!walking)return;const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),st=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,st)||1,speed=keys.ShiftLeft?18:12;camera.position.x=Math.max(-92,Math.min(92,camera.position.x+((Math.sin(yaw)*f+Math.cos(yaw)*st)*speed*dt/len)));camera.position.z=Math.max(-92,Math.min(92,camera.position.z+((-Math.cos(yaw)*f+Math.sin(yaw)*st)*speed*dt/len)));camera.position.y=1.75;camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}
+
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
 setTimeout(()=>{document.querySelector('#loading').style.opacity=0;setTimeout(()=>document.querySelector('#loading').remove(),650)},700);
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;if(walking)updateWalk(dt);else controls.update();renderer.render(scene,camera)}animate();
 </script></body></html>
