@@ -4,24 +4,24 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CIVIC LINK 2030 | World Explorer</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--ink:#202622;--paper:#e9e8df;--muted:#777d73;--line:rgba(32,38,34,.18);--accent:#a5ad86}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#d9d9ce;color:var(--ink);font-family:Manrope,Arial,sans-serif}canvas{display:block}
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{--ink:#e8eceb;--paper:#151d22;--muted:#9ba8aa;--line:rgba(224,234,232,.22);--signal:#e05b3f;--panel:rgba(20,29,34,.94)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#202b32;color:var(--ink);font-family:Archivo,Arial,sans-serif}canvas{display:block}
 #viewport{position:fixed;inset:0}
-.topbar{position:fixed;z-index:3;left:28px;right:28px;top:22px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-.brand,.status,.panel,.bottom{pointer-events:auto}.eyebrow{font:11px 'DM Mono';letter-spacing:.16em;text-transform:uppercase;color:#62695f}.brand h1{font-size:20px;letter-spacing:.12em;margin:6px 0 0;font-weight:800}.brand p{font:10px 'DM Mono';letter-spacing:.1em;margin:5px 0;color:#697067}
-.status{background:rgba(239,238,228,.78);backdrop-filter:blur(12px);border:1px solid var(--line);padding:10px 14px;font:10px 'DM Mono';letter-spacing:.12em;text-transform:uppercase}
-.status b{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7e8d68;margin-right:8px}
-.panel{position:fixed;z-index:3;top:112px;left:28px;width:270px;background:rgba(239,238,228,.88);backdrop-filter:blur(14px);border:1px solid var(--line);padding:18px}
-.panel .kicker{font:10px 'DM Mono';letter-spacing:.15em;color:#72796e;text-transform:uppercase}.panel h2{font-size:24px;line-height:1.08;margin:10px 0 9px;letter-spacing:-.04em}.panel p{font-size:12px;line-height:1.65;color:#62695f;margin:0 0 16px}
-.readout{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.readout span{display:block;font:9px 'DM Mono';letter-spacing:.1em;color:#777d73;text-transform:uppercase}.readout strong{display:block;font-size:12px;margin-top:4px;font-weight:600}
-.bottom{position:fixed;z-index:3;bottom:22px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:end;gap:16px}
-.districts{display:flex;gap:6px;flex-wrap:wrap}.districts button,.action{border:1px solid var(--line);background:rgba(239,238,228,.86);color:var(--ink);padding:11px 13px;font:10px 'DM Mono';letter-spacing:.06em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(10px)}.districts button:hover,.districts button.active,.action:hover{background:#29312b;color:#f0efe6;border-color:#29312b}
-.hint{font:10px 'DM Mono';letter-spacing:.08em;color:#4e574e;text-align:right;line-height:1.7}
-#info{position:fixed;z-index:4;right:28px;top:112px;width:250px;background:rgba(239,238,228,.92);border:1px solid var(--line);padding:17px;display:none;backdrop-filter:blur(14px)}
-#info .close{float:right;border:0;background:none;font-size:18px;cursor:pointer}#info h3{font-size:17px;margin:9px 0}#info p{font-size:12px;line-height:1.6;color:#62695f}
-#loading{position:fixed;inset:0;z-index:10;background:#e9e8df;display:grid;place-items:center;font:11px 'DM Mono';letter-spacing:.2em;text-transform:uppercase;transition:opacity .6s}
-@media(max-width:700px){.topbar{left:14px;right:14px;top:14px}.panel{left:14px;top:94px;width:220px;padding:14px}.panel h2{font-size:20px}.bottom{left:14px;right:14px;bottom:14px;display:block}.districts{max-width:100%;gap:4px}.districts button{padding:9px;font-size:9px}.hint{display:none}.status{font-size:9px;padding:8px}.brand h1{font-size:16px}#info{right:14px;top:auto;bottom:100px;width:220px}}
+.topbar{position:fixed;z-index:3;left:34px;right:34px;top:27px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.brand,.status,.panel,.bottom{pointer-events:auto}.eyebrow{font:10px 'IBM Plex Mono';letter-spacing:.2em;text-transform:uppercase;color:#a9b8b8}.brand h1{font-size:21px;letter-spacing:.08em;margin:8px 0 0;font-weight:700}.brand p{font:9px 'IBM Plex Mono';letter-spacing:.16em;margin:7px 0;color:#9ba8aa}
+.status{background:var(--panel);border:1px solid var(--line);padding:11px 14px;font:9px 'IBM Plex Mono';letter-spacing:.13em;text-transform:uppercase;color:#dce5e3}
+.status b{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--signal);margin-right:9px}
+.panel{position:fixed;z-index:3;top:128px;left:34px;width:292px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--signal);padding:21px}
+.panel .kicker{font:9px 'IBM Plex Mono';letter-spacing:.18em;color:#e07860;text-transform:uppercase}.panel h2{font-size:27px;line-height:1.02;margin:13px 0 12px;letter-spacing:-.045em;font-weight:600}.panel p{font-size:12px;line-height:1.7;color:#b5c0c0;margin:0 0 19px}
+.readout{border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.readout span{display:block;font:8px 'IBM Plex Mono';letter-spacing:.13em;color:#8fa0a2;text-transform:uppercase}.readout strong{display:block;font-size:12px;margin-top:5px;font-weight:600;color:#f0f2ed}
+.bottom{position:fixed;z-index:3;bottom:26px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:end;gap:16px}
+.districts{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel)}.districts button,.action{border:0;border-right:1px solid var(--line);background:transparent;color:#c6d0ce;padding:13px 14px;font:9px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.districts button:last-child{border-right:0}.districts button:hover,.districts button.active,.action:hover{background:var(--signal);color:#fff}
+.hint{font:9px 'IBM Plex Mono';letter-spacing:.1em;color:#d1dbd8;text-align:right;line-height:1.8;text-shadow:0 1px 5px #172127}
+#info{position:fixed;z-index:4;right:34px;top:128px;width:270px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--signal);padding:19px;display:none}
+#info .close{float:right;border:0;background:none;color:#e8eceb;font-size:20px;cursor:pointer}#info h3{font-size:18px;margin:11px 0}#info p{font-size:12px;line-height:1.7;color:#b5c0c0}
+#loading{position:fixed;inset:0;z-index:10;background:#202b32;color:#e8eceb;display:grid;place-items:center;font:10px 'IBM Plex Mono';letter-spacing:.22em;text-transform:uppercase;transition:opacity .6s}
+@media(max-width:700px){.topbar{left:14px;right:14px;top:14px}.panel{left:14px;top:94px;width:225px;padding:15px}.panel h2{font-size:21px}.bottom{left:14px;right:14px;bottom:14px;display:block}.districts{max-width:100%;gap:0}.districts button{padding:9px;font-size:8px}.hint{display:none}.status{font-size:8px;padding:8px}.brand h1{font-size:16px}#info{right:14px;top:auto;bottom:100px;width:225px}}
 </style>
 </head>
 <body>
@@ -31,7 +31,7 @@
 <aside id="info"><button class="close" id="closeInfo">×</button><div class="kicker" id="infoType">SYSTEM OBJECT</div><h3 id="infoTitle">Civic Node</h3><p id="infoText">A subdermal identity module connected to Civic Link.</p></aside>
 <nav class="bottom"><div class="districts" id="districts"><button class="active" data-zone="overview">Overview</button><button data-zone="residential">Residential</button><button data-zone="commercial">Commercial</button><button data-zone="civic">Civic Centre</button><button data-zone="operations">Operations</button><button data-zone="emergency">Emergency</button></div><div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM<br>SELECT A BUILDING TO INSPECT</div></nav>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}
+{"imports":{"three":"https://esm.sh/three@0.164.1"}}
 </script>
 <script>
 window.addEventListener('error', function(e) {
@@ -44,18 +44,18 @@ window.addEventListener('unhandledrejection', function(e) {
 });
 </script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'https://esm.sh/three@0.164.1';
+import {OrbitControls} from 'https://esm.sh/three@0.164.1/examples/jsm/controls/OrbitControls.js?external=three';
 const mount=document.querySelector('#viewport');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xd9d9ce);scene.fog=new THREE.Fog(0xd9d9ce,85,210);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x87959a);scene.fog=new THREE.Fog(0x87959a,95,225);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,500);camera.position.set(58,62,78);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;mount.appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.maxPolarAngle=Math.PI*.48;controls.minDistance=22;controls.maxDistance=145;controls.target.set(0,0,0);
 scene.add(new THREE.HemisphereLight(0xf4f1e5,0x7b8074,2.0));const sun=new THREE.DirectionalLight(0xffedcf,3.1);sun.position.set(-45,75,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;scene.add(sun);
 const mat=(c,r=.82,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const ground= new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0xc7c8bb));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
-const grid=new THREE.GridHelper(200,50,0x9b9d8f,0xb2b4a8);grid.position.y=-.08;grid.material.transparent=true;grid.material.opacity=.24;scene.add(grid);
-const roadMat=mat(0x777d76),walkMat=mat(0xb5b7aa),concrete=mat(0xbabbb0),light=mat(0xd9d8ca),dark=mat(0x454d47),glass=new THREE.MeshStandardMaterial({color:0x899995,roughness:.25,metalness:.2,transparent:true,opacity:.58}),olive=mat(0x858d70),amber=mat(0xb58a55);
+const ground= new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0x66747a));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(200,50,0x42545b,0x52636a);grid.position.y=-.08;grid.material.transparent=true;grid.material.opacity=.24;scene.add(grid);
+const roadMat=mat(0x303b40),walkMat=mat(0x899397),concrete=mat(0x9aa5a5),light=mat(0xc1c9c5),dark=mat(0x29363c),glass=new THREE.MeshStandardMaterial({color:0x56727a,roughness:.22,metalness:.32,transparent:true,opacity:.72}),olive=mat(0x536b62),amber=mat(0xd45d3e);
 const clickable=[];
 function box(parent,x,y,z,w,h,d,material,name,desc,type='BUILDING'){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;o.userData={name,desc,type};parent.add(o);if(name)clickable.push(o);return o}
 function road(x,z,w,d){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat);o.rotation.x=-Math.PI/2;o.position.set(x,.005,z);scene.add(o);const line=new THREE.Mesh(new THREE.PlaneGeometry(w,.12),mat(0xd5d1bd));line.rotation.x=-Math.PI/2;line.position.set(x,.018,z);scene.add(line)}
@@ -63,7 +63,7 @@ road(0,0,210,13);road(0,0,13,210);
 function tower(x,z,w,d,h,material,opts={}){const g=new THREE.Group();scene.add(g);box(g,x,0,z,w,h,d,material,opts.name,opts.desc);const floors=Math.max(2,Math.floor(h/3.4));for(let i=0;i<floors;i++){const y=i*3.25+1.2;for(let side=-1;side<=1;side++){box(g,x+side*w*.27,y,z+d/2+.012,w*.16,.95,.035,glass);box(g,x+side*w*.27,y,z-d/2-.012,w*.16,.95,.035,glass)}}
 if(opts.roof){box(g,x,h,z,w*.42,1.3,d*.42,dark)}return g}
 function pavilion(x,z,w,d,h,name,desc,material=concrete){const g=new THREE.Group();scene.add(g);box(g,x,0,z,w,h,d,material,name,desc);box(g,x,h,z,w+.5,.3,d+.5,olive);return g}
-function trees(){const trunk=mat(0x756c5b),canopy=mat(0x78836d);for(let i=0;i<55;i++){let x=(Math.random()-.5)*150,z=(Math.random()-.5)*150;if(Math.abs(x)<13||Math.abs(z)<13)continue;const t=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,2.1,6),trunk);t.position.set(x,1,z);scene.add(t);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1+Math.random()*.7,1),canopy);c.position.set(x,2.8,z);c.scale.y=1.2;c.castShadow=true;scene.add(c)}}
+function trees(){const trunk=mat(0x554b43),canopy=mat(0x526b5e);for(let i=0;i<55;i++){let x=(Math.random()-.5)*150,z=(Math.random()-.5)*150;if(Math.abs(x)<13||Math.abs(z)<13)continue;const t=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,2.1,6),trunk);t.position.set(x,1,z);scene.add(t);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1+Math.random()*.7,1),canopy);c.position.set(x,2.8,z);c.scale.y=1.2;c.castShadow=true;scene.add(c)}}
 trees();
 tower(-28,-25,12,13,18,light,{name:'Residential Apartments',desc:'James Bond lives here. Civic Node access is embedded into daily routines, from the building entrance to deliveries.'});
 tower(-44,-5,9,11,11,concrete,{name:'Neighbourhood Housing',desc:'Connected residential blocks combine conventional domestic life with mandatory Civic Link infrastructure.'});
