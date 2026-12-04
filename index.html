@@ -57,6 +57,7 @@ const ground= new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0x66747a));gro
 const grid=new THREE.GridHelper(200,50,0x42545b,0x52636a);grid.position.y=-.08;grid.material.transparent=true;grid.material.opacity=.24;scene.add(grid);
 const roadMat=mat(0x303b40),walkMat=mat(0x899397),concrete=mat(0x9aa5a5),light=mat(0xc1c9c5),dark=mat(0x29363c),glass=new THREE.MeshStandardMaterial({color:0x56727a,roughness:.22,metalness:.32,transparent:true,opacity:.72}),olive=mat(0x536b62),amber=mat(0xd45d3e);
 const clickable=[];
+const paving=mat(0x899397),pavingDark=mat(0x65747a),metal=mat(0x26343a,.42,.72),warmGlass=mat(0x9eb2b1,.2,.28),foliage=mat(0x526b5e);
 function box(parent,x,y,z,w,h,d,material,name,desc,type='BUILDING'){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;o.userData={name,desc,type};parent.add(o);if(name)clickable.push(o);return o}
 function road(x,z,w,d){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat);o.rotation.x=-Math.PI/2;o.position.set(x,.005,z);scene.add(o);const line=new THREE.Mesh(new THREE.PlaneGeometry(w,.12),mat(0xd5d1bd));line.rotation.x=-Math.PI/2;line.position.set(x,.018,z);scene.add(line)}
 road(0,0,210,13);road(0,0,13,210);
@@ -127,7 +128,7 @@ for(let i=-8;i<=8;i++)if(i%2===0){roadMark(i*2.2,0);roadMark(0,i*2.2,Math.PI/2)}
 for(let i=0;i<9;i++){const x=-40+i*10;const car=new THREE.Group();scene.add(car);const body=new THREE.Mesh(new THREE.BoxGeometry(3.8,.85,1.8),i%2?dark:amber);body.position.set(x,.65,7);car.add(body);const roof=new THREE.Mesh(new THREE.BoxGeometry(2,.7,1.55),glass);roof.position.set(x,1.35,7);car.add(roof);for(const wx of [x-1.2,x+1.2])for(const wz of [6.1,7.9]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.18,12),dark);wh.rotation.z=Math.PI/2;wh.position.set(wx,.38,wz);car.add(wh)}}
 
 // PHASE 2 / URBAN FABRIC: pedestrian realm, civic plaza, lighting and human scale.
-const paving=mat(0x899397),pavingDark=mat(0x65747a),metal=mat(0x26343a,.42,.72),warmGlass=mat(0x9eb2b1,.2,.28),foliage=mat(0x526b5e);
+
 function slab(x,z,w,d,y=.035,m=paving){const o=new THREE.Mesh(new THREE.BoxGeometry(w,.07,d),m);o.position.set(x,y,z);o.receiveShadow=true;scene.add(o);return o}
 function streetLamp(x,z){const g=new THREE.Group();scene.add(g);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.11,5.2,8),metal);pole.position.set(x,2.6,z);g.add(pole);const arm=new THREE.Mesh(new THREE.BoxGeometry(1.1,.08,.08),metal);arm.position.set(x+.45,5.05,z);g.add(arm);const head=new THREE.Mesh(new THREE.BoxGeometry(.48,.12,.28),mat(0xd8c7a2,.35,.2));head.position.set(x+.88,4.98,z);g.add(head)}
 function bench(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);const seat=new THREE.Mesh(new THREE.BoxGeometry(2,.12,.48),mat(0x39484b));seat.position.y=.55;g.add(seat);for(const dx of [-.75,.75]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.35),metal);leg.position.set(dx,.27,0);g.add(leg)}}
