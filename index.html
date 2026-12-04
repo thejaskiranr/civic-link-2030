@@ -123,6 +123,82 @@ pavilion(-28,26,18,13,6,'Commercial Market Hall','Retail, food and service busin
 tower(-2,35,12,12,13,light,{name:'Mobility Exchange',desc:'A connected transport interchange where Civic Grid services coordinate public movement.'});
 pavilion(31,34,17,13,6,'Emergency & Investigation Centre','Emergency response and investigations use controlled, legally authorised access to protected identity records.',light);
 tower(5,-32,8,9,31,olive,{name:'Civic Grid Relay',desc:'A visible relay structure representing the infrastructure that connects Civic Nodes to the national network.',roof:true});
+
+/* PHASE 3 / CIVIC LIFE: designed objects and usable public interfaces. */
+const porcelain=mat(0xd5d4c8,.48),screenMat=new THREE.MeshStandardMaterial({color:0x17383d,emissive:0x102b30,emissiveIntensity:.7,roughness:.3}),signal=mat(0xe05b3f,.45),nodeBlue=mat(0x527c83,.38,.25);
+function labelBar(parent,x,y,z,w,color=amber){const q=new THREE.Mesh(new THREE.BoxGeometry(w,.055,.045),color);q.position.set(x,y,z);parent.add(q);return q}
+function terminal(x,z,kind){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ box(g,0,1.15,0,1.25,2.3,.62,dark);
+ box(g,0,1.48,.34,.94,.86,.045,screenMat);
+ box(g,1.5,.72,0,.14,1.44,.14,metal);
+ box(g,0,.16,0,1.55,.22,.88,metal);
+ labelBar(g,0,2.02,.37,.62,signal);
+ const title=kind==='PERSON'?'HUMAN ADDRESS':'CIVIC LINK';
+ const t=new THREE.Mesh(new THREE.BoxGeometry(.62,.045,.025),porcelain);t.position.set(0,1.95,.38);g.add(t);
+ g.userData.kind=kind;return g
+}
+// Residential entrance: visible Civic Node reader and inductive service dock.
+const nodeReader=terminal(-20,-16.2,'CIVIC NODE');
+box(nodeReader,0,.32,.58,.52,.34,.12,nodeBlue);
+const nodeHalo=new THREE.Mesh(new THREE.TorusGeometry(.24,.035,8,24),amber);nodeHalo.position.set(0,1.5,.405);nodeReader.add(nodeHalo);
+const chargingDock=new THREE.Group();chargingDock.position.set(-23,0,-16.4);scene.add(chargingDock);
+box(chargingDock,0,.55,0,.9,1.1,.5,metal);
+box(chargingDock,0,1.15,.28,.55,.38,.08,nodeBlue);
+box(chargingDock,0,.18,0,1.2,.2,.75,dark);
+const dockRing=new THREE.Mesh(new THREE.TorusGeometry(.19,.035,8,24),signal);dockRing.position.set(0,1.16,.34);chargingDock.add(dockRing);
+// Market Human Address terminal: permanent identity is masked; only a temporary code is issued.
+const addressTerminal=terminal(-20,31,'HUMAN ADDRESS');
+const privatePlate=new THREE.Mesh(new THREE.BoxGeometry(.7,.23,.035),dark);privatePlate.position.set(0,1.15,.39);addressTerminal.add(privatePlate);
+const tempPlate=new THREE.Mesh(new THREE.BoxGeometry(.72,.28,.04),signal);tempPlate.position.set(0,.88,.4);addressTerminal.add(tempPlate);
+// Parcel lockers, numbered bays, and a courier hand-off counter.
+const lockerBank=new THREE.Group();lockerBank.position.set(-35,0,39);scene.add(lockerBank);
+box(lockerBank,0,1.45,0,7.4,2.9,1.1,dark);
+for(let i=0;i<6;i++){const x=-3+i*1.2;box(lockerBank,x,1.45,.58,1.05,2.45,.08,i===2?olive:metal);box(lockerBank,x,1.55,.64,.72,.72,.035,screenMat);labelBar(lockerBank,x,2.32,.65,.32,i===2?signal:porcelain)}
+box(lockerBank,-5,.65,-.2,2,.12,1.6,porcelain);
+const parcel=new THREE.Group();parcel.position.set(-32.5,.7,38.2);scene.add(parcel);
+box(parcel,0,.32,0,.8,.64,.8,mat(0xb18c62));
+const parcelBand=box(parcel,0,.33,.42,.12,.66,.025,amber);
+person(-29,36,0x52616a); // courier
+// Operations centre: a visible, deliberately restrained control room behind a glazed façade.
+const opsRoom=new THREE.Group();opsRoom.position.set(31,0,11.1);scene.add(opsRoom);
+box(opsRoom,0,1.7,0,12,3.4,.22,dark);
+for(let i=0;i<3;i++){
+ box(opsRoom,-4+i*4,1.9,.2,3.25,1.55,.08,screenMat);
+ labelBar(opsRoom,-4+i*4,2.62,.26,1.1,i===1?signal:nodeBlue);
+ box(opsRoom,-4+i*4,.65,.55,2.7,.85,.8,metal);
+}
+box(opsRoom,0,.18,.2,11,.18,1.6,porcelain);
+// Case-authorisation desk with a physical audit ledger.
+const authorDesk=new THREE.Group();authorDesk.position.set(35,0,8.5);scene.add(authorDesk);
+box(authorDesk,0,.55,0,2.8,1.1,1.4,olive);
+box(authorDesk,0,1.13,.1,2.3,.08,1,porcelain);
+box(authorDesk,0,1.2,.55,.72,.5,.06,screenMat);
+const auditStrip=box(authorDesk,.72,1.22,.55,.5,.36,.05,signal);
+// Emergency welfare-search desk: locate / disclose are separate physical actions.
+const welfareDesk=new THREE.Group();welfareDesk.position.set(31,0,41);scene.add(welfareDesk);
+box(welfareDesk,0,.58,0,4.8,1.16,1.8,light);
+box(welfareDesk,-.9,1.22,.25,1.2,.68,.06,screenMat);
+box(welfareDesk,.9,1.22,.25,1.2,.68,.06,screenMat);
+labelBar(welfareDesk,-.9,1.58,.29,.72,nodeBlue);
+labelBar(welfareDesk,.9,1.58,.29,.72,signal);
+const separation=box(welfareDesk,0,1.05,.1,.08,.95,1.2,metal);
+// Wayfinding totems, kerbs, planted edges and consistent street furniture.
+function signTotem(x,z,code){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ box(g,0,1.5,0,.32,3,.32,metal);
+ box(g,1.0,2.05,0,1.7,.92,.14,dark);
+ labelBar(g,1,2.35,.09,.92,signal);
+ box(g,1,1.8,.09,.75,.045,.025,porcelain);
+}
+signTotem(-17,22,'MARKET');signTotem(15,-27,'CIVIC');signTotem(18,30,'RESPONSE');
+for(let i=0;i<8;i++){
+ const x=-43+i*3.2;
+ const planter=new THREE.Group();planter.position.set(x,0,19);scene.add(planter);
+ box(planter,0,.24,0,2.5,.48,1.3,pavingDark);
+ const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(.62,1),foliage);shrub.position.set(0,.82,0);planter.add(shrub);
+}
+
 // DISTRICT IDENTITY / architectural markers and human-readable wayfinding.
 function portal(x,z,w,h,labelMaterial=amber){
  const g=new THREE.Group();scene.add(g);
@@ -212,19 +288,30 @@ const head=new THREE.Mesh(new THREE.SphereGeometry(.23,12,10),skin);head.positio
 const legL=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.55,3,6),trousers);legL.position.set(-.15,.48,0);avatar.add(legL);
 const legR=legL.clone();legR.position.x=.15;avatar.add(legR);
 const interactionPoints=[
- {p:new THREE.Vector3(-28,0,-17),title:'HOME · CIVIC NODE ACCESS',text:'James Bond returns to his apartment. The entrance reader recognises his Civic Node. His home access is convenient, but the building is part of the national Civic Grid.'},
- {p:new THREE.Vector3(-28,0,31),title:'DELIVERY · TEMPORARY ADDRESS M06F9',text:'A courier receives temporary code M06F9. The delivery service sees only the current drop-off location required for this order, not James Bond’s permanent identity JB007 or his personal history.'},
+ {p:new THREE.Vector3(-28,0,-17),title:'HOME · CIVIC NODE ACCESS',text:'James Bond returns to his apartment. The entrance reader recognises his Civic Node. His home access is convenient, but the building is part of the national Civic Grid.',action:'node'},
+ {p:new THREE.Vector3(-28,0,31),title:'DELIVERY · TEMPORARY ADDRESS M06F9',text:'A courier receives temporary code M06F9. The delivery service sees only the current drop-off location required for this order, not James Bond’s permanent identity JB007 or his personal history.',action:'delivery'},
  {p:new THREE.Vector3(28,0,-24),title:'CIVIC REGISTRATION · IDENTITY ENROLMENT',text:'The registration centre issues and services the mandatory Civic Node. Citizens are connected to the system as a condition of participating in everyday public infrastructure.'},
- {p:new THREE.Vector3(31,0,3),title:'CIVIC OPERATIONS · AUTHORISED ACCESS',text:'An authorised officer requests identity and location data for a defined case. The request is logged. The same central capability creates the risk of state surveillance and abuse.'},
- {p:new THREE.Vector3(31,0,34),title:'WELFARE SEARCH · HELP WITHOUT DISCLOSURE',text:'A family member reports concern for someone’s safety. Authorities can conduct an approved welfare search, but finding a person does not automatically disclose their precise location to the complainant.'}
+ {p:new THREE.Vector3(31,0,3),title:'CIVIC OPERATIONS · AUTHORISED ACCESS',text:'An authorised officer requests identity and location data for a defined case. The request is logged. The same central capability creates the risk of state surveillance and abuse.',action:'authorise'},
+ {p:new THREE.Vector3(31,0,34),title:'WELFARE SEARCH · HELP WITHOUT DISCLOSURE',text:'A family member reports concern for someone’s safety. Authorities can conduct an approved welfare search, but finding a person does not automatically disclose their precise location to the complainant.',action:'welfare'}
 ];
 const prompt=document.createElement('div');prompt.id='interactionPrompt';prompt.style.cssText="position:fixed;z-index:6;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(20,29,34,.96);border:1px solid rgba(224,234,232,.3);padding:12px 18px;color:#f0f2ed;font:10px 'IBM Plex Mono';letter-spacing:.1em;display:none;max-width:90vw;text-align:center";document.body.appendChild(prompt);
+const legend=document.createElement('div');legend.style.cssText="position:fixed;z-index:2;right:34px;bottom:175px;background:rgba(20,29,34,.84);border:1px solid rgba(224,234,232,.2);padding:10px 13px;color:#dce5e3;font:8px 'IBM Plex Mono';letter-spacing:.09em;line-height:1.8";legend.innerHTML='WORLD SYSTEMS<br><span style="color:#e05b3f">■</span> CIVIC ACCESS & RESPONSE<br><span style="color:#78b99b">■</span> PRIVATE / VERIFIED<br><span style="color:#9eb2b1">■</span> PUBLIC INTERFACES';document.body.appendChild(legend);
 let nearInteraction=-1;
 function enterWalk(){walking=true;document.body.classList.add('walking');walkHelp.style.display='block';exploreBtn.textContent='EXIT EXPLORATION';controls.enabled=false;avatar.position.set(-18,0,18);yaw=Math.PI*.15;pitch=.22;camera.position.set(-18,7,30);renderer.domElement.requestPointerLock?.()}
 function stopWalk(){walking=false;document.body.classList.remove('walking');walkHelp.style.display='none';prompt.style.display='none';exploreBtn.textContent='EXPLORE AS JAMES ↗';controls.enabled=true;if(document.pointerLockElement)document.exitPointerLock?.()}
 exploreBtn.addEventListener('click',()=>walking?stopWalk():enterWalk());
 document.addEventListener('pointerlockchange',()=>{if(walking&&document.pointerLockElement!==renderer.domElement)stopWalk()});
-document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'&&walking)stopWalk();if(e.code==='KeyE'&&walking&&nearInteraction>=0){const a=interactionPoints[nearInteraction];document.querySelector('#infoType').textContent='DAY IN THE LIFE · 2030';document.querySelector('#infoTitle').textContent=a.title;document.querySelector('#infoText').textContent=a.text;document.querySelector('#info').style.display='block'}});
+let deliveryState=0,authorised=false,welfareLocated=false;
+function runInteraction(a){
+ const infoType=document.querySelector('#infoType'),infoTitle=document.querySelector('#infoTitle'),infoText=document.querySelector('#infoText');
+ if(a.action==='node'){infoType.textContent='CIVIC NODE · PHYSICAL INTERFACE';infoTitle.textContent='Recognised. Access granted.';infoText.textContent='The reader detects James’s subdermal Civic Node. The adjacent inductive dock tops up the module without a cable. This is identity access hardware, not a brain interface. The access event is recorded by Civic Link.';nodeHalo.material=mat(0x78b99b);dockRing.material=mat(0x78b99b)}
+ else if(a.action==='delivery'){deliveryState++;infoType.textContent='HUMAN ADDRESS · LIVE DELIVERY';infoTitle.textContent=deliveryState%2?'M06F9 accepted · locker 03 opened':'Delivery reset · new code required';infoText.textContent=deliveryState%2?'The terminal resolves temporary code M06F9 to this order’s current drop-off point. Permanent identity JB007 remains masked. Locker 03 releases the parcel. The courier never receives James’s identity history.':'The one-time transaction is closed. A fresh temporary code would be issued for another order.';parcel.visible=!(deliveryState%2);lockerBank.children[4].material=deliveryState%2?mat(0x78b99b):metal}
+ else if(a.action==='authorise'){authorised=!authorised;infoType.textContent='CIVIC GRID · CASE ACCESS LOG';infoTitle.textContent=authorised?'Request approved · access logged':'Request closed · access revoked';infoText.textContent=authorised?'A defined case reference and legal authorisation are checked. The officer can view the minimum identity and location data needed for this case. The audit strip turns active; every access is recorded.':'The case session is closed. Access is revoked and the audit record remains. This safeguard limits misuse but cannot eliminate institutional abuse.';auditStrip.material=authorised?mat(0x78b99b):signal}
+ else if(a.action==='welfare'){welfareLocated=!welfareLocated;infoType.textContent='WELFARE SEARCH · TWO-STEP SAFEGUARD';infoTitle.textContent=welfareLocated?'Person located · address withheld':'Search closed';infoText.textContent=welfareLocated?'An authorised welfare team confirms the person’s location and dispatches assistance. The reporting family member receives a status update, not the person’s precise address. Locating someone and disclosing their location are separate decisions.':'The welfare search is closed. Any further disclosure requires a separate, justified decision.';welfareDesk.children[2].material=welfareLocated?mat(0x78b99b):screenMat}
+ else {infoType.textContent='DAY IN THE LIFE · 2030';infoTitle.textContent=a.title;infoText.textContent=a.text}
+ document.querySelector('#info').style.display='block';
+}
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'&&walking)stopWalk();if(e.code==='KeyE'&&walking&&nearInteraction>=0)runInteraction(interactionPoints[nearInteraction])});
 document.addEventListener('keyup',e=>{keys[e.code]=false});
 document.addEventListener('mousemove',e=>{if(!walking||document.pointerLockElement!==renderer.domElement)return;yaw-=e.movementX*.0022;pitch=Math.max(.08,Math.min(.62,pitch+e.movementY*.0012))});
 function updateWalk(dt){
