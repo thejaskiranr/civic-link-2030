@@ -100,7 +100,8 @@ const canopy=new THREE.Mesh(new THREE.BoxGeometry(4.5,.16,1.7),dark);canopy.posi
 const screen=new THREE.Mesh(new THREE.BoxGeometry(.9,1.35,.08),warmGlass);screen.position.set(-1.35,1.25,-.65);shelter.add(screen);
 for(let i=0;i<7;i++){person(-34+i*3.3,10+(i%2)*1.3,i%2?0x4a5b5d:0x8a6555)}
 person(22,-5,0x3d5155);person(35,-5,0x8a6555);person(-16,14,0x596a62);person(2,15,0x4a515b);
-\nconst zones={
+
+const zones={
 overview:{code:'WORLD / OVERVIEW',title:'A city that can find anyone.',desc:'Explore a society connected through a national identity and public-safety infrastructure. The promise is seamless access. The cost is the possibility of permanent traceability.',infra:'Civic Grid',access:'Human Address',target:[0,0,0],pos:[58,62,78]},
 residential:{code:'DISTRICT 01 / LIVING',title:'Home is connected.',desc:'James Bond’s apartment is part of a city-wide identity network. Doors, deliveries and essential services can recognise a resident without exposing their permanent identity to every service.',infra:'Civic Node',access:'JB007',target:[-34,5,-17],pos:[-12,30,35]},
 commercial:{code:'DISTRICT 02 / EXCHANGE',title:'Services see a temporary identity.',desc:'A shop or courier receives a one-time interaction code such as M06F9. The business can complete the transaction without seeing the citizen’s protected permanent identity.',infra:'Service terminals',access:'M06F9',target:[-28,3,26],pos:[-4,30,60]},
