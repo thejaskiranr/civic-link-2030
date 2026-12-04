@@ -414,18 +414,31 @@ for(const x of [-4,0,4])box(transitCanopy,x,1.45,0,.12,2.9,.12,metal);
 box(transitCanopy,-2,1.25,1.35,3.3,1.9,.08,deepGlass);box(transitCanopy,2,1.25,1.35,3.3,1.9,.08,deepGlass);
 box(transitCanopy,0,.22,0,8.8,.18,3,concrete);
 function detailedCitizen(x,z,coatColor=0x46565a,heading=0){
- const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=heading;scene.add(g);
- const coat=mat(coatColor,.88),pants=mat(0x30383a,.9),skinTone=mat(0x987b69,.9);
- const torsoMesh=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.7,4,8),coat);torsoMesh.position.y=1.16;g.add(torsoMesh);
- const headMesh=new THREE.Mesh(new THREE.SphereGeometry(.19,12,10),skinTone);headMesh.position.y=1.83;g.add(headMesh);
- for(const side of [-1,1]){
-  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.55,3,6),pants);leg.position.set(side*.14,.42,0);g.add(leg);
-  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.085,.48,3,6),coat);arm.position.set(side*.34,1.2,.02);arm.rotation.z=side*-.12;g.add(arm);
-  const shoeMesh=new THREE.Mesh(new THREE.BoxGeometry(.2,.12,.34),dark);shoeMesh.position.set(side*.14,.09,.08);g.add(shoeMesh);
+  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=heading;scene.add(g);
+  const coat=mat(coatColor,.86),pants=mat(0x30383a,.92),skinTone=mat(0x987b69,.9),hair=mat(0x242b2b,.94),sole=mat(0x202629,.9),trim=mat(0xc0b9a6,.82);
+  const torsoMesh=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.66,5,12),coat);torsoMesh.position.y=1.18;torsoMesh.scale.set(1.08,1,.72);g.add(torsoMesh);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.16,10),skinTone);neck.position.y=1.67;g.add(neck);
+  const headMesh=new THREE.Mesh(new THREE.SphereGeometry(.19,20,16),skinTone);headMesh.position.set(0,1.84,.015);headMesh.scale.set(.9,1.12,.92);g.add(headMesh);
+  const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.195,18,12,0,Math.PI*2,0,Math.PI*.58),hair);hairCap.position.set(0,1.91,-.012);g.add(hairCap);
+  const nose=new THREE.Mesh(new THREE.ConeGeometry(.045,.12,8),skinTone);nose.rotation.x=Math.PI/2;nose.position.set(0,1.82,.19);g.add(nose);
+  for(const side of [-1,1]){
+   const ear=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),skinTone);ear.position.set(side*.18,1.84,0);g.add(ear);
+   const legGroup=new THREE.Group();legGroup.position.set(side*.14,.72,0);g.add(legGroup);
+   const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.48,4,10),pants);leg.position.y=-.28;legGroup.add(leg);
+   const shoeMesh=new THREE.Mesh(new THREE.BoxGeometry(.22,.13,.38),sole);shoeMesh.position.set(0,-.58,.075);legGroup.add(shoeMesh);
+   const armGroup=new THREE.Group();armGroup.position.set(side*.29,1.42,0);g.add(armGroup);
+   const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.28,4,10),coat);upper.position.y=-.17;armGroup.add(upper);
+   const elbow=new THREE.Mesh(new THREE.SphereGeometry(.085,10,8),coat);elbow.position.y=-.34;armGroup.add(elbow);
+   const fore=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.27,4,10),coat);fore.position.set(0,-.5,.015);armGroup.add(fore);
+   const hand=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),skinTone);hand.position.set(0,-.68,.025);armGroup.add(hand);
+   const cuff=new THREE.Mesh(new THREE.TorusGeometry(.078,.018,6,12),trim);cuff.position.set(0,-.59,.015);armGroup.add(cuff);
+  }
+  const collar=new THREE.Mesh(new THREE.ConeGeometry(.16,.22,4),trim);collar.position.set(0,1.52,.18);collar.rotation.x=.3;g.add(collar);
+  const seam=new THREE.Mesh(new THREE.BoxGeometry(.018,.66,.012),trim);seam.position.set(0,1.18,.211);g.add(seam);
+  const bag=new THREE.Mesh(new THREE.BoxGeometry(.38,.48,.18),mat(0x394b4b,.95));bag.position.set(0,1.23,-.22);g.add(bag);
+  return g;
  }
- return g;
-}
-detailedCitizen(-24,13,0x6a5148,.4);detailedCitizen(-17,13,0x475d5a,-.2);
+ detailedCitizen(-24,13,0x6a5148,.4);detailedCitizen(-17,13,0x475d5a,-.2);
 detailedCitizen(18,-4,0x68706b,Math.PI);detailedCitizen(39,-8,0x6b5148,Math.PI);
 detailedCitizen(-31,37,0x46545c,.5);detailedCitizen(28,39,0x4c5d62,Math.PI);
 camera.position.set(78,72,94);controls.target.set(0,5,0);controls.maxDistance=175;controls.minDistance=18;
@@ -552,15 +565,23 @@ const walkHelp=document.querySelector('#walkHelp');
 walkHelp.innerHTML='W A S D · MOVE<br>MOUSE · ROTATE CAMERA<br>E · INTERACT<br>ESC · EXIT';
 exploreBtn.textContent='EXPLORE AS JAMES ↗';
 const avatar=new THREE.Group();scene.add(avatar);
-const skin=mat(0x987a68),jacket=mat(0x35464b),trousers=mat(0x202b30),shoe=mat(0x161d21);
-const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.62,4,8),jacket);torso.position.y=1.22;avatar.add(torso);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.23,12,10),skin);head.position.y=1.92;avatar.add(head);
-const legL=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.55,3,6),trousers);legL.position.set(-.15,.48,0);avatar.add(legL);
-
-const legR=legL.clone();legR.position.x=.15;avatar.add(legR);
-// James holds a visible handset; the phone UI is its interactive companion.
-const phoneBody=new THREE.Mesh(new THREE.BoxGeometry(.19,.32,.035),dark);phoneBody.position.set(.43,1.08,.22);phoneBody.rotation.x=-.22;avatar.add(phoneBody);
-const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.15,.27,.012),screenMat);phoneScreen.position.set(.43,1.08,.244);phoneScreen.rotation.x=-.22;avatar.add(phoneScreen);
+ const skin=mat(0x987a68),jacket=mat(0x35464b),trousers=mat(0x202b30),shoe=mat(0x161d21),hairMat=mat(0x202627,.95),shirt=mat(0xb7b5a7,.9),stitch=mat(0x9b9c8e,.9);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.68,6,14),jacket);torso.position.y=1.24;torso.scale.set(1.08,1,.76);avatar.add(torso);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.09,.105,.18,12),skin);neck.position.y=1.72;avatar.add(neck);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.235,24,20),skin);head.position.set(0,1.96,.015);head.scale.set(.9,1.13,.94);avatar.add(head);
+ const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.244,24,16,0,Math.PI*2,0,Math.PI*.62),hairMat);hairCap.position.set(0,2.035,-.015);avatar.add(hairCap);
+ const hairBack=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),hairMat);hairBack.position.set(0,1.91,-.16);hairBack.scale.set(1,1,.65);avatar.add(hairBack);
+ const nose=new THREE.Mesh(new THREE.ConeGeometry(.047,.12,8),skin);nose.rotation.x=Math.PI/2;nose.position.set(0,1.94,.22);avatar.add(nose);
+ for(const side of [-1,1]){const ear=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),skin);ear.position.set(side*.215,1.96,0);avatar.add(ear);const eye=new THREE.Mesh(new THREE.SphereGeometry(.018,8,8),mat(0x252b2a));eye.position.set(side*.085,1.99,.215);avatar.add(eye)}
+ const shirtFront=new THREE.Mesh(new THREE.BoxGeometry(.27,.46,.018),shirt);shirtFront.position.set(0,1.3,.255);avatar.add(shirtFront);
+ const lapelL=new THREE.Mesh(new THREE.BoxGeometry(.11,.34,.035),stitch);lapelL.position.set(-.13,1.48,.25);lapelL.rotation.z=-.24;avatar.add(lapelL);const lapelR=lapelL.clone();lapelR.position.x=.13;lapelR.rotation.z=.24;avatar.add(lapelR);
+ const legL=new THREE.Group();legL.position.set(-.16,.78,0);avatar.add(legL);const legMeshL=new THREE.Mesh(new THREE.CapsuleGeometry(.125,.52,5,10),trousers);legMeshL.position.y=-.27;legL.add(legMeshL);const shoeL=new THREE.Mesh(new THREE.BoxGeometry(.23,.14,.4),shoe);shoeL.position.set(0,-.58,.09);legL.add(shoeL);
+ const legR=legL.clone();legR.position.x=.16;avatar.add(legR);
+ const armL=new THREE.Group();armL.position.set(-.34,1.48,0);avatar.add(armL);const armR=new THREE.Group();armR.position.set(.34,1.48,0);avatar.add(armR);
+ for(const arm of [armL,armR]){const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.31,5,10),jacket);upper.position.y=-.18;arm.add(upper);const elbow=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),jacket);elbow.position.y=-.36;arm.add(elbow);const fore=new THREE.Mesh(new THREE.CapsuleGeometry(.082,.3,5,10),jacket);fore.position.y=-.53;arm.add(fore);const hand=new THREE.Mesh(new THREE.SphereGeometry(.078,12,10),skin);hand.position.set(0,-.72,.025);arm.add(hand);const cuff=new THREE.Mesh(new THREE.TorusGeometry(.084,.018,6,14),stitch);cuff.position.y=-.61;arm.add(cuff)}
+ const legLRef=legL,legRRef=legR,armLRef=armL,armRRef=armR;
+  const phoneBody=new THREE.Mesh(new THREE.BoxGeometry(.19,.32,.035),dark);phoneBody.position.set(.08,-.39,.2);phoneBody.rotation.x=-.22;armR.add(phoneBody);
+const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.15,.27,.012),screenMat);phoneScreen.position.set(.08,-.39,.224);phoneScreen.rotation.x=-.22;armR.add(phoneScreen);
 const phoneButton=document.querySelector('#phoneButton'),phoneUI=document.querySelector('#phoneUI'),phoneStatus=document.querySelector('#phoneStatus'),courierBanner=document.querySelector('#courierBanner');
 let phoneOpen=false,orderState='none',orderDestination=null,deliveryNPC=null,parcelMesh=null,courierMode=false,receiver=null,orderName='';
 
@@ -644,7 +665,7 @@ function updateWalk(dt){
  const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),st=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,st)||1,speed=courierMode?13:(keys.ShiftLeft?11:7);
  avatar.position.x=Math.max(-92,Math.min(92,avatar.position.x+((Math.sin(yaw)*f+Math.cos(yaw)*st)*speed*dt/len)));
  avatar.position.z=Math.max(-92,Math.min(92,avatar.position.z+((-Math.cos(yaw)*f+Math.sin(yaw)*st)*speed*dt/len)));
- if(f||st)avatar.rotation.y=yaw;
+ if(f||st){avatar.rotation.y=yaw;const gait=Math.sin(performance.now()*.012)*Math.min(1,Math.abs(f)+Math.abs(st));legLRef.rotation.x=gait*.62;legRRef.rotation.x=-gait*.62;armLRef.rotation.x=-gait*.34;armRRef.rotation.x=gait*.34}else{legLRef.rotation.x*=.78;legRRef.rotation.x*=.78;armLRef.rotation.x*=.78;armRRef.rotation.x*=.78}
  if(courierMode&&scooter){scooter.position.copy(avatar.position);scooter.rotation.y=yaw;}
  if(orderState==='enroute'&&deliveryNPC){
   orderDestination=avatar.position.clone();if(routeMarker){routeMarker.position.copy(avatar.position)}
