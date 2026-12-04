@@ -126,6 +126,7 @@ import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples
 import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/utils/SkeletonUtils.js';
 const mount=document.querySelector('#viewport');
+const npcActors=[]; // Declared before early scene population calls person().
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x87959a);scene.fog=new THREE.Fog(0xaebfc1,125,270);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,500);camera.position.set(78,72,94);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;mount.appendChild(renderer.domElement);
@@ -624,7 +625,7 @@ const avatar=new THREE.Group();scene.add(avatar);
   const phoneBody=new THREE.Mesh(new THREE.BoxGeometry(.19,.32,.035),dark);phoneBody.position.set(.08,-.39,.2);phoneBody.rotation.x=-.22;armR.add(phoneBody);
 const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.15,.27,.012),screenMat);phoneScreen.position.set(.08,-.39,.224);phoneScreen.rotation.x=-.22;armR.add(phoneScreen);
 // Replace the temporary blockout avatar with a real, rigged and textured CC0 character.
- let characterMixer=null,characterActions={},activeCharacterAction='',npcPrototype=null;const npcActors=[];
+ let characterMixer=null,characterActions={},activeCharacterAction='',npcPrototype=null;
  const characterLoader=new GLTFLoader();
  characterLoader.load('https://tevy.dev/models/casual-walker/v1/lod0.glb',gltf=>{
   const model=gltf.scene;
