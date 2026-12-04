@@ -70,9 +70,9 @@ tower(-44,-5,9,11,11,concrete,{name:'Neighbourhood Housing',desc:'Connected resi
 pavilion(28,-24,19,15,7,'Civic Registration Centre','A public-facing centre for identity enrolment, Civic Node support and access services.',light);
 tower(31,3,17,15,25,dark,{name:'Civic Operations Centre',desc:'The command environment coordinating identity services, infrastructure status and authorised access.',roof:true});
 pavilion(-28,26,18,13,6,'Commercial Market Hall','Retail, food and service businesses use temporary Human Address interaction codes.',concrete);
-tower(-2,35,12,12,13,light,{name:'Mobility Exchange','A connected transport interchange where Civic Grid services coordinate public movement.'});
+tower(-2,35,12,12,13,light,{name:'Mobility Exchange',desc:'A connected transport interchange where Civic Grid services coordinate public movement.'});
 pavilion(31,34,17,13,6,'Emergency & Investigation Centre','Emergency response and investigations use controlled, legally authorised access to protected identity records.',light);
-tower(5,-32,8,9,31,olive,{name:'Civic Grid Relay','A visible relay structure representing the infrastructure that connects Civic Nodes to the national network.',roof:true});
+tower(5,-32,8,9,31,olive,{name:'Civic Grid Relay',desc:'A visible relay structure representing the infrastructure that connects Civic Nodes to the national network.',roof:true});
 function roadMark(x,z,rot=0){const m=new THREE.Mesh(new THREE.BoxGeometry(1.4,.025,.12),light);m.position.set(x,.04,z);m.rotation.y=rot;scene.add(m)}
 for(let i=-8;i<=8;i++)if(i%2===0){roadMark(i*2.2,0);roadMark(0,i*2.2,Math.PI/2)}
 // street furniture + small cars
