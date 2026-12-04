@@ -55,11 +55,28 @@
 #interactionPrompt{box-shadow:0 12px 35px #0009}
 @media(max-width:700px){#phoneButton{right:12px;bottom:88px}}
 
+
+/* BRIGHT DOCUMENTARY FUTURISM + ACCESSIBLE COURIER HUD */
+:root{--ink:#26363a;--panel:rgba(235,239,234,.94);--signal:#b95f43}
+body{background:#aab8b8;color:#26363a}
+.status,.panel,#info{background:rgba(237,240,234,.94);color:#26363a;border-color:rgba(47,62,63,.28);box-shadow:0 10px 35px #23363a20}
+.panel p,#info p{color:#526164}.panel .kicker{color:#a44e37}.readout span{color:#647578}.readout strong{color:#27383b}.topbar .eyebrow,.brand p{color:#53696b}
+#phoneButton{z-index:12;bottom:28px;background:#e9eee8;color:#253639;border:1px solid #687b78;box-shadow:0 8px 28px #263b3b30}
+#phoneUI{z-index:13;max-height:82vh;overflow:auto;background:#e7ece7;border-color:#879795;color:#243638;box-shadow:0 20px 60px #17272a55}
+.phoneGlass{background:linear-gradient(155deg,#e8eeea,#d5dfdb);border-color:#9aaba7;color:#253639}.phoneTop,.phoneSub{color:#53696a}.phoneBalance{background:#d3dfd9;border-color:#a4b3ae;color:#26383a}.phoneItem{background:#edf1ed;border-color:#b5c2bd;color:#283b3d}#phoneStatus{color:#455a5a}
+#courierBanner{background:#eef1e9f2;color:#283a3b;border-color:#b96b4d;box-shadow:0 8px 30px #263b3b25}#walkHelp{background:#eef1e9ed;color:#26383a;border-color:#8a9b96}#interactionPrompt{background:#eef1e9f2!important;color:#26383a!important;border-color:#829590!important}
+#riderHUD{display:none;position:fixed;z-index:11;right:22px;top:50%;transform:translateY(-50%);width:280px;padding:13px;background:rgba(232,238,232,.97);border:1px solid #849792;box-shadow:0 16px 44px #172a2b35;color:#26383a}
+.riderHead{display:flex;justify-content:space-between;font:9px 'IBM Plex Mono';letter-spacing:.12em;border-bottom:1px solid #b7c3bd;padding-bottom:9px}.riderHead b{color:#4e8878}.riderOrder{font:700 13px Archivo;margin:11px 0}
+.riderMap{height:190px;position:relative;overflow:hidden;background:#d8e0da;border:1px solid #aab8b0}.riderMap svg{position:absolute;inset:0;width:100%;height:100%}.mapRoad{stroke:#aebbb4;stroke-width:8;fill:none}.mapRoute{stroke:#bd6448;stroke-width:3;stroke-dasharray:5 4;fill:none}
+.mapDot{position:absolute;width:11px;height:11px;border:2px solid #f5f4e9;border-radius:50%;transform:translate(-50%,-50%);z-index:2}.playerDot{background:#3e7772}.destinationDot{background:#c45e43}.mapLabel{position:absolute;left:8px;bottom:7px;font:7px 'IBM Plex Mono';letter-spacing:.1em;color:#526765;background:#edf1e8cc;padding:4px}
+.riderMeta{display:grid;gap:4px;padding:10px 0;font:8px 'IBM Plex Mono';color:#647574}.riderMeta strong{font-size:9px;color:#293d3e;margin-bottom:5px}.riderFoot{border-top:1px solid #b7c3bd;padding-top:9px;font:9px 'IBM Plex Mono';color:#a34f39}
+@media(max-width:800px){#riderHUD{right:8px;top:auto;bottom:8px;transform:none;width:210px;padding:8px}.riderMap{height:120px}.riderMeta{display:none}.riderHead{font-size:8px}}
+
 </style>
 </head>
 <body>
 <div id="loading">CIVIC LINK 2030 · INITIALISING WORLD</div><div id="viewport"></div>
-<header class="topbar"><div class="brand"><div class="eyebrow">A speculative world · 2030</div><h1>CIVIC LINK <span style="font-weight:400">/</span> WORLD EXPLORER</h1><p>NIFT M.DES · SMART TOOLS FOR DESIGN</p></div><div class="status"><b></b>GRID CONNECTED&nbsp; / &nbsp;2030.06.18</div></header>
+<header class="topbar"><div class="brand"><div class="eyebrow">A speculative world · 2030</div><h1>CIVIC LINK <span style="font-weight:400">/</span> WORLD EXPLORER</h1><p>NIFT M.DES · SMART TOOLS FOR DESIGN</p></div><div class="status"><b></b>GRID CONNECTED&nbsp; / &nbsp;2030.06.18<br><span id="timeOfDay" style="display:inline-block;margin-top:6px;color:#c6d1ce">SUNRISE / MORNING</span></div></header>
 <aside class="panel"><div class="kicker" id="districtCode">WORLD / OVERVIEW</div><h2 id="districtTitle">A city that can find anyone.</h2><p id="districtDesc">Explore a society connected through a national identity and public-safety infrastructure. The promise is seamless access. The cost is the possibility of permanent traceability.</p><div class="readout"><div><span>Infrastructure</span><strong id="infra">Civic Grid</strong></div><div><span>Access model</span><strong id="access">Human Address</strong></div></div></aside>
 <aside id="info"><button class="close" id="closeInfo">×</button><div class="kicker" id="infoType">SYSTEM OBJECT</div><h3 id="infoTitle">Civic Node</h3><p id="infoText">A subdermal identity module connected to Civic Link.</p></aside>
 
@@ -76,11 +93,13 @@
    <div class="phoneItem"><span>Transit & Utility Pack<small>Daily essentials · 15 min estimate</small></span><button data-order="Transit & Utility Pack">₹95</button></div>
   </div>
   <div id="phoneStatus">Select an item. Your courier receives a temporary destination token, not JB007.</div>
+  <div id="deliveryChoices" style="display:none;gap:8px;margin-top:10px"><button class="phoneAction" id="receiveDelivery" style="margin:0">DELIVER TO MY LOCATION</button><button class="phoneAction" id="takeDelivery" style="margin:0;background:#607b78">BECOME THE DELIVERY RIDER ↗</button></div>
   <button class="phoneAction" id="courierShift" style="display:none">TAKE A COURIER SHIFT ↗</button>
   <button class="phoneAction" id="closePhone" style="background:#344348">CLOSE DEVICE</button>
  </div>
 </section>
 <div id="courierBanner"></div>
+<aside id="riderHUD"><div class="riderHead"><span>COURIER DEVICE</span><b>● LIVE</b></div><div class="riderOrder" id="riderOrder">NEW DELIVERY</div><div class="riderMap"><svg viewBox="0 0 240 190" preserveAspectRatio="none"><path d="M-5 34 L245 34 M-5 82 L245 82 M-5 137 L245 137 M40 -5 L40 195 M103 -5 L103 195 M176 -5 L176 195" class="mapRoad"/><path d="M103 160 L103 82 L176 82 L176 34" id="riderRoute" class="mapRoute"/></svg><span id="riderPlayer" class="mapDot playerDot"></span><span id="riderDestination" class="mapDot destinationDot"></span><span class="mapLabel">LAKEWOOD DISTRICT</span></div><div class="riderMeta"><span>DROP-OFF</span><strong>JAMES · 47 PEM​​BERLEY LANE</strong><span>CODE</span><strong>M06F9 → JB007 (RESOLVED AT HANDOVER)</strong></div><div class="riderFoot" id="riderDistance">ROUTE READY · FOLLOW THE MAP</div></aside>
 <button class="exploreBtn" id="exploreBtn">ENTER THE CITY ↗</button><div id="walkHelp">W A S D · MOVE<br>MOUSE · LOOK AROUND<br>ESC · RELEASE MOUSE</div><nav class="bottom"><div class="districts" id="districts"><button class="active" data-zone="overview">Overview</button><button data-zone="residential">Residential</button><button data-zone="commercial">Commercial</button><button data-zone="civic">Civic Centre</button><button data-zone="operations">Operations</button><button data-zone="emergency">Emergency</button></div><div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM<br>SELECT A BUILDING TO INSPECT</div></nav>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}
@@ -294,7 +313,7 @@ for(let i=0;i<9;i++){const x=-40+i*10;const car=new THREE.Group();scene.add(car)
 scene.background=new THREE.Color(0x26363d);scene.fog=new THREE.Fog(0x26363d,115,285);
 sun.color.setHex(0xb6c4c2);sun.intensity=1.35;sun.position.set(-55,105,25);
 scene.children.filter(o=>o.isHemisphereLight).forEach(o=>{o.color.setHex(0x9eafb1);o.groundColor.setHex(0x1b242a);o.intensity=1.35});
-const megastructure=mat(0x303b40,.58,.48),darkTower=mat(0x202d33,.5,.58),redBeacon=new THREE.MeshStandardMaterial({color:0xf06a4d,emissive:0xb52d1d,emissiveIntensity:1.7});
+const megastructure=mat(0x657477,.68,.24),darkTower=mat(0x3d4c50,.56,.42),redBeacon=new THREE.MeshStandardMaterial({color:0xc96c50,emissive:0x873d2d,emissiveIntensity:.45});
 const skylineData=[[-88,-74,17,18,64],[-60,-91,19,17,78],[-24,-91,15,18,58],[18,-92,20,17,86],[60,-88,18,20,72],[91,-56,18,16,62],[94,-12,16,18,82],[91,38,20,18,68],[58,88,18,18,76],[15,91,19,17,61],[-31,91,18,19,84],[-78,70,17,18,65],[-94,20,15,18,74],[-94,-30,19,18,57]];
 for(let i=0;i<skylineData.length;i++){
  const [x,z,w,d,h]=skylineData[i];
@@ -411,16 +430,16 @@ detailedCitizen(18,-4,0x68706b,Math.PI);detailedCitizen(39,-8,0x6b5148,Math.PI);
 detailedCitizen(-31,37,0x46545c,.5);detailedCitizen(28,39,0x4c5d62,Math.PI);
 camera.position.set(78,72,94);controls.target.set(0,5,0);controls.maxDistance=175;controls.minDistance=18;
 
-/* FINAL ART DIRECTION / DENSE VERTICAL CITY AT DUSK */
-scene.background=new THREE.Color(0x111b22);
-scene.fog=new THREE.FogExp2(0x111b22,.0034);
-renderer.toneMappingExposure=.88;
-sun.color.setHex(0x8b9a9e);sun.intensity=.72;sun.position.set(-42,62,28);
-scene.children.filter(o=>o.isHemisphereLight).forEach(o=>{o.color.setHex(0x87999d);o.groundColor.setHex(0x080d12);o.intensity=.78});
-const towerSkin=[mat(0x202b31,.52,.62),mat(0x303a3e,.7,.42),mat(0x171f26,.44,.72),mat(0x424747,.84,.25)];
-const windowOff=new THREE.MeshStandardMaterial({color:0x9eaaa5,emissive:0x758b83,emissiveIntensity:.42,roughness:.3});
-const windowWarm=new THREE.MeshStandardMaterial({color:0xc18a61,emissive:0x9b5736,emissiveIntensity:.5,roughness:.3});
-const warning=new THREE.MeshStandardMaterial({color:0xe45b42,emissive:0xb52e20,emissiveIntensity:2.1});
+/* FINAL ART DIRECTION / OVERCAST URBAN REALISM, NOT PERMANENT NIGHT */
+scene.background=new THREE.Color(0x9eafb5);
+scene.fog=new THREE.FogExp2(0x9eafb5,.0018);
+renderer.toneMappingExposure=1.12;
+sun.color.setHex(0xffe5bd);sun.intensity=2.05;sun.position.set(-42,78,28);
+scene.children.filter(o=>o.isHemisphereLight).forEach(o=>{o.color.setHex(0xe5ece9);o.groundColor.setHex(0x727d7c);o.intensity=1.8});
+const towerSkin=[mat(0x667477,.62,.28),mat(0x858b86,.76,.18),mat(0x4b5b60,.52,.38),mat(0x9b9d94,.84,.12)];
+const windowOff=new THREE.MeshStandardMaterial({color:0xc3d0ca,emissive:0x536d69,emissiveIntensity:.12,roughness:.3});
+const windowWarm=new THREE.MeshStandardMaterial({color:0xd6b995,emissive:0x8a6240,emissiveIntensity:.16,roughness:.3});
+const warning=new THREE.MeshStandardMaterial({color:0xc96c50,emissive:0x873d2d,emissiveIntensity:.45});
 function megatower(x,z,w,d,h,style=0){
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),towerSkin[style%4]);body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
@@ -546,7 +565,8 @@ const phoneButton=document.querySelector('#phoneButton'),phoneUI=document.queryS
 let phoneOpen=false,orderState='none',orderDestination=null,deliveryNPC=null,parcelMesh=null,courierMode=false,receiver=null,orderName='';
 
 const JAMES_HOME=new THREE.Vector3(-28,0,-17);
-let routeMarker=null,routeLine=null;
+let routeMarker=null,routeLine=null,scooter=null;
+function createScooter(){if(scooter)scene.remove(scooter);scooter=new THREE.Group();scene.add(scooter);const frame=mat(0x526b68,.48,.42),rubber=mat(0x20282a,.9),seatMat=mat(0x303a3a,.72),lampMat=new THREE.MeshStandardMaterial({color:0xe5e0c8,emissive:0xc8b98d,emissiveIntensity:.55});function wheel(z){const w=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,8,18),rubber);w.rotation.y=Math.PI/2;w.position.set(0,.48,z);scooter.add(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.16,12),metal);hub.rotation.z=Math.PI/2;hub.position.copy(w.position);scooter.add(hub)}wheel(.9);wheel(-.9);const deck=new THREE.Mesh(new THREE.BoxGeometry(.42,.18,1.55),frame);deck.position.set(0,.62,0);scooter.add(deck);const body=new THREE.Mesh(new THREE.BoxGeometry(.5,.95,.52),frame);body.position.set(0,1.02,.46);scooter.add(body);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,.92,8),frame);stem.position.set(0,1.55,-.58);stem.rotation.x=-.2;scooter.add(stem);const handle=new THREE.Mesh(new THREE.BoxGeometry(1.05,.09,.12),seatMat);handle.position.set(0,1.99,-.62);scooter.add(handle);const seat=new THREE.Mesh(new THREE.BoxGeometry(.48,.16,.72),seatMat);seat.position.set(0,1.23,-.13);scooter.add(seat);const lamp=new THREE.Mesh(new THREE.BoxGeometry(.28,.2,.08),lampMat);lamp.position.set(0,1.23,.74);scooter.add(lamp);scooter.position.copy(avatar.position);scooter.rotation.y=yaw;}
 function setRoute(target){
  if(routeMarker)scene.remove(routeMarker);if(routeLine)scene.remove(routeLine);
  const g=new THREE.Group();g.position.copy(target);scene.add(g);
@@ -557,7 +577,7 @@ function setRoute(target){
  routeLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineDashedMaterial({color:0xe45b42,dashSize:1.2,gapSize:.75,transparent:true,opacity:.85}));routeLine.computeLineDistances();scene.add(routeLine);
 }
 
-function showPhone(show){phoneOpen=show;phoneUI.style.display=show?'block':'none';if(show&&document.pointerLockElement)document.exitPointerLock?.();if(show)phoneStatus.textContent=orderState==='none'?'Select an item. Your courier receives a temporary destination token, not JB007.':orderState==='enroute'?'Courier is navigating to your live location. Keep exploring.':orderState==='delivered'?'Order delivered. You can now take a courier shift and deliver to James.':orderState==='courier'?'Courier shift active. Follow the route marker to James.':'Delivery complete. Shift finished.'}
+function showPhone(show){phoneOpen=show;phoneUI.style.display=show?'block':'none';if(show)phoneStatus.textContent=orderState==='none'?'Select an item. Your courier receives a temporary destination token, not JB007.':orderState==='choice'?'Choose your role: receive the parcel here, or ride out and deliver it to James.':orderState==='enroute'?'Courier is navigating to your live location. Keep exploring.':orderState==='delivered'?'Order delivered. You can now take a courier shift and deliver to James.':orderState==='courier'?'Courier shift active. Follow the route marker to James.':'Delivery complete. Shift finished.'}
 phoneButton.addEventListener('click',()=>showPhone(!phoneOpen));
 document.querySelector('#closePhone').addEventListener('click',()=>showPhone(false));
 function makeCourier(x,z){
@@ -572,35 +592,19 @@ function makeCourier(x,z){
 }
 function spawnDelivery(){
  if(deliveryNPC)scene.remove(deliveryNPC);
- orderDestination=avatar.position.clone();
- const start=avatar.position.clone().add(new THREE.Vector3(-19,0,15));
- deliveryNPC=makeCourier(start.x,start.z);orderState='enroute';setRoute(avatar.position);
- courierBanner.style.display='block';courierBanner.textContent='ORDER ACCEPTED · TEMPORARY CODE M06F9 · COURIER ROUTING TO LIVE POSITION';
- showPhone(true);phoneStatus.textContent='M06F9 issued. Your destination updates as you move. The courier sees only the active delivery location.';
+ orderDestination=avatar.position.clone();orderState='choice';
+ document.querySelector('#deliveryChoices').style.display='grid';document.querySelector('#courierShift').style.display='none';
+ courierBanner.style.display='block';courierBanner.textContent='ORDER CONFIRMED · CHOOSE YOUR DELIVERY EXPERIENCE';
+ showPhone(true);phoneStatus.textContent='M06F9 issued. Choose to receive this order at your live location, or take the rider shift and deliver a parcel to James.';
 }
 document.querySelectorAll('[data-order]').forEach(b=>b.addEventListener('click',()=>{
- if(orderState==='enroute'||orderState==='courier')return;
- orderName=b.dataset.order;spawnDelivery();
+ if(orderState==='enroute'||orderState==='courier'||orderState==='choice')return;orderName=b.dataset.order;spawnDelivery();
 }));
-function startCourierShift(){
- if(orderState!=='delivered'||!orderDestination)return;
- courierMode=true;orderState='courier';
- if(receiver)scene.remove(receiver);
- const start=avatar.position.clone();
- receiver=detailedCitizen(JAMES_HOME.x,JAMES_HOME.z,0x35464b,Math.PI);
- receiver.scale.set(1.05,1.05,1.05);
- orderDestination=JAMES_HOME.clone();setRoute(JAMES_HOME);
- avatar.position.set(start.x,0,start.z);yaw=Math.atan2(JAMES_HOME.x-start.x,-(JAMES_HOME.z-start.z));
- avatar.rotation.y=yaw;
- courierBanner.style.display='block';courierBanner.textContent='COURIER SHIFT · ROUTE TO JAMES / 47 PEMBERLEY LANE · LAKEWOOD';
- document.querySelector('#courierShift').style.display='none';
- showPhone(false);walking=true;controls.enabled=false;document.body.classList.add('walking');
-}
+document.querySelector('#receiveDelivery').addEventListener('click',()=>{document.querySelector('#deliveryChoices').style.display='none';orderState='enroute';const start=avatar.position.clone().add(new THREE.Vector3(-19,0,15));deliveryNPC=makeCourier(start.x,start.z);setRoute(avatar.position);courierBanner.textContent='COURIER ROUTING TO YOUR LIVE LOCATION · M06F9';phoneStatus.textContent='Courier is navigating to your live location. Move anywhere in the city; the drop-off point follows you.'});
+document.querySelector('#takeDelivery').addEventListener('click',()=>{document.querySelector('#deliveryChoices').style.display='none';startCourierShift()});
+function startCourierShift(){if(!['choice','delivered'].includes(orderState)||!orderDestination)return;courierMode=true;orderState='courier';if(receiver)scene.remove(receiver);const start=avatar.position.clone();receiver=detailedCitizen(JAMES_HOME.x,JAMES_HOME.z,0x35464b,Math.PI);receiver.scale.set(1.05,1.05,1.05);orderDestination=JAMES_HOME.clone();setRoute(JAMES_HOME);avatar.position.set(start.x,0,start.z);yaw=Math.atan2(JAMES_HOME.x-start.x,-(JAMES_HOME.z-start.z));avatar.rotation.y=yaw;createScooter();document.querySelector('#courierShift').style.display='none';courierBanner.style.display='block';courierBanner.textContent='COURIER SHIFT · RIDE TO JAMES / 47 PEMBERLEY LANE';document.querySelector('#riderHUD').style.display='block';document.querySelector('#riderOrder').textContent=orderName.toUpperCase();showPhone(false);walking=true;controls.enabled=false;document.body.classList.add('walking')}
 document.querySelector('#courierShift').addEventListener('click',startCourierShift);
-function completeCourierDelivery(){
- orderState='complete';courierMode=false;if(routeMarker){scene.remove(routeMarker);routeMarker=null}if(routeLine){scene.remove(routeLine);routeLine=null}courierBanner.textContent='DELIVERY COMPLETE · JAMES RECEIVED THE ORDER';phoneStatus.textContent='Delivery confirmed at James’s exact saved location. Temporary code closed.';
- showPhone(true);if(receiver){scene.remove(receiver);receiver=null}
-}
+function completeCourierDelivery(){orderState='complete';courierMode=false;if(routeMarker){scene.remove(routeMarker);routeMarker=null}if(routeLine){scene.remove(routeLine);routeLine=null}courierBanner.textContent='DELIVERY COMPLETE · JAMES RECEIVED THE ORDER';phoneStatus.textContent='Delivery confirmed at James’s saved fictional address. Temporary code closed.';document.querySelector('#riderHUD').style.display='none';if(scooter){scene.remove(scooter);scooter=null}showPhone(true);if(receiver){scene.remove(receiver);receiver=null}}
 
 const interactionPoints=[
  {p:new THREE.Vector3(-28,0,-17),title:'HOME · CIVIC NODE ACCESS',text:'James Bond returns to his apartment. The entrance reader recognises his Civic Node. His home access is convenient, but the building is part of the national Civic Grid.',action:'node'},
@@ -612,10 +616,10 @@ const interactionPoints=[
 const prompt=document.createElement('div');prompt.id='interactionPrompt';prompt.style.cssText="position:fixed;z-index:6;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(20,29,34,.96);border:1px solid rgba(224,234,232,.3);padding:12px 18px;color:#f0f2ed;font:10px 'IBM Plex Mono';letter-spacing:.1em;display:none;max-width:90vw;text-align:center";document.body.appendChild(prompt);
 const legend=document.createElement('div');legend.style.cssText="position:fixed;z-index:2;right:34px;bottom:175px;background:rgba(20,29,34,.84);border:1px solid rgba(224,234,232,.2);padding:10px 13px;color:#dce5e3;font:8px 'IBM Plex Mono';letter-spacing:.09em;line-height:1.8";legend.innerHTML='WORLD SYSTEMS<br><span style="color:#e05b3f">■</span> CIVIC ACCESS & RESPONSE<br><span style="color:#78b99b">■</span> PRIVATE / VERIFIED<br><span style="color:#9eb2b1">■</span> PUBLIC INTERFACES';document.body.appendChild(legend);
 let nearInteraction=-1;
-function enterWalk(){walking=true;document.body.classList.add('walking');walkHelp.style.display='block';exploreBtn.textContent='EXIT EXPLORATION';controls.enabled=false;avatar.position.set(-18,0,18);yaw=Math.PI*.15;pitch=.22;camera.position.set(-18,7,30);renderer.domElement.requestPointerLock?.()}
+function enterWalk(){walking=true;document.body.classList.add('walking');walkHelp.style.display='block';exploreBtn.textContent='EXIT EXPLORATION';controls.enabled=false;avatar.position.set(-18,0,18);yaw=Math.PI*.15;pitch=.22;camera.position.set(-18,7,30)}
 function stopWalk(){walking=false;document.body.classList.remove('walking');walkHelp.style.display='none';prompt.style.display='none';exploreBtn.textContent='EXPLORE AS JAMES ↗';controls.enabled=true;if(document.pointerLockElement)document.exitPointerLock?.()}
 exploreBtn.addEventListener('click',()=>walking?stopWalk():enterWalk());
-document.addEventListener('pointerlockchange',()=>{if(walking&&document.pointerLockElement!==renderer.domElement)stopWalk()});
+// Pointer lock is optional; normal mouse and touchpad dragging remain available.
 let deliveryState=0,authorised=false,welfareLocated=false;
 function runInteraction(a){
  const infoType=document.querySelector('#infoType'),infoTitle=document.querySelector('#infoTitle'),infoText=document.querySelector('#infoText');
@@ -628,16 +632,20 @@ function runInteraction(a){
 }
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyP'){showPhone(!phoneOpen);return;}if(e.code==='Escape'&&phoneOpen){showPhone(false);return;}if(e.code==='Escape'&&walking)stopWalk();if(e.code==='KeyE'&&walking&&nearInteraction===90&&orderState==='enroute'){orderState='delivered';if(deliveryNPC){scene.remove(deliveryNPC);deliveryNPC=null}if(routeMarker){scene.remove(routeMarker);routeMarker=null}if(routeLine){scene.remove(routeLine);routeLine=null}courierBanner.textContent='ORDER RECEIVED · OPEN PHONE FOR COURIER SHIFT';document.querySelector('#courierShift').style.display='block';phoneStatus.textContent='Order delivered. You can now become the courier and deliver a package to James at this exact saved location.';showPhone(true)}else if(e.code==='KeyE'&&walking&&nearInteraction===91&&courierMode){completeCourierDelivery()}else if(e.code==='KeyE'&&walking&&nearInteraction>=0&&nearInteraction<interactionPoints.length)runInteraction(interactionPoints[nearInteraction])});
 document.addEventListener('keyup',e=>{keys[e.code]=false});
-document.addEventListener('mousemove',e=>{if(!walking||document.pointerLockElement!==renderer.domElement)return;yaw-=e.movementX*.0022;pitch=Math.max(.08,Math.min(.62,pitch+e.movementY*.0012))});
+let cameraDrag=false,lastPointerX=0,lastPointerY=0;
+renderer.domElement.addEventListener('pointerdown',e=>{if(!walking||e.button!==0)return;cameraDrag=true;lastPointerX=e.clientX;lastPointerY=e.clientY;renderer.domElement.setPointerCapture?.(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!walking||!cameraDrag)return;const dx=e.clientX-lastPointerX,dy=e.clientY-lastPointerY;lastPointerX=e.clientX;lastPointerY=e.clientY;yaw-=dx*.006;pitch=Math.max(.08,Math.min(.62,pitch+dy*.0035))});
+renderer.domElement.addEventListener('pointerup',()=>cameraDrag=false);renderer.domElement.addEventListener('pointercancel',()=>cameraDrag=false);
 
 function updateWalk(dt){
  if(!walking)return;
  nearInteraction=-1;
 
- const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),st=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,st)||1,speed=keys.ShiftLeft?11:7;
+ const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),st=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,st)||1,speed=courierMode?13:(keys.ShiftLeft?11:7);
  avatar.position.x=Math.max(-92,Math.min(92,avatar.position.x+((Math.sin(yaw)*f+Math.cos(yaw)*st)*speed*dt/len)));
  avatar.position.z=Math.max(-92,Math.min(92,avatar.position.z+((-Math.cos(yaw)*f+Math.sin(yaw)*st)*speed*dt/len)));
  if(f||st)avatar.rotation.y=yaw;
+ if(courierMode&&scooter){scooter.position.copy(avatar.position);scooter.rotation.y=yaw;}
  if(orderState==='enroute'&&deliveryNPC){
   orderDestination=avatar.position.clone();if(routeMarker){routeMarker.position.copy(avatar.position)}
   const delta=new THREE.Vector3(avatar.position.x-deliveryNPC.position.x,0,avatar.position.z-deliveryNPC.position.z),dist=delta.length();
@@ -646,6 +654,7 @@ function updateWalk(dt){
  }
  if(courierMode&&receiver){
   const dist=avatar.position.distanceTo(JAMES_HOME);
+  const mapX=Math.max(5,Math.min(95,(avatar.position.x+100)/200*100)),mapY=Math.max(5,Math.min(95,(avatar.position.z+100)/200*100));document.querySelector('#riderPlayer').style.left=mapX+'%';document.querySelector('#riderPlayer').style.top=mapY+'%';document.querySelector('#riderDestination').style.left=((JAMES_HOME.x+100)/200*100)+'%';document.querySelector('#riderDestination').style.top=((JAMES_HOME.z+100)/200*100)+'%';document.querySelector('#riderDistance').textContent='DISTANCE TO JAMES · '+dist.toFixed(1)+' M';
   courierBanner.textContent='DELIVER TO JAMES · 47 PEMBERLEY LANE · '+dist.toFixed(1)+' M';
   if(dist<2.8){nearInteraction=91;prompt.style.display='block';prompt.textContent='E  /  HAND OVER ORDER TO JAMES · 47 PEMBERLEY LANE'}
  }
@@ -662,5 +671,8 @@ function updateWalk(dt){
 }
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
 setTimeout(()=>{document.querySelector('#loading').style.opacity=0;setTimeout(()=>document.querySelector('#loading').remove(),650)},700);
-let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;if(walking)updateWalk(dt);else controls.update();renderer.render(scene,camera)}animate();
+// 14-minute loop: 2m sunrise/morning, 5m day, 2m sunset, 5m night.
+const cycleSeconds=840,cycleStart=performance.now();const skyKeys=[0x8799a3,0xb9c8ca,0xe0c3a3,0x26333d,0x8799a3].map(c=>new THREE.Color(c));
+function updateDayCycle(now){const t=((now-cycleStart)/1000)%cycleSeconds;let p,u,day;if(t<120){p=0;u=t/120;day=.35+.65*u}else if(t<420){p=1;u=(t-120)/300;day=1}else if(t<540){p=2;u=(t-420)/120;day=1-.78*u}else{p=3;u=(t-540)/300;day=.22*(1-u)}const sky=skyKeys[p].clone().lerp(skyKeys[p+1],u);scene.background.copy(sky);scene.fog.color.copy(sky);sun.intensity=.12+2.15*day;sun.position.set(-42,18+70*day,28);scene.children.filter(o=>o.isHemisphereLight).forEach(o=>o.intensity=.45+1.45*day);renderer.toneMappingExposure=.82+day*.32;windowOff.emissiveIntensity=.08+(1-day)*.72;windowWarm.emissiveIntensity=.12+(1-day)*.82;warning.emissiveIntensity=.25+(1-day)*1.15;const labels=['SUNRISE / MORNING','DAYLIGHT','SUNSET','NIGHT'];const el=document.querySelector('#timeOfDay');if(el)el.textContent=labels[p]}
+let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;updateDayCycle(now);if(walking)updateWalk(dt);else controls.update();renderer.render(scene,camera)}animate();
 </script></body></html>
