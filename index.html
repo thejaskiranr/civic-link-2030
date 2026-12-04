@@ -17,7 +17,7 @@
 .readout{border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.readout span{display:block;font:8px 'IBM Plex Mono';letter-spacing:.13em;color:#8fa0a2;text-transform:uppercase}.readout strong{display:block;font-size:12px;margin-top:5px;font-weight:600;color:#f0f2ed}
 .bottom{position:fixed;z-index:3;bottom:26px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:end;gap:16px}
 .districts{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel)}.districts button,.action{border:0;border-right:1px solid var(--line);background:transparent;color:#c6d0ce;padding:13px 14px;font:9px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.districts button:last-child{border-right:0}.districts button:hover,.districts button.active,.action:hover{background:var(--signal);color:#fff}
-.exploreBtn{position:fixed;z-index:5;right:34px;bottom:82px;background:#e05b3f;color:#fff;border:0;padding:15px 20px;font:10px 'IBM Plex Mono';letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.exploreBtn:hover{background:#bd472f}#walkHelp{display:none;position:fixed;z-index:5;right:34px;bottom:135px;background:rgba(20,29,34,.94);border:1px solid var(--line);padding:12px 15px;color:#e8eceb;font:9px 'IBM Plex Mono';line-height:1.8;letter-spacing:.08em}.walking .panel,.walking .topbar,.walking .bottom{opacity:.18;transition:opacity .25s}.walking .panel:hover,.walking .topbar:hover,.walking .bottom:hover{opacity:1}
+.exploreBtn{position:fixed;z-index:5;right:34px;bottom:82px;background:#e05b3f;color:#fff;border:0;padding:15px 20px;font:10px 'IBM Plex Mono';letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.exploreBtn:hover{background:#bd472f}#walkHelp{display:none;position:fixed;z-index:5;right:34px;bottom:135px;background:rgba(20,29,34,.94);border:1px solid var(--line);padding:12px 15px;color:#e8eceb;font:9px 'IBM Plex Mono';line-height:1.8;letter-spacing:.08em}.walking .panel{display:none!important}.walking .bottom{display:none!important}.walking .topbar{opacity:.12;transition:opacity .2s}.walking .topbar:hover{opacity:1}
 .hint{font:9px 'IBM Plex Mono';letter-spacing:.1em;color:#d1dbd8;text-align:right;line-height:1.8;text-shadow:0 1px 5px #172127}
 #info{position:fixed;z-index:4;right:34px;top:128px;width:270px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--signal);padding:19px;display:none}
 #info .close{float:right;border:0;background:none;color:#e8eceb;font-size:20px;cursor:pointer}#info h3{font-size:18px;margin:11px 0}#info p{font-size:12px;line-height:1.7;color:#b5c0c0}
@@ -118,6 +118,7 @@ window.addEventListener('unhandledrejection', function(e) {
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/controls/OrbitControls.js';
 import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/utils/SkeletonUtils.js';
 const mount=document.querySelector('#viewport');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x87959a);scene.fog=new THREE.Fog(0x87959a,95,225);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,500);camera.position.set(78,72,94);
@@ -468,6 +469,7 @@ function detailedCitizen(x,z,coatColor=0x46565a,heading=0){
   const collar=new THREE.Mesh(new THREE.ConeGeometry(.16,.22,4),trim);collar.position.set(0,1.52,.18);collar.rotation.x=.3;g.add(collar);
   const seam=new THREE.Mesh(new THREE.BoxGeometry(.018,.66,.012),trim);seam.position.set(0,1.18,.211);g.add(seam);
   const bag=new THREE.Mesh(new THREE.BoxGeometry(.38,.48,.18),mat(0x394b4b,.95));bag.position.set(0,1.23,-.22);g.add(bag);
+  npcActors.push({group:g,position:g.position.clone(),rotation:heading,scale:1});
   return g;
  }
  detailedCitizen(-24,13,0x6a5148,.4);detailedCitizen(-17,13,0x475d5a,-.2);
@@ -557,7 +559,7 @@ camera.far=650;camera.updateProjectionMatrix();
 function slab(x,z,w,d,y=.035,m=paving){const o=new THREE.Mesh(new THREE.BoxGeometry(w,.07,d),m);o.position.set(x,y,z);o.receiveShadow=true;scene.add(o);return o}
 function streetLamp(x,z){const g=new THREE.Group();scene.add(g);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.11,5.2,8),metal);pole.position.set(x,2.6,z);g.add(pole);const arm=new THREE.Mesh(new THREE.BoxGeometry(1.1,.08,.08),metal);arm.position.set(x+.45,5.05,z);g.add(arm);const head=new THREE.Mesh(new THREE.BoxGeometry(.48,.12,.28),mat(0xd8c7a2,.35,.2));head.position.set(x+.88,4.98,z);g.add(head)}
 function bench(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);const seat=new THREE.Mesh(new THREE.BoxGeometry(2,.12,.48),mat(0x39484b));seat.position.y=.55;g.add(seat);for(const dx of [-.75,.75]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.35),metal);leg.position.set(dx,.27,0);g.add(leg)}}
-function person(x,z,coat=0x35464a){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.22,.72,3,6),mat(coat));body.position.y=.78;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.17,8,6),mat(0x9c806d));head.position.y=1.35;g.add(head);const legmat=mat(0x293237);for(const dx of [-.12,.12]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.14),legmat);leg.position.set(dx,.28,0);g.add(leg)}}
+function person(x,z,coat=0x35464a){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.22,.72,3,6),mat(coat));body.position.y=.78;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.17,8,6),mat(0x9c806d));head.position.y=1.35;g.add(head);const legmat=mat(0x293237);for(const dx of [-.12,.12]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.14),legmat);leg.position.set(dx,.28,0);g.add(leg)}npcActors.push({group:g,position:g.position.clone(),rotation:0,scale:1})}
 function facadeRibs(x,z,w,d,h,front=true){for(let i=0;i<=Math.floor(w/2.8);i++){const xx=x-w/2+i*2.8;const rib=new THREE.Mesh(new THREE.BoxGeometry(.12,h,.18),metal);rib.position.set(xx,h/2,z+d/2+.12);scene.add(rib)}}
 function plaza(x,z,w,d){slab(x,z,w,d,.02,pavingDark);for(let i=0;i<Math.floor(w/2);i++)for(let j=0;j<Math.floor(d/2);j++){const tile=new THREE.Mesh(new THREE.BoxGeometry(1.88,.035,1.88),((i+j)%2? paving:pavingDark));tile.position.set(x-w/2+1+i*2,.075,z-d/2+1+j*2);scene.add(tile)}}
 // A legible civic forecourt anchors the public-service district.
@@ -615,10 +617,11 @@ const avatar=new THREE.Group();scene.add(avatar);
   const phoneBody=new THREE.Mesh(new THREE.BoxGeometry(.19,.32,.035),dark);phoneBody.position.set(.08,-.39,.2);phoneBody.rotation.x=-.22;armR.add(phoneBody);
 const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.15,.27,.012),screenMat);phoneScreen.position.set(.08,-.39,.224);phoneScreen.rotation.x=-.22;armR.add(phoneScreen);
 // Replace the temporary blockout avatar with a real, rigged and textured CC0 character.
- let characterMixer=null,characterActions={},activeCharacterAction='';
+ let characterMixer=null,characterActions={},activeCharacterAction='',npcPrototype=null;const npcActors=[];
  const characterLoader=new GLTFLoader();
  characterLoader.load('https://tevy.dev/models/casual-walker/v1/lod0.glb',gltf=>{
   const model=gltf.scene;
+  npcPrototype=model;
   model.name='James_Bond_Rigged_Civilian';
   model.scale.setScalar(1.0);
   model.rotation.y=Math.PI;
@@ -632,7 +635,9 @@ const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.15,.27,.012),screenMat);
   // Attach a compact handset to the right hand when the source rig exposes a hand bone.
   let handBone=null;model.traverse(o=>{if(!handBone&&o.isBone&&/(right.?hand|hand.?r|bip01.?r.?hand)/i.test(o.name))handBone=o});
   if(handBone){const handset=new THREE.Group();const shell=new THREE.Mesh(new THREE.BoxGeometry(.105,.19,.018),mat(0x202b30,.32,.3));const display=new THREE.Mesh(new THREE.PlaneGeometry(.084,.15),mat(0x9bb6b0,.22,.1));display.position.z=.011;handset.add(shell,display);handset.position.set(0,.015,.035);handset.rotation.x=-.18;handBone.add(handset)}
-  const credit=document.querySelector('#assetCredit');if(credit)credit.textContent='JAMES · RIGGED 3D CHARACTER / TEVY · CC0';
+  // Replace every existing pedestrian/courier placeholder with the same rigged asset.
+  for(const actor of npcActors){const clone=THREE.SkeletonUtils.clone(model);clone.scale.setScalar(actor.scale||1);clone.rotation.y=actor.rotation||0;clone.position.copy(actor.position);clone.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.remove(actor.group);scene.add(clone);actor.group=clone}
+  const credit=document.querySelector('#assetCredit');if(credit)credit.textContent='ALL CITIZENS · RIGGED 3D MODEL / TEVY · CC0';
  },undefined,error=>{console.warn('Rigged character could not load; retaining local fallback.',error)});
  function setCharacterMotion(moving){
   if(!characterMixer)return;
@@ -661,7 +666,7 @@ function setRoute(target){
 function showPhone(show){phoneOpen=show;phoneUI.style.display=show?'block':'none';if(show)phoneStatus.textContent=orderState==='none'?'Select an item. Your courier receives a temporary destination token, not JB007.':orderState==='choice'?'Choose your role: receive the parcel here, or ride out and deliver it to James.':orderState==='enroute'?'Courier is navigating to your live location. Keep exploring.':orderState==='delivered'?'Order delivered. You can now take a courier shift and deliver to James.':orderState==='courier'?'Courier shift active. Follow the route marker to James.':'Delivery complete. Shift finished.'}
 phoneButton.addEventListener('click',()=>showPhone(!phoneOpen));
 document.querySelector('#closePhone').addEventListener('click',()=>showPhone(false));
-function makeCourier(x,z){
+function makeCourier(x,z){if(npcPrototype){const g=SkeletonUtils.clone(npcPrototype);g.position.set(x,0,z);g.scale.setScalar(1);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(g);return g}
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  const uniform=mat(0x9b4939),helmet=mat(0x252f34),skinTone=mat(0x987b69),bagMat=mat(0x35494a);
  const torsoMesh=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.68,4,8),uniform);torsoMesh.position.y=1.15;g.add(torsoMesh);
