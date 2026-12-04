@@ -31,12 +31,12 @@
 <aside id="info"><button class="close" id="closeInfo">×</button><div class="kicker" id="infoType">SYSTEM OBJECT</div><h3 id="infoTitle">Civic Node</h3><p id="infoText">A subdermal identity module connected to Civic Link.</p></aside>
 <nav class="bottom"><div class="districts" id="districts"><button class="active" data-zone="overview">Overview</button><button data-zone="residential">Residential</button><button data-zone="commercial">Commercial</button><button data-zone="civic">Civic Centre</button><button data-zone="operations">Operations</button><button data-zone="emergency">Emergency</button></div><div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM<br>SELECT A BUILDING TO INSPECT</div></nav>
 <script type="importmap">
-{"imports":{"three":"https://esm.sh/three@0.164.1"}}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}
 </script>
 <script>
 window.addEventListener('error', function(e) {
   const el = document.getElementById('loading');
-  if (el) el.textContent = 'WORLD FAILED TO START · ' + (e.message || 'Check browser console');
+  if (el) el.textContent = 'WORLD FAILED · ' + (e.message || 'Unknown error') + (e.lineno ? ' · LINE ' + e.lineno : '') + (e.filename ? ' · ' + e.filename.split('/').pop() : '');
 });
 window.addEventListener('unhandledrejection', function(e) {
   const el = document.getElementById('loading');
@@ -44,8 +44,8 @@ window.addEventListener('unhandledrejection', function(e) {
 });
 </script>
 <script type="module">
-import * as THREE from 'https://esm.sh/three@0.164.1';
-import {OrbitControls} from 'https://esm.sh/three@0.164.1/examples/jsm/controls/OrbitControls.js?external=three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/controls/OrbitControls.js';
 const mount=document.querySelector('#viewport');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x87959a);scene.fog=new THREE.Fog(0x87959a,95,225);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,500);camera.position.set(58,62,78);
