@@ -72,10 +72,10 @@ body{background:#aab8b8;color:#26363a}
 .riderMeta{display:grid;gap:4px;padding:10px 0;font:8px 'IBM Plex Mono';color:#647574}.riderMeta strong{font-size:9px;color:#293d3e;margin-bottom:5px}.riderFoot{border-top:1px solid #b7c3bd;padding-top:9px;font:9px 'IBM Plex Mono';color:#a34f39}
 @media(max-width:800px){#riderHUD{right:8px;top:auto;bottom:8px;transform:none;width:210px;padding:8px}.riderMap{height:120px}.riderMeta{display:none}.riderHead{font-size:8px}}
 
-#assetCredit{position:fixed;left:22px;bottom:12px;z-index:5;font:9px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#53696a;background:#eef1e9d9;padding:6px 9px;border:1px solid #aab7b0;pointer-events:none}</style>
+#worldCredit{position:fixed;left:22px;bottom:38px;z-index:5;font:9px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#53696a;background:#eef1e9d9;padding:6px 9px;border:1px solid #aab7b0;pointer-events:none}#assetCredit{position:fixed;left:22px;bottom:12px;z-index:5;font:9px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#53696a;background:#eef1e9d9;padding:6px 9px;border:1px solid #aab7b0;pointer-events:none}</style>
 </head>
 <body>
-<div id="loading">CIVIC LINK 2030 · INITIALISING WORLD</div><div id="viewport"></div><div id="assetCredit">CHARACTER MODEL · LOADING</div>
+<div id="loading">CIVIC LINK 2030 · INITIALISING WORLD</div><div id="viewport"></div><div id="assetCredit">CHARACTER MODEL · LOADING</div><div id="worldCredit">RESIDENTIAL ASSET · LOADING</div>
 <header class="topbar"><div class="brand"><div class="eyebrow">A speculative world · 2030</div><h1>CIVIC LINK <span style="font-weight:400">/</span> WORLD EXPLORER</h1><p>NIFT M.DES · SMART TOOLS FOR DESIGN</p></div><div class="status"><b></b>GRID CONNECTED&nbsp; / &nbsp;2030.06.18<br><span id="timeOfDay" style="display:inline-block;margin-top:6px;color:#c6d1ce">SUNRISE / MORNING</span></div></header>
 <aside class="panel"><div class="kicker" id="districtCode">WORLD / OVERVIEW</div><h2 id="districtTitle">A city that can find anyone.</h2><p id="districtDesc">Explore a society connected through a national identity and public-safety infrastructure. The promise is seamless access. The cost is the possibility of permanent traceability.</p><div class="readout"><div><span>Infrastructure</span><strong id="infra">Civic Grid</strong></div><div><span>Access model</span><strong id="access">Human Address</strong></div></div></aside>
 <aside id="info"><button class="close" id="closeInfo">×</button><div class="kicker" id="infoType">SYSTEM OBJECT</div><h3 id="infoTitle">Civic Node</h3><p id="infoText">A subdermal identity module connected to Civic Link.</p></aside>
@@ -407,6 +407,17 @@ architecturalBlock(48,1,10,11,9,2);
  for(const [x,z] of [[-49,-13],[-45,-13],[-8,-14],[12,-14],[45,-13],[49,-13],[-48,30],[-4,31],[43,31],[-23,47],[25,47]])streetTree(x,z);
  function streetBench(x,z,rot=0){const b=new THREE.Group();b.position.set(x,0,z);b.rotation.y=rot;scene.add(b);const wood=mat(0x887c69,.9),legs=mat(0x485452,.7,.35);const seat=new THREE.Mesh(new THREE.BoxGeometry(2,.12,.48),wood);seat.position.y=.55;b.add(seat);const back=new THREE.Mesh(new THREE.BoxGeometry(2,.58,.1),wood);back.position.set(0,.91,-.22);b.add(back);for(const dx of [-.78,.78]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.12),legs);leg.position.set(dx,.28,0);b.add(leg)}}
  streetBench(-12,-14,.15);streetBench(13,-14,-.15);streetBench(44,29,Math.PI/2);
+ // One focal residential block uses a textured CC0 architectural GLB instead of the procedural massing.
+ const architectureLoader=new GLTFLoader();
+ architectureLoader.load('https://cdn.mint.gg/owned-artifacts/6023ae2d514a445951aad8bdb6e796e9c606302a8f38ab305e0a274d6867666a',gltf=>{
+  const oldBlock=scene.children.find(o=>o.type==='Group'&&Math.abs(o.position.x+58)<.1&&Math.abs(o.position.z+29)<.1);
+  if(oldBlock)oldBlock.visible=false;
+  const building=gltf.scene;building.name='Textured_Modern_Residential_Block_CC0';
+  building.scale.setScalar(10.6);building.position.set(-58,0,-29);
+  building.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material&&o.material.map)o.material.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy())}});
+  scene.add(building);
+  const credit=document.querySelector('#worldCredit');if(credit)credit.textContent='RESIDENTIAL ASSET · MINT / CC0';
+ },undefined,error=>console.warn('Residential GLB unavailable; procedural architecture remains visible.',error));
  function roadSurface(x,z,w,d){const q=new THREE.Mesh(new THREE.PlaneGeometry(w,d),asphalt);q.rotation.x=-Math.PI/2;q.position.set(x,.012,z);q.receiveShadow=true;scene.add(q)}
 roadSurface(-37,0,5.5,205);roadSurface(38,0,5.5,205);roadSurface(0,-37,205,5.5);roadSurface(0,38,205,5.5);
 function curbRun(x,z,w,d){const q=new THREE.Mesh(new THREE.BoxGeometry(w,.22,d),curb);q.position.set(x,.11,z);q.receiveShadow=true;scene.add(q)}
