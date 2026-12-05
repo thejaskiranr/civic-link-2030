@@ -357,7 +357,7 @@ sun.shadow.camera.left=-115;sun.shadow.camera.right=115;sun.shadow.camera.top=11
 sun.shadow.bias=-0.00018;
 const asphalt=mat(0x343d40,.96),curb=mat(0xb5b8ae,.9),brick=mat(0x77766e,.92),terracotta=mat(0x9a6653,.86),steel=mat(0x39474a,.38,.62),deepGlass=new THREE.MeshStandardMaterial({color:0x304a50,roughness:.2,metalness:.38}),litGlass=new THREE.MeshStandardMaterial({color:0xa5c0bd,roughness:.16,metalness:.2,emissive:0x344c4a,emissiveIntensity:.18});
 function architecturalBlock(x,z,w,d,h,style=0){
- const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);solidStructures.push({x,z,w:w+.4,d:d+.4,door:true});
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);proceduralBuildingGroups.push(g);solidStructures.push({x,z,w:w+.4,d:d+.4,door:true});
  const baseMat=[brick,concrete,terracotta,light][style%4],accent=[dark,olive,steel,metal][style%4];
  box(g,0,0,0,w,h,d,baseMat);
  box(g,0,.12,d/2+.16,w+.3,.24,.3,accent);
