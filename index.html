@@ -800,5 +800,55 @@ setTimeout(()=>{document.querySelector('#loading').style.opacity=0;setTimeout(()
 // 14-minute loop: 2m sunrise/morning, 5m day, 2m sunset, 5m night.
 const cycleSeconds=1,cycleStart=performance.now();const fixedDaySky=new THREE.Color(0xb9c8c7);
 function updateDayCycle(now){scene.background.copy(fixedDaySky);scene.fog.color.copy(fixedDaySky);sun.intensity=2.55;sun.position.set(-42,92,28);scene.children.filter(o=>o.isHemisphereLight).forEach(o=>o.intensity=1.9);renderer.toneMappingExposure=1.28;windowOff.emissiveIntensity=.05;windowWarm.emissiveIntensity=.08;warning.emissiveIntensity=.22;const el=document.querySelector('#timeOfDay');if(el)el.textContent='DAYLIGHT · 12:00'}
+// Load the replacement city from this repository. Keep gameplay systems and their
+// interaction objects in the scene, while removing the old large-scale city massing.
+const cityLoader = new GLTFLoader();
+cityLoader.load(
+ 'https://raw.githubusercontent.com/thejaskiranr/civic-link-2030/main/city%20(1).glb',
+ gltf => {
+  const replacementCity = gltf.scene;
+  replacementCity.name = 'Civic_Link_Replacement_City';
+  replacementCity.updateMatrixWorld(true);
+  const bounds = new THREE.Box3().setFromObject(replacementCity);
+  const size = bounds.getSize(new THREE.Vector3());
+  const center = bounds.getCenter(new THREE.Vector3());
+  const horizontalSpan = Math.max(size.x, size.z);
+  if (!Number.isFinite(horizontalSpan) || horizontalSpan <= 0) {
+   console.error('Replacement city GLB has invalid dimensions.');
+   return;
+  }
+  const fitScale = 190 / horizontalSpan;
+  replacementCity.scale.setScalar(fitScale);
+  replacementCity.position.set(-center.x * fitScale, -bounds.min.y * fitScale, -center.z * fitScale);
+  replacementCity.traverse(object => {
+   if (object.isMesh) {
+    object.castShadow = true;
+    object.receiveShadow = true;
+    if (object.material && object.material.map) {
+     object.material.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    }
+   }
+  });
+  // Retain interactive terminals, desks, characters, vehicles and gameplay markers.
+  // Hide the previous procedural building groups and base grid/ground.
+  ground.visible = false;
+  grid.visible = false;
+  scene.children.forEach(object => {
+   if (object !== replacementCity && object.type === 'Group' && object.children.length > 15) {
+    object.visible = false;
+   }
+  });
+  scene.add(replacementCity);
+  const credit = document.querySelector('#worldCredit');
+  if (credit) credit.textContent = 'CITY ASSET · GITHUB / REPLACEMENT GLB';
+  console.info('Replacement city loaded:', size, 'scale:', fitScale);
+ },
+ undefined,
+ error => {
+  console.error('Replacement city GLB failed to load; original city remains available.', error);
+  const credit = document.querySelector('#worldCredit');
+  if (credit) credit.textContent = 'CITY ASSET · LOAD FAILED / FALLBACK';
+ }
+);
 let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;updateDayCycle(now);if(walking)updateWalk(dt);else controls.update();if(characterMixer)characterMixer.update(dt);for(const n of npcAnimationMixers)n.mixer.update(dt);for(const c of movingTraffic){const axis=c.axis==='z'?'z':'x';c.group.position[axis]+=c.speed*dt;if(c.group.position[axis]>112)c.group.position[axis]=-112;if(c.group.position[axis]< -112)c.group.position[axis]=112;}const nowSec=now/1000;for(const item of movingPedestrians){const p=item.actor.group;p.position.x=item.origin+Math.sin(nowSec*item.speed)*5.5*item.dir;p.position.z=item.z+Math.sin(nowSec*item.speed*2)*.32;p.position.y=.035+Math.abs(Math.sin(nowSec*item.speed*5))*.025;p.rotation.y=Math.cos(nowSec*item.speed)*.12+(item.dir<0?Math.PI:0);}renderer.render(scene,camera)}animate();
 </script></body></html>
