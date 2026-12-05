@@ -836,30 +836,46 @@ setTimeout(()=>{document.querySelector('#loading').style.opacity=0;setTimeout(()
 // 14-minute loop: 2m sunrise/morning, 5m day, 2m sunset, 5m night.
 const cycleSeconds=1,cycleStart=performance.now();const fixedDaySky=new THREE.Color(0xb9c8c7);
 function updateDayCycle(now){scene.background.copy(fixedDaySky);scene.fog.color.copy(fixedDaySky);sun.intensity=2.55;sun.position.set(-42,92,28);scene.children.filter(o=>o.isHemisphereLight).forEach(o=>o.intensity=1.9);renderer.toneMappingExposure=1.28;windowOff.emissiveIntensity=.05;windowWarm.emissiveIntensity=.08;warning.emissiveIntensity=.22;const el=document.querySelector('#timeOfDay');if(el)el.textContent='DAYLIGHT · 12:00'}
-// REPLACEMENT CITY: load the exact uploaded GLB and hide the original procedural building groups.
+// NEW WORLD RESET: remove the complete legacy city environment while preserving Civic Link systems.
 const cityLoader = new GLTFLoader();
-const replacementCityUrl = 'https://raw.githubusercontent.com/thejaskiranr/civic-link-2030/main/city%20(1).glb';
+const replacementCityUrl = 'https://raw.githubusercontent.com/thejaskiranr/civic-link-2030/main/low-poly_city_night.glb';
 const loadingLabel = document.querySelector('#loading');
-if (loadingLabel) loadingLabel.textContent = 'LOADING REPLACEMENT CITY…';
+if (loadingLabel) loadingLabel.textContent = 'CLEARING OLD WORLD · LOADING NEW CITY…';
+
+// Keep the existing physical interaction stations so the phone, authority and delivery
+// workflows remain wired up. Everything that formed the old city environment is removed.
+const preservedWorldObjects = new Set([
+ nodeReader, chargingDock, addressTerminal, lockerBank, parcel,
+ opsRoom, authorDesk, welfareDesk
+]);
+for (const object of [...scene.children]) {
+ if (!object.isLight && !preservedWorldObjects.has(object)) scene.remove(object);
+}
+// Clear old-world collision, click and ambient population data. Gameplay logic and UI remain.
+solidStructures.length = 0;
+clickable.length = 0;
+npcActors.length = 0;
+npcAnimationMixers.length = 0;
+movingTraffic.length = 0;
+movingPedestrians.length = 0;
+
 cityLoader.load(replacementCityUrl, gltf => {
  const replacementCity = gltf.scene;
- replacementCity.name = 'Civic_Link_Replacement_City';
+ replacementCity.name = 'Civic_Link_New_Independent_City';
  replacementCity.updateMatrixWorld(true);
  const bounds = new THREE.Box3().setFromObject(replacementCity);
  const size = bounds.getSize(new THREE.Vector3());
  const center = bounds.getCenter(new THREE.Vector3());
  const span = Math.max(size.x, size.z);
  if (!Number.isFinite(span) || span <= 0) {
-  console.error('Replacement city GLB has invalid dimensions.');
+  console.error('New city GLB has invalid dimensions.');
   if (loadingLabel) loadingLabel.textContent = 'CITY MODEL ERROR · INVALID DIMENSIONS';
   return;
  }
- // Fit the imported city to the existing 200-unit world footprint and ground it at Y=0.
+ // Normalize the new city to the existing 200-unit gameplay footprint.
  const scale = 200 / span;
  replacementCity.scale.setScalar(scale);
- // The GLB's actual street/pedestrian surface sits at local Y=0.058; its lowest mesh is below the road. Align the street surface (not the lowest decorative geometry) with the existing world ground at Y=0.
- const cityGroundY = 0.058;
- replacementCity.position.set(-center.x * scale, -cityGroundY * scale, -center.z * scale);
+ replacementCity.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale);
  replacementCity.traverse(o => {
   if (o.isMesh) {
    o.castShadow = true;
@@ -867,21 +883,19 @@ cityLoader.load(replacementCityUrl, gltf => {
    if (o.material && o.material.map) o.material.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   }
  });
- // Hide the exact procedural building groups created by tower() and pavilion().
- // NPCs, the player, vehicles, traffic, terminals and their interaction code remain intact.
- for (const building of proceduralBuildingGroups) building.visible = false;
- ground.visible = false;
- grid.visible = false;
  scene.add(replacementCity);
+ controls.target.set(0, 5, 0);
+ camera.position.set(78, 72, 94);
+ controls.update();
  const credit = document.querySelector('#worldCredit');
- if (credit) credit.textContent = 'CITY ASSET · UPLOADED GLB';
- if (loadingLabel) loadingLabel.textContent = 'CITY LOADED';
- console.info('Replacement city GLB loaded:', {size, scale, hiddenBuildings: proceduralBuildingGroups.length});
+ if (credit) credit.textContent = 'CITY ASSET · NEW GLB';
+ if (loadingLabel) loadingLabel.textContent = 'NEW CITY LOADED';
+ console.info('New independent city loaded:', {size, scale});
 }, event => {
- if (loadingLabel && event.total) loadingLabel.textContent = 'LOADING CITY · ' + Math.round(event.loaded / event.total * 100) + '%';
+ if (loadingLabel && event.total) loadingLabel.textContent = 'LOADING NEW CITY · ' + Math.round(event.loaded / event.total * 100) + '%';
 }, error => {
- console.error('Replacement city GLB failed to load:', error);
- if (loadingLabel) loadingLabel.textContent = 'CITY MODEL FAILED · CHECK CONSOLE';
+ console.error('New city GLB failed to load:', error);
+ if (loadingLabel) loadingLabel.textContent = 'NEW CITY FAILED TO LOAD · CHECK GLB FILE';
  const credit = document.querySelector('#worldCredit');
  if (credit) credit.textContent = 'CITY ASSET · LOAD ERROR';
 });
