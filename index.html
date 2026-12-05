@@ -316,7 +316,7 @@ for(let floor=0;floor<4;floor++)for(let bay=0;bay<3;bay++){
 function roadMark(x,z,rot=0){const m=new THREE.Mesh(new THREE.BoxGeometry(1.4,.025,.12),light);m.position.set(x,.04,z);m.rotation.y=rot;scene.add(m)}
 for(let i=-8;i<=8;i++)if(i%2===0){roadMark(i*2.2,0);roadMark(0,i*2.2,Math.PI/2)}
 // street furniture + small cars
-for(let i=0;i<9;i++){const x=-40+i*10;const car=new THREE.Group();scene.add(car);const body=new THREE.Mesh(new THREE.BoxGeometry(3.8,.85,1.8),i%2?dark:amber);body.position.set(x,.65,7);car.add(body);const roof=new THREE.Mesh(new THREE.BoxGeometry(2,.7,1.55),glass);roof.position.set(x,1.35,7);car.add(roof);for(const wx of [x-1.2,x+1.2])for(const wz of [6.1,7.9]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.18,12),dark);wh.rotation.z=Math.PI/2;wh.position.set(wx,.38,wz);car.add(wh)}}
+// Replaced the original static placeholder vehicles with animated traffic on the street lanes.
 
 
 
