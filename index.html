@@ -126,7 +126,7 @@ import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples
 import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/utils/SkeletonUtils.js';
 const mount=document.querySelector('#viewport');
-let characterMixer=null,characterActions={},activeCharacterAction='',npcPrototype=null; // Shared scene actors are declared before procedural city population.
+let characterMixer=null,characterActions={},activeCharacterAction='',npcPrototype=null,npcClips=[]; // Shared scene actors are declared before procedural city population.
 const npcActors=[];const npcAnimationMixers=[]; // Declared before early scene population calls person().
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x87959a);scene.fog=new THREE.Fog(0xaebfc1,125,270);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,500);camera.position.set(78,72,94);
@@ -455,8 +455,9 @@ box(transitCanopy,0,2.9,0,9,.18,2.8,steel);
 for(const x of [-4,0,4])box(transitCanopy,x,1.45,0,.12,2.9,.12,metal);
 box(transitCanopy,-2,1.25,1.35,3.3,1.9,.08,deepGlass);box(transitCanopy,2,1.25,1.35,3.3,1.9,.08,deepGlass);
 box(transitCanopy,0,.22,0,8.8,.18,3,concrete);
+function animateNpcActor(actor,moving=false){if(!npcClips.length)return;const mixer=new THREE.AnimationMixer(actor);const idle=npcClips.find(a=>/idle/i.test(a.name))||npcClips[0];const walk=npcClips.find(a=>/walk/i.test(a.name))||npcClips.find(a=>/run/i.test(a.name));if(idle)mixer.clipAction(idle).play();if(moving&&walk){mixer.stopAllAction();mixer.clipAction(walk).play()}npcAnimationMixers.push({mixer,actor});}
 function detailedCitizen(x,z,coatColor=0x46565a,heading=0){
-  if(npcPrototype){const actor=SkeletonUtils.clone(npcPrototype);actor.position.set(x,0,z);actor.rotation.y=heading;actor.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(actor);return actor}
+  if(npcPrototype){const actor=SkeletonUtils.clone(npcPrototype);actor.position.set(x,0,z);actor.rotation.y=heading;actor.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(actor);animateNpcActor(actor,false);return actor}
   const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=heading;scene.add(g);
   const coat=mat(coatColor,.86),pants=mat(0x30383a,.92),skinTone=mat(0x987b69,.9),hair=mat(0x242b2b,.94),sole=mat(0x202629,.9),trim=mat(0xc0b9a6,.82);
   const torsoMesh=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.66,5,12),coat);torsoMesh.position.y=1.18;torsoMesh.scale.set(1.08,1,.72);g.add(torsoMesh);
@@ -588,8 +589,8 @@ for(let i=0;i<7;i++){person(-34+i*3.3,10+(i%2)*1.3,i%2?0x4a5b5d:0x8a6555)}
 person(22,-5,0x3d5155);person(35,-5,0x8a6555);person(-16,14,0x596a62);person(2,15,0x4a515b);
 // Ambient street life: lightweight traffic loops and pedestrians follow sidewalk paths.
 const movingTraffic=[],movingPedestrians=[];
-function trafficCar(x,z,lane,speed,color){const g=new THREE.Group();g.position.set(x,.08,z);g.rotation.y=speed<0?Math.PI:0;scene.add(g);const body=new THREE.Mesh(new THREE.BoxGeometry(3.8,.72,1.72),mat(color,.48,.22));body.position.y=.62;g.add(body);const cabin=new THREE.Mesh(new THREE.BoxGeometry(2.0,.68,1.46),glass);cabin.position.set(-.12,1.27,0);g.add(cabin);const roof=new THREE.Mesh(new THREE.BoxGeometry(1.42,.08,1.22),mat(0x657875,.45,.2));roof.position.set(-.12,1.64,0);g.add(roof);for(const wx of [-1.12,1.12])for(const wz of [-.86,.86]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.16,12),mat(0x20282a,.9));wheel.rotation.x=Math.PI/2;wheel.position.set(wx,.38,wz);g.add(wheel)}for(const zf of [-.52,.52]){const head=new THREE.Mesh(new THREE.BoxGeometry(.1,.13,.055),mat(0xf1e8cf,.3));head.position.set(1.92,.72,zf);g.add(head);const tail=new THREE.Mesh(new THREE.BoxGeometry(.1,.13,.055),mat(0xc45b48,.4));tail.position.set(-1.92,.72,zf);g.add(tail)}movingTraffic.push({group:g,lane,speed,length:220});}
-for(let i=0;i<8;i++){const dir=i%2?1:-1;trafficCar(-92+i*26,dir>0? -3.15:3.15,dir,dir>0?6.1:-5.7,[0x667b78,0x9a6653,0xb2b5a9,0x465b63][i%4]);}
+function trafficCar(x,z,lane,speed,color){const g=new THREE.Group();g.position.set(x,.08,z);g.rotation.y=speed<0?Math.PI:0;scene.add(g);const body=new THREE.Mesh(new THREE.BoxGeometry(3.8,.72,1.72),mat(color,.48,.22));body.position.y=.62;g.add(body);const cabin=new THREE.Mesh(new THREE.BoxGeometry(2.0,.68,1.46),glass);cabin.position.set(-.12,1.27,0);g.add(cabin);const roof=new THREE.Mesh(new THREE.BoxGeometry(1.42,.08,1.22),mat(0x657875,.45,.2));roof.position.set(-.12,1.64,0);g.add(roof);for(const wx of [-1.12,1.12])for(const wz of [-.86,.86]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.16,12),mat(0x20282a,.9));wheel.rotation.x=Math.PI/2;wheel.position.set(wx,.38,wz);g.add(wheel)}for(const zf of [-.52,.52]){const head=new THREE.Mesh(new THREE.BoxGeometry(.1,.13,.055),mat(0xf1e8cf,.3));head.position.set(1.92,.72,zf);g.add(head);const tail=new THREE.Mesh(new THREE.BoxGeometry(.1,.13,.055),mat(0xc45b48,.4));tail.position.set(-1.92,.72,zf);g.add(tail)}const record={group:g,lane,speed,length:220,axis:'x'};movingTraffic.push(record);return record;}
+for(let i=0;i<8;i++){const dir=i%2?1:-1;trafficCar(-92+i*26,dir>0? -3.15:3.15,dir,dir>0?6.1:-5.7,[0x667b78,0x9a6653,0xb2b5a9,0x465b63][i%4]);}for(let i=0;i<4;i++){const dir=i%2?1:-1;const car=trafficCar(3.15*dir,-88+i*54,dir,dir>0?4.6:-4.8,[0x8c9b96,0x5a6970,0xa18a70,0x53655f][i]);car.group.rotation.y=dir>0?Math.PI/2:-Math.PI/2;car.axis='z';}
 function walkingPedestrian(x,z,dir,color){person(x,z,color);const p=npcActors[npcActors.length-1];p.walking=true;p.group.userData.walking=true;p.group.userData.walkDir=dir;p.group.userData.walkSpeed=.65+(movingPedestrians.length%3)*.16;p.group.userData.walkOrigin=x;p.group.userData.walkZ=z;movingPedestrians.push({actor:p,origin:x,z,dir,speed:p.group.userData.walkSpeed});}
 for(let i=0;i<10;i++)walkingPedestrian(-40+i*4.1, i%2?9.1:11.2, i%2?1:-1, [0x485c5b,0x7e6251,0x596b78,0x9a8c73][i%4]);
 
@@ -637,7 +638,7 @@ const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.15,.27,.012),screenMat);
  const characterLoader=new GLTFLoader();
  characterLoader.load('https://tevy.dev/models/casual-walker/v1/lod0.glb',gltf=>{
   const model=gltf.scene;
-  npcPrototype=model;
+  npcPrototype=model;npcClips=gltf.animations;
   model.name='James_Bond_Rigged_Civilian';
   model.scale.setScalar(1.0);
   model.rotation.y=Math.PI;
@@ -799,5 +800,5 @@ setTimeout(()=>{document.querySelector('#loading').style.opacity=0;setTimeout(()
 // 14-minute loop: 2m sunrise/morning, 5m day, 2m sunset, 5m night.
 const cycleSeconds=1,cycleStart=performance.now();const fixedDaySky=new THREE.Color(0xb9c8c7);
 function updateDayCycle(now){scene.background.copy(fixedDaySky);scene.fog.color.copy(fixedDaySky);sun.intensity=2.55;sun.position.set(-42,92,28);scene.children.filter(o=>o.isHemisphereLight).forEach(o=>o.intensity=1.9);renderer.toneMappingExposure=1.28;windowOff.emissiveIntensity=.05;windowWarm.emissiveIntensity=.08;warning.emissiveIntensity=.22;const el=document.querySelector('#timeOfDay');if(el)el.textContent='DAYLIGHT · 12:00'}
-let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;updateDayCycle(now);if(walking)updateWalk(dt);else controls.update();if(characterMixer)characterMixer.update(dt);for(const n of npcAnimationMixers)n.mixer.update(dt);for(const c of movingTraffic){c.group.position.x+=c.speed*dt;if(c.group.position.x>112)c.group.position.x=-112;if(c.group.position.x< -112)c.group.position.x=112;}const nowSec=now/1000;for(const item of movingPedestrians){const p=item.actor.group;p.position.x=item.origin+Math.sin(nowSec*item.speed)*5.5*item.dir;p.position.z=item.z+Math.sin(nowSec*item.speed*2)*.32;p.position.y=.035+Math.abs(Math.sin(nowSec*item.speed*5))*.025;p.rotation.y=Math.cos(nowSec*item.speed)*.12+(item.dir<0?Math.PI:0);}renderer.render(scene,camera)}animate();
+let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;updateDayCycle(now);if(walking)updateWalk(dt);else controls.update();if(characterMixer)characterMixer.update(dt);for(const n of npcAnimationMixers)n.mixer.update(dt);for(const c of movingTraffic){const axis=c.axis==='z'?'z':'x';c.group.position[axis]+=c.speed*dt;if(c.group.position[axis]>112)c.group.position[axis]=-112;if(c.group.position[axis]< -112)c.group.position[axis]=112;}const nowSec=now/1000;for(const item of movingPedestrians){const p=item.actor.group;p.position.x=item.origin+Math.sin(nowSec*item.speed)*5.5*item.dir;p.position.z=item.z+Math.sin(nowSec*item.speed*2)*.32;p.position.y=.035+Math.abs(Math.sin(nowSec*item.speed*5))*.025;p.rotation.y=Math.cos(nowSec*item.speed)*.12+(item.dir<0?Math.PI:0);}renderer.render(scene,camera)}animate();
 </script></body></html>
