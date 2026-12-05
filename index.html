@@ -718,7 +718,7 @@ const interactionPoints=[
 const prompt=document.createElement('div');prompt.id='interactionPrompt';prompt.style.cssText="position:fixed;z-index:6;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(20,29,34,.96);border:1px solid rgba(224,234,232,.3);padding:12px 18px;color:#f0f2ed;font:10px 'IBM Plex Mono';letter-spacing:.1em;display:none;max-width:90vw;text-align:center";document.body.appendChild(prompt);
 const legend=document.createElement('div');legend.style.cssText="position:fixed;z-index:2;right:34px;bottom:175px;background:rgba(20,29,34,.84);border:1px solid rgba(224,234,232,.2);padding:10px 13px;color:#dce5e3;font:8px 'IBM Plex Mono';letter-spacing:.09em;line-height:1.8";legend.innerHTML='WORLD SYSTEMS<br><span style="color:#e05b3f">■</span> CIVIC ACCESS & RESPONSE<br><span style="color:#78b99b">■</span> PRIVATE / VERIFIED<br><span style="color:#9eb2b1">■</span> PUBLIC INTERFACES';document.body.appendChild(legend);
 let nearInteraction=-1;
-function enterWalk(){walking=true;document.body.classList.add('walking');walkHelp.style.display='block';exploreBtn.textContent='EXIT EXPLORATION';controls.enabled=false;avatar.position.set(-18,0,18);yaw=Math.PI*.15;pitch=.22;camera.position.set(-18,7,30)}
+function enterWalk(){walking=true;document.body.classList.add('walking');walkHelp.style.display='block';walkHelp.innerHTML='W A S D · MOVE  /  SHIFT · RUN<br>DRAG MOUSE · ORBIT CAMERA<br>E · INTERACT  /  P · PHONE';exploreBtn.textContent='EXIT EXPLORATION';controls.enabled=false;avatar.position.set(-18,0,18);yaw=0;pitch=.24;camera.position.set(avatar.position.x,4.2,avatar.position.z-8);camera.lookAt(avatar.position.x,1.45,avatar.position.z)}
 function stopWalk(){walking=false;document.body.classList.remove('walking');walkHelp.style.display='none';prompt.style.display='none';exploreBtn.textContent='EXPLORE AS JAMES ↗';controls.enabled=true;if(document.pointerLockElement)document.exitPointerLock?.()}
 exploreBtn.addEventListener('click',()=>walking?stopWalk():enterWalk());
 function startRole(mode){
@@ -748,17 +748,19 @@ document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyP'&&cu
 document.addEventListener('keyup',e=>{keys[e.code]=false});
 let cameraDrag=false,lastPointerX=innerWidth*.5,lastPointerY=innerHeight*.5;
 renderer.domElement.addEventListener('pointerdown',e=>{if(!walking||e.button!==0)return;cameraDrag=true;lastPointerX=e.clientX;lastPointerY=e.clientY;renderer.domElement.setPointerCapture?.(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(!walking)return;const dx=e.clientX-lastPointerX,dy=e.clientY-lastPointerY;lastPointerX=e.clientX;lastPointerY=e.clientY;if(Math.abs(dx)+Math.abs(dy)>0){yaw-=dx*(cameraDrag?.006:.0038);pitch=Math.max(.08,Math.min(.62,pitch+dy*(cameraDrag?.0035:.0022)))}});
+renderer.domElement.addEventListener('pointermove',e=>{if(!walking||!cameraDrag)return;const dx=e.clientX-lastPointerX,dy=e.clientY-lastPointerY;lastPointerX=e.clientX;lastPointerY=e.clientY;yaw-=dx*.0052;pitch=Math.max(.12,Math.min(.58,pitch+dy*.0026))});
 renderer.domElement.addEventListener('pointerup',()=>cameraDrag=false);renderer.domElement.addEventListener('pointercancel',()=>cameraDrag=false);
 
 function updateWalk(dt){
  if(!walking)return;
  nearInteraction=-1;
 
- const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),st=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,st)||1,speed=courierMode?13:(keys.ShiftLeft?11:7);
- avatar.position.x=Math.max(-92,Math.min(92,avatar.position.x+((Math.sin(yaw)*f+Math.cos(yaw)*st)*speed*dt/len)));
- avatar.position.z=Math.max(-92,Math.min(92,avatar.position.z+((-Math.cos(yaw)*f+Math.sin(yaw)*st)*speed*dt/len)));
- if(f||st){setCharacterMotion(true);avatar.rotation.y=yaw;const gait=Math.sin(performance.now()*.012)*Math.min(1,Math.abs(f)+Math.abs(st));legLRef.rotation.x=gait*.62;legRRef.rotation.x=-gait*.62;armLRef.rotation.x=-gait*.34;armRRef.rotation.x=gait*.34}else{setCharacterMotion(false);legLRef.rotation.x*=.78;legRRef.rotation.x*=.78;armLRef.rotation.x*=.78;armRRef.rotation.x*=.78}
+ const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),st=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,st)||1,speed=keys.ShiftLeft?10.5:4.6;
+ const forward=new THREE.Vector3(-Math.sin(yaw),0,Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,Math.sin(yaw));
+ const move=new THREE.Vector3().addScaledVector(forward,f).addScaledVector(right,st);if(move.lengthSq()>0)move.normalize();
+ const desiredSpeed=(courierMode?7.5:speed)*(f||st?1:0);const step=move.multiplyScalar(desiredSpeed*dt);
+ avatar.position.x=Math.max(-92,Math.min(92,avatar.position.x+step.x));avatar.position.z=Math.max(-92,Math.min(92,avatar.position.z+step.z));
+ if(f||st){setCharacterMotion(true);const targetHeading=Math.atan2(move.x,move.z);let turn=((targetHeading-avatar.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;avatar.rotation.y+=turn*Math.min(1,dt*12)}else setCharacterMotion(false);
  if(courierMode&&scooter){scooter.position.copy(avatar.position);scooter.rotation.y=yaw;}
  if(orderState==='enroute'&&deliveryNPC){
   orderDestination=avatar.position.clone();if(routeMarker){routeMarker.position.copy(avatar.position)}
@@ -776,10 +778,9 @@ function updateWalk(dt){
  if(routeLine&&courierMode){const p=routeLine.geometry.attributes.position;p.setXYZ(0,avatar.position.x,.22,avatar.position.z);p.needsUpdate=true;routeLine.geometry.computeBoundingSphere()}
  document.querySelector('#phoneLocation').textContent='GRID CELL '+Math.round(avatar.position.x)+' / '+Math.round(avatar.position.z)+' · LIVE';
  if(orderState==='enroute'&&routeLine){const p=routeLine.geometry.attributes.position;p.setXYZ(0,avatar.position.x,.22,avatar.position.z);p.setXYZ(1,avatar.position.x,.22,avatar.position.z);p.needsUpdate=true;routeLine.geometry.computeBoundingSphere()}
- const target=new THREE.Vector3(avatar.position.x,1.45,avatar.position.z);
- const behind=new THREE.Vector3(Math.sin(yaw)*9,4.1,Math.cos(yaw)*9);
- camera.position.lerp(target.clone().add(behind),Math.min(1,dt*4));
- camera.lookAt(target.clone().add(new THREE.Vector3(0,pitch*3,0)));
+ const target=new THREE.Vector3(avatar.position.x,1.42,avatar.position.z);
+ const distance=8.2,height=3.35+pitch*2.2;const behind=new THREE.Vector3(Math.sin(yaw)*distance,height,-Math.cos(yaw)*distance);
+ camera.position.lerp(target.clone().add(behind),1-Math.exp(-dt*7));camera.lookAt(target.clone().add(new THREE.Vector3(0,pitch*2.1,0)));
  let nearest=999;let nearestIndex=-1;
  interactionPoints.forEach((a,i)=>{const d=avatar.position.distanceTo(a.p);if(d<nearest){nearest=d;nearestIndex=i}});
  if(currentMode==='authority'){let cd=999,ci=-1;caseClues.forEach((c,i)=>{if(!caseFound.has(i)){const d=avatar.position.distanceTo(c.position);if(d<cd){cd=d;ci=i}}});if(cd<7){nearInteraction=100+ci;prompt.style.display='block';prompt.textContent='E / VERIFY SCENE CODE '+caseClues[ci].code}else{nearInteraction=-1;prompt.style.display='none'}}else if(nearInteraction!==90&&nearInteraction!==91){if(nearest<8){nearInteraction=nearestIndex;prompt.style.display='block';prompt.textContent='E  /  '+interactionPoints[nearestIndex].title}else{nearInteraction=-1;prompt.style.display='none'}}
