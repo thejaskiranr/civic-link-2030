@@ -142,8 +142,9 @@ const paving=mat(0x899397),pavingDark=mat(0x65747a),metal=mat(0x26343a,.42,.72),
 function box(parent,x,y,z,w,h,d,material,name,desc,type='BUILDING'){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;o.userData={name,desc,type};parent.add(o);if(name)clickable.push(o);return o}
 function road(x,z,w,d){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat);o.rotation.x=-Math.PI/2;o.position.set(x,.005,z);scene.add(o);const line=new THREE.Mesh(new THREE.PlaneGeometry(w,.12),mat(0xd5d1bd));line.rotation.x=-Math.PI/2;line.position.set(x,.018,z);scene.add(line)}
 road(0,0,210,13);road(0,0,13,210);
+const solidStructures=[];
 function tower(x,z,w,d,h,material,opts={}){
- const g=new THREE.Group();scene.add(g);
+ const g=new THREE.Group();scene.add(g);solidStructures.push({x,z,w:w+.6,d:d+.6,door:true});
  // Main mass and recessed ground-floor plinth.
  box(g,x,0,z,w,h,d,material,opts.name,opts.desc);
  box(g,x,.05,z,w+.7,.55,d+.7,dark);
@@ -175,7 +176,7 @@ function tower(x,z,w,d,h,material,opts={}){
  return g
 }
 function pavilion(x,z,w,d,h,name,desc,material=concrete){
- const g=new THREE.Group();scene.add(g);
+ const g=new THREE.Group();scene.add(g);solidStructures.push({x,z,w:w+.4,d:d+.4,door:true});
  box(g,x,0,z,w,h,d,material,name,desc);
  // Recessed glazed public frontage, structural colonnade and deep canopy.
  box(g,x,.1,z+d/2+.04,w*.76,h*.68,.08,warmGlass);
@@ -355,7 +356,7 @@ sun.shadow.camera.left=-115;sun.shadow.camera.right=115;sun.shadow.camera.top=11
 sun.shadow.bias=-0.00018;
 const asphalt=mat(0x343d40,.96),curb=mat(0xb5b8ae,.9),brick=mat(0x77766e,.92),terracotta=mat(0x9a6653,.86),steel=mat(0x39474a,.38,.62),deepGlass=new THREE.MeshStandardMaterial({color:0x304a50,roughness:.2,metalness:.38}),litGlass=new THREE.MeshStandardMaterial({color:0xa5c0bd,roughness:.16,metalness:.2,emissive:0x344c4a,emissiveIntensity:.18});
 function architecturalBlock(x,z,w,d,h,style=0){
- const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);solidStructures.push({x,z,w:w+.4,d:d+.4,door:true});
  const baseMat=[brick,concrete,terracotta,light][style%4],accent=[dark,olive,steel,metal][style%4];
  box(g,0,0,0,w,h,d,baseMat);
  box(g,0,.12,d/2+.16,w+.3,.24,.3,accent);
@@ -585,6 +586,12 @@ const canopy=new THREE.Mesh(new THREE.BoxGeometry(4.5,.16,1.7),dark);canopy.posi
 const screen=new THREE.Mesh(new THREE.BoxGeometry(.9,1.35,.08),warmGlass);screen.position.set(-1.35,1.25,-.65);shelter.add(screen);
 for(let i=0;i<7;i++){person(-34+i*3.3,10+(i%2)*1.3,i%2?0x4a5b5d:0x8a6555)}
 person(22,-5,0x3d5155);person(35,-5,0x8a6555);person(-16,14,0x596a62);person(2,15,0x4a515b);
+// Ambient street life: lightweight traffic loops and pedestrians follow sidewalk paths.
+const movingTraffic=[],movingPedestrians=[];
+function trafficCar(x,z,lane,speed,color){const g=new THREE.Group();g.position.set(x,.08,z);scene.add(g);const body=new THREE.Mesh(new THREE.BoxGeometry(3.5,.72,1.65),mat(color,.55,.18));body.position.y=.62;g.add(body);const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.85,.68,1.42),glass);cabin.position.set(-.12,1.27,0);g.add(cabin);const roof=new THREE.Mesh(new THREE.BoxGeometry(1.3,.08,1.2),mat(0x657875,.45,.2));roof.position.set(-.12,1.64,0);g.add(roof);for(const wx of [-1.08,1.08])for(const wz of [-.83,.83]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.16,12),rubber);wheel.rotation.x=Math.PI/2;wheel.position.set(wx,.38,wz);g.add(wheel)}for(const zf of [-.52,.52]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.12,.13,.06),mat(0xe6dfc9,.3));lamp.position.set(1.77,.72,zf);g.add(lamp)}movingTraffic.push({group:g,lane,speed,length:220});}
+for(let i=0;i<7;i++)trafficCar(-94+i*31, i%2?6.8:9.4, i%2?1:-1, i%2?5.2:-4.2,[0x667b78,0x9a6653,0xb2b5a9,0x465b63][i%4]);
+function walkingPedestrian(x,z,dir,color){person(x,z,color);const p=npcActors[npcActors.length-1];p.group.userData.walking=true;p.group.userData.walkDir=dir;p.group.userData.walkSpeed=.65+(movingPedestrians.length%3)*.16;p.group.userData.walkOrigin=x;p.group.userData.walkZ=z;movingPedestrians.push(p.group);}
+for(let i=0;i<10;i++)walkingPedestrian(-40+i*4.1, i%2?9.1:11.2, i%2?1:-1, [0x485c5b,0x7e6251,0x596b78,0x9a8c73][i%4]);
 
 const zones={
 overview:{code:'WORLD / OVERVIEW',title:'A city that can find anyone.',desc:'Explore a society connected through a national identity and public-safety infrastructure. The promise is seamless access. The cost is the possibility of permanent traceability.',infra:'Civic Grid',access:'Human Address',target:[0,0,0],pos:[58,62,78]},
@@ -759,7 +766,7 @@ function updateWalk(dt){
  const forward=new THREE.Vector3(-Math.sin(yaw),0,Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,Math.sin(yaw));
  const move=new THREE.Vector3().addScaledVector(forward,f).addScaledVector(right,st);if(move.lengthSq()>0)move.normalize();
  const desiredSpeed=(courierMode?7.5:speed)*(f||st?1:0);const step=move.multiplyScalar(desiredSpeed*dt);
- avatar.position.x=Math.max(-92,Math.min(92,avatar.position.x+step.x));avatar.position.z=Math.max(-92,Math.min(92,avatar.position.z+step.z));
+ const nextX=Math.max(-92,Math.min(92,avatar.position.x+step.x)),nextZ=Math.max(-92,Math.min(92,avatar.position.z+step.z));const blocked=solidStructures.some(b=>Math.abs(nextX-b.x)<b.w/2+.48&&Math.abs(nextZ-b.z)<b.d/2+.48&&!(Math.abs(nextX-b.x)<1.15&&nextZ>b.z+b.d/2-.6));if(!blocked){avatar.position.x=nextX;avatar.position.z=nextZ}else{if(!solidStructures.some(b=>Math.abs(nextX-b.x)<b.w/2+.48&&Math.abs(avatar.position.z-b.z)<b.d/2+.48))avatar.position.x=nextX;if(!solidStructures.some(b=>Math.abs(avatar.position.x-b.x)<b.w/2+.48&&Math.abs(nextZ-b.z)<b.d/2+.48))avatar.position.z=nextZ;}
  if(f||st){setCharacterMotion(true);const targetHeading=Math.atan2(move.x,move.z);let turn=((targetHeading-avatar.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;avatar.rotation.y+=turn*Math.min(1,dt*12)}else setCharacterMotion(false);
  if(courierMode&&scooter){scooter.position.copy(avatar.position);scooter.rotation.y=yaw;}
  if(orderState==='enroute'&&deliveryNPC){
