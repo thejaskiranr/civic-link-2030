@@ -835,7 +835,7 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updat
 setTimeout(()=>{document.querySelector('#loading').style.opacity=0;setTimeout(()=>document.querySelector('#loading').remove(),650)},700);
 // 14-minute loop: 2m sunrise/morning, 5m day, 2m sunset, 5m night.
 const cycleSeconds=1,cycleStart=performance.now();const fixedDaySky=new THREE.Color(0xb9c8c7);
-function updateDayCycle(now){scene.background.copy(fixedDaySky);scene.fog.color.copy(fixedDaySky);sun.intensity=2.55;sun.position.set(-42,92,28);scene.children.filter(o=>o.isHemisphereLight).forEach(o=>o.intensity=1.9);renderer.toneMappingExposure=1.28;windowOff.emissiveIntensity=.05;windowWarm.emissiveIntensity=.08;warning.emissiveIntensity=.22;const el=document.querySelector('#timeOfDay');if(el)el.textContent='DAYLIGHT · 12:00'}
+function updateDayCycle(now){scene.background.copy(fixedDaySky);scene.fog.color.copy(fixedDaySky);sun.intensity=1.25;sun.position.set(-42,92,28);scene.children.filter(o=>o.isHemisphereLight).forEach(o=>o.intensity=0.95);renderer.toneMappingExposure=1.0;windowOff.emissiveIntensity=.05;windowWarm.emissiveIntensity=.08;warning.emissiveIntensity=.22;const el=document.querySelector('#timeOfDay');if(el)el.textContent='DAYLIGHT · 12:00'}
 // NEW WORLD RESET: remove the complete legacy city environment while preserving Civic Link systems.
 const cityLoader = new GLTFLoader();
 const replacementCityUrl = 'https://raw.githubusercontent.com/thejaskiranr/civic-link-2030/main/civic_link_2030_city.glb';
