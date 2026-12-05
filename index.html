@@ -143,8 +143,9 @@ function box(parent,x,y,z,w,h,d,material,name,desc,type='BUILDING'){const o=new 
 function road(x,z,w,d){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat);o.rotation.x=-Math.PI/2;o.position.set(x,.005,z);scene.add(o);const line=new THREE.Mesh(new THREE.PlaneGeometry(w,.12),mat(0xd5d1bd));line.rotation.x=-Math.PI/2;line.position.set(x,.018,z);scene.add(line)}
 road(0,0,210,13);road(0,0,13,210);
 const solidStructures=[];
+const proceduralBuildingGroups=[];
 function tower(x,z,w,d,h,material,opts={}){
- const g=new THREE.Group();scene.add(g);solidStructures.push({x,z,w:w+.6,d:d+.6,door:true});
+ const g=new THREE.Group();scene.add(g);proceduralBuildingGroups.push(g);solidStructures.push({x,z,w:w+.6,d:d+.6,door:true});
  // Main mass and recessed ground-floor plinth.
  box(g,x,0,z,w,h,d,material,opts.name,opts.desc);
  box(g,x,.05,z,w+.7,.55,d+.7,dark);
@@ -176,7 +177,7 @@ function tower(x,z,w,d,h,material,opts={}){
  return g
 }
 function pavilion(x,z,w,d,h,name,desc,material=concrete){
- const g=new THREE.Group();scene.add(g);solidStructures.push({x,z,w:w+.4,d:d+.4,door:true});
+ const g=new THREE.Group();scene.add(g);proceduralBuildingGroups.push(g);solidStructures.push({x,z,w:w+.4,d:d+.4,door:true});
  box(g,x,0,z,w,h,d,material,name,desc);
  // Recessed glazed public frontage, structural colonnade and deep canopy.
  box(g,x,.1,z+d/2+.04,w*.76,h*.68,.08,warmGlass);
@@ -800,9 +801,11 @@ setTimeout(()=>{document.querySelector('#loading').style.opacity=0;setTimeout(()
 // 14-minute loop: 2m sunrise/morning, 5m day, 2m sunset, 5m night.
 const cycleSeconds=1,cycleStart=performance.now();const fixedDaySky=new THREE.Color(0xb9c8c7);
 function updateDayCycle(now){scene.background.copy(fixedDaySky);scene.fog.color.copy(fixedDaySky);sun.intensity=2.55;sun.position.set(-42,92,28);scene.children.filter(o=>o.isHemisphereLight).forEach(o=>o.intensity=1.9);renderer.toneMappingExposure=1.28;windowOff.emissiveIntensity=.05;windowWarm.emissiveIntensity=.08;warning.emissiveIntensity=.22;const el=document.querySelector('#timeOfDay');if(el)el.textContent='DAYLIGHT · 12:00'}
-// REPLACEMENT CITY: load the uploaded repository GLB and retire the old building massing.
+// REPLACEMENT CITY: load the exact uploaded GLB and hide the original procedural building groups.
 const cityLoader = new GLTFLoader();
-const replacementCityUrl = 'https://cdn.jsdelivr.net/gh/thejaskiranr/civic-link-2030@main/city%20(1).glb';
+const replacementCityUrl = 'https://raw.githubusercontent.com/thejaskiranr/civic-link-2030/main/city%20(1).glb';
+const loadingLabel = document.querySelector('#loading');
+if (loadingLabel) loadingLabel.textContent = 'LOADING REPLACEMENT CITY…';
 cityLoader.load(replacementCityUrl, gltf => {
  const replacementCity = gltf.scene;
  replacementCity.name = 'Civic_Link_Replacement_City';
@@ -813,9 +816,10 @@ cityLoader.load(replacementCityUrl, gltf => {
  const span = Math.max(size.x, size.z);
  if (!Number.isFinite(span) || span <= 0) {
   console.error('Replacement city GLB has invalid dimensions.');
+  if (loadingLabel) loadingLabel.textContent = 'CITY MODEL ERROR · INVALID DIMENSIONS';
   return;
  }
- // Match the existing 200-unit city footprint and ground elevation.
+ // Fit the imported city to the existing 200-unit world footprint and ground it at Y=0.
  const scale = 200 / span;
  replacementCity.scale.setScalar(scale);
  replacementCity.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale);
@@ -826,34 +830,23 @@ cityLoader.load(replacementCityUrl, gltf => {
    if (o.material && o.material.map) o.material.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   }
  });
- // Hide old procedural buildings by matching their registered footprints.
- // This leaves people, traffic, terminals, props and interaction systems untouched.
- for (const structure of solidStructures) {
-  for (const object of scene.children) {
-   if (object === replacementCity || !object.isGroup) continue;
-   const gx = object.position.x, gz = object.position.z;
-   let matches = Math.abs(gx - structure.x) < 0.15 && Math.abs(gz - structure.z) < 0.15;
-   if (!matches) {
-    matches = object.children.some(child => {
-     if (!child.isMesh || !child.geometry || !child.geometry.parameters) return false;
-     const p = child.position;
-     return Math.abs(p.x - structure.x) < 0.15 && Math.abs(p.z - structure.z) < 0.15;
-    });
-   }
-   if (matches) object.visible = false;
-  }
- }
- // Remove the old ground/grid so the replacement model is the visible city base.
+ // Hide the exact procedural building groups created by tower() and pavilion().
+ // NPCs, the player, vehicles, traffic, terminals and their interaction code remain intact.
+ for (const building of proceduralBuildingGroups) building.visible = false;
  ground.visible = false;
  grid.visible = false;
  scene.add(replacementCity);
  const credit = document.querySelector('#worldCredit');
- if (credit) credit.textContent = 'CITY ASSET · REPLACEMENT GLB LOADED';
- console.info('Replacement city GLB loaded successfully:', size);
-}, undefined, error => {
+ if (credit) credit.textContent = 'CITY ASSET · UPLOADED GLB';
+ if (loadingLabel) loadingLabel.textContent = 'CITY LOADED';
+ console.info('Replacement city GLB loaded:', {size, scale, hiddenBuildings: proceduralBuildingGroups.length});
+}, event => {
+ if (loadingLabel && event.total) loadingLabel.textContent = 'LOADING CITY · ' + Math.round(event.loaded / event.total * 100) + '%';
+}, error => {
  console.error('Replacement city GLB failed to load:', error);
+ if (loadingLabel) loadingLabel.textContent = 'CITY MODEL FAILED · CHECK CONSOLE';
  const credit = document.querySelector('#worldCredit');
- if (credit) credit.textContent = 'CITY ASSET · GLB LOAD ERROR';
+ if (credit) credit.textContent = 'CITY ASSET · LOAD ERROR';
 });
 let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;updateDayCycle(now);if(walking)updateWalk(dt);else controls.update();if(characterMixer)characterMixer.update(dt);for(const n of npcAnimationMixers)n.mixer.update(dt);for(const c of movingTraffic){const axis=c.axis==='z'?'z':'x';c.group.position[axis]+=c.speed*dt;if(c.group.position[axis]>112)c.group.position[axis]=-112;if(c.group.position[axis]< -112)c.group.position[axis]=112;}const nowSec=now/1000;for(const item of movingPedestrians){const p=item.actor.group;p.position.x=item.origin+Math.sin(nowSec*item.speed)*5.5*item.dir;p.position.z=item.z+Math.sin(nowSec*item.speed*2)*.32;p.position.y=.035+Math.abs(Math.sin(nowSec*item.speed*5))*.025;p.rotation.y=Math.cos(nowSec*item.speed)*.12+(item.dir<0?Math.PI:0);}renderer.render(scene,camera)}animate();
 </script></body></html>
