@@ -340,6 +340,15 @@ body.gameplay-active .masthead,body.gameplay-active .nav{display:none!important;
 .sectionA .a-progress{transition:opacity .35s ease}
 .sectionA.opening-frame .a-progress{opacity:0}
 .sectionA .a-chapter-opening{pointer-events:none}
+
+/* Section A opening frame: let the supplied artwork carry the entire screen. */
+.sectionA .a-copy{opacity:0!important;visibility:hidden;}
+.sectionA .a-chapter.is-current .a-copy{opacity:1!important;visibility:visible;}
+.sectionA .a-image[data-frame="1"] img{filter:none!important;}
+.sectionA .a-grain,.sectionA .a-vignette{transition:opacity .35s ease;}
+.sectionA.opening-frame .a-grain,.sectionA.opening-frame .a-vignette{opacity:0!important;}
+.sectionA.opening-frame .a-progress{display:none!important;}
+body.a-opening .masthead{display:none!important;}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"}}</script>
@@ -453,6 +462,7 @@ window.civicShowSection=function(letter){
  const valid=['A','B','C','D','E'];if(!valid.includes(letter))return;
  const wasA=document.getElementById('section-A')?.classList.contains('active');
  document.querySelectorAll('#deck > .section').forEach(s=>s.classList.toggle('active',s.id==='section-'+letter));
+ document.body.classList.toggle('a-opening',letter==='A'&&(!wasA||document.getElementById('section-A')?.classList.contains('opening-frame')));
  if(letter==='A'&&!wasA&&window.civicResetSectionA)window.civicResetSectionA();
  document.querySelectorAll('#deck > .nav button[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===letter));
  try{history.replaceState(null,'','#'+letter)}catch(e){}
@@ -620,6 +630,7 @@ window.initExplodedViewer=()=>{const canvas=document.querySelector('.exploded-ca
   chapters.forEach((s,i)=>s.classList.toggle('is-current',i===n));
   if(counter)counter.textContent=String(n+1).padStart(2,'0')+' — 12';
   root.classList.toggle('opening-frame',n===0);
+  document.body.classList.toggle('a-opening',n===0&&root.classList.contains('active'));
  };
  const update=()=>{
   raf=0;
