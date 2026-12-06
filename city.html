@@ -78,15 +78,42 @@ body{background:#aab8b8;color:#26363a}
 #roleDock button{border:1px solid #b7c2b9;background:#e7ece5;color:#2c4141;padding:11px 13px;font:9px 'IBM Plex Mono';letter-spacing:.08em;cursor:pointer;min-width:76px}
 #roleDock button:hover,#roleDock button.active{background:#b95f43;border-color:#b95f43;color:#fff}
 @media(max-width:700px){#roleDock{right:8px;bottom:8px;left:8px;justify-content:space-between}#roleDock button{flex:1;min-width:0;padding:12px 7px;font-size:8px}#roleDock .dockLabel{padding:0 4px}}
+
+/* Section B clean gameplay presentation */
+.topbar,.panel,.status,.bottom,#worldCredit,#assetCredit,#exploreBtn,#phoneButton{display:none!important}
+#roleDock{z-index:24;right:18px;bottom:18px;left:auto}
+#phoneUI{right:22px;top:50%;bottom:auto;transform:translateY(-50%);width:350px;max-height:min(82vh,760px);border-radius:22px}
+#phoneUI[style*="display: block"]{display:block}
+#phoneUI .phoneGlass{min-height:0}
+#walkHelp{left:22px;right:auto;bottom:22px;top:auto;z-index:10}
+#courierBanner{top:18px;left:50%;max-width:min(520px,90vw)}
+#riderHUD{right:18px;top:18px;transform:none;width:265px}
+#info{right:18px;top:18px;width:265px}
+#jamesLiveTracking{display:none;margin:14px 0;padding:12px;background:#d5e0d9;border:1px solid #9aaca4;color:#26383a}
+#jamesLiveTracking .trackHead{display:flex;justify-content:space-between;align-items:center;font:8px 'IBM Plex Mono';letter-spacing:.12em;color:#536b68}
+#jamesLiveTracking .trackLive{color:#3d826b}
+#jamesLiveMap{height:150px;position:relative;margin:10px 0;background-color:#dce5de;background-image:linear-gradient(#b9c8c0 1px,transparent 1px),linear-gradient(90deg,#b9c8c0 1px,transparent 1px);background-size:24px 24px;border:1px solid #adbbb4;overflow:hidden}
+#jamesLiveMap:before,#jamesLiveMap:after{content:"";position:absolute;background:#c2cec7}
+#jamesLiveMap:before{height:13px;width:130%;left:-15%;top:43%;transform:rotate(-18deg)}
+#jamesLiveMap:after{width:13px;height:140%;left:58%;top:-20%;transform:rotate(24deg)}
+.liveDot{position:absolute;z-index:2;width:12px;height:12px;border:2px solid #f8f5e9;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px #ffffff60}
+.liveDot.james{background:#317c70}
+.liveDot.courier{background:#c4573e}
+#jamesLiveCoordinates{font:9px/1.7 'IBM Plex Mono';color:#425b57}
+#jamesLiveStatus{font:10px/1.6 'IBM Plex Mono';margin-top:8px;color:#98513d}
+#jamesOrders .phoneSub{margin-bottom:8px}
+.phoneItem button:disabled{opacity:.55;cursor:default}
+@media(max-width:700px){#roleDock{right:8px;bottom:8px;left:8px}#phoneUI{right:8px;left:auto;top:auto;bottom:76px;transform:none;width:min(350px,calc(100vw - 16px));max-height:72vh}#riderHUD{right:8px;top:8px;width:205px}#info{right:8px;top:8px;width:220px}}
+
 </style>
 </head>
 <body>
 <div id="loading">CIVIC LINK 2030 · INITIALISING WORLD</div><div id="viewport"></div><section id="modeSelect" aria-hidden="true"></section><nav id="roleDock" aria-label="Choose role"><div class="dockLabel">PLAY AS</div><button data-mode="james">JAMES</button><button data-mode="authority">AUTHORITY</button><button data-mode="delivery">DELIVERY</button></nav><aside id="authorityHUD"><div class="riderHead"><span>CIVIC GRID · CASE DEVICE</span><b>● SECURE</b></div><div class="riderOrder" id="caseType"></div><div id="caseBrief"></div><div id="caseWindow"></div><div id="caseCodes"></div><div id="caseProgress">SCENE CODES · 0 / 3</div><div id="caseConclusion"></div></aside><div id="assetCredit">CHARACTER MODEL · LOADING</div><div id="worldCredit">RESIDENTIAL ASSET · LOADING</div>
-<header class="topbar"><div class="brand"><div class="eyebrow">A speculative world · 2030</div><h1>CIVIC LINK <span style="font-weight:400">/</span> WORLD EXPLORER</h1><p>NIFT M.DES · SMART TOOLS FOR DESIGN</p></div><div class="status"><b></b>GRID CONNECTED&nbsp; / &nbsp;2030.06.18<br></div></header>
-<aside class="panel"><div class="kicker" id="districtCode">WORLD / OVERVIEW</div><h2 id="districtTitle">A city that can find anyone.</h2><p id="districtDesc">Explore a society connected through a national identity and public-safety infrastructure. The promise is seamless access. The cost is the possibility of permanent traceability.</p><div class="readout"><div><span>Infrastructure</span><strong id="infra">Civic Grid</strong></div><div><span>Access model</span><strong id="access">Human Address</strong></div></div></aside>
+<header class="topbar" aria-hidden="true"><div class="brand"><div class="eyebrow">A speculative world · 2030</div><h1>CIVIC LINK <span style="font-weight:400">/</span> WORLD EXPLORER</h1><p>NIFT M.DES · SMART TOOLS FOR DESIGN</p></div><div class="status"><b></b>GRID CONNECTED&nbsp; / &nbsp;2030.06.18<br></div></header>
+<aside class="panel" aria-hidden="true"><div class="kicker" id="districtCode">WORLD / OVERVIEW</div><h2 id="districtTitle">A city that can find anyone.</h2><p id="districtDesc">Explore a society connected through a national identity and public-safety infrastructure. The promise is seamless access. The cost is the possibility of permanent traceability.</p><div class="readout"><div><span>Infrastructure</span><strong id="infra">Civic Grid</strong></div><div><span>Access model</span><strong id="access">Human Address</strong></div></div></aside>
 <aside id="info"><button class="close" id="closeInfo">×</button><div class="kicker" id="infoType">SYSTEM OBJECT</div><h3 id="infoTitle">Civic Node</h3><p id="infoText">A subdermal identity module connected to Civic Link.</p></aside>
 
-<button id="phoneButton" type="button">CIVIC LINK DEVICE · P</button>
+<button id="phoneButton" type="button" aria-hidden="true">CIVIC LINK DEVICE · P</button>
 <section id="phoneUI" aria-label="James's Civic Link phone">
  <div class="phoneGlass">
   <div class="phoneTop"><span>CIVIC LINK MOBILE</span><span>● 5G / GRID</span></div>
@@ -97,7 +124,7 @@ body{background:#aab8b8;color:#26363a}
    <div class="phoneItem"><span>Night Market Meal<small>Hot meal · 12 min estimate</small></span><button data-order="Night Market Meal">₹240</button></div>
    <div class="phoneItem"><span>Pharmacy Essentials<small>Personal care · 18 min estimate</small></span><button data-order="Pharmacy Essentials">₹180</button></div>
    <div class="phoneItem"><span>Transit & Utility Pack<small>Daily essentials · 15 min estimate</small></span><button data-order="Transit & Utility Pack">₹95</button></div>
-  </div></div>
+  </div><div id="jamesLiveTracking"><div class="trackHead"><span>COURIER DISPATCH / LIVE</span><b class="trackLive">● TRACKING</b></div><div id="jamesLiveMap"><span class="liveDot james" id="jamesMapJames" style="left:50%;top:50%"></span><span class="liveDot courier" id="jamesMapCourier" style="left:18%;top:75%"></span></div><div id="jamesLiveCoordinates">JAMES · GRID CELL 0 / 0<br>COURIER · ROUTING TO CURRENT POSITION</div><div id="jamesLiveStatus">ORDER CONFIRMED · COURIER IS MOVING TO YOU.</div></div></div>
   <div id="phoneStatus">Select an item. Your courier receives a temporary destination token, not JB007.</div>
   
   
@@ -692,14 +719,14 @@ function makeCourier(x,z){if(npcPrototype){const g=SkeletonUtils.clone(npcProtot
  g.userData.parcel=parcelBox;return g;
 }
 function spawnDelivery(){
- if(deliveryNPC)scene.remove(deliveryNPC);orderDestination=avatar.position.clone();orderState='enroute';
+ if(deliveryNPC)scene.remove(deliveryNPC);orderDestination=avatar.position.clone();orderState='enroute';document.querySelector('#jamesLiveTracking').style.display='block';document.querySelector('#jamesLiveStatus').textContent='ORDER CONFIRMED · COURIER IS ROUTING TO YOUR LIVE POSITION.';document.querySelector('#jamesOrders').style.opacity='.55';document.querySelectorAll('[data-order]').forEach(b=>b.disabled=true);
  const start=avatar.position.clone().add(new THREE.Vector3(-19,0,15));deliveryNPC=makeCourier(start.x,start.z);setRoute(avatar.position);
  courierBanner.style.display='block';courierBanner.textContent='ORDER CONFIRMED · COURIER ROUTING TO YOUR LIVE LOCATION · M06F9';showPhone(true);phoneStatus.textContent='Your courier follows your live location. Move anywhere in the city.';
 }
 document.querySelectorAll('[data-order]').forEach(b=>b.addEventListener('click',()=>{
  if(orderState==='enroute'||orderState==='courier'||orderState==='choice')return;orderName=b.dataset.order;spawnDelivery();
 }));
-function completeCourierDelivery(){orderState='complete';courierMode=false;if(routeMarker){scene.remove(routeMarker);routeMarker=null}if(routeLine){scene.remove(routeLine);routeLine=null}courierBanner.textContent='DELIVERY COMPLETE · JAMES RECEIVED THE ORDER';phoneStatus.textContent='Delivery confirmed at James’s saved fictional address. Temporary code closed.';document.querySelector('#riderHUD').style.display='none';if(scooter){scene.remove(scooter);scooter=null}showPhone(true);if(receiver){scene.remove(receiver);receiver=null}}
+function completeCourierDelivery(){orderState='complete';document.querySelector('#jamesLiveStatus').textContent='DELIVERED · HANDOFF COMPLETE · TEMPORARY PIN CLOSED.';document.querySelector('#jamesLiveTracking').style.display='block';document.querySelector('#jamesOrders').style.opacity='1';document.querySelectorAll('[data-order]').forEach(b=>b.disabled=false);courierMode=false;if(routeMarker){scene.remove(routeMarker);routeMarker=null}if(routeLine){scene.remove(routeLine);routeLine=null}courierBanner.textContent='DELIVERY COMPLETE · JAMES RECEIVED THE ORDER';phoneStatus.textContent='Delivery confirmed at James’s saved fictional address. Temporary code closed.';document.querySelector('#riderHUD').style.display='none';if(scooter){scene.remove(scooter);scooter=null}showPhone(true);if(receiver){scene.remove(receiver);receiver=null}}
 
 let customerTarget=null,customerActor=null,caseData=null,caseClues=[],caseFound=new Set(),caseStage='scene',caseSceneTarget=null,caseSuspectTarget=null,suspectActor=null;
 function assignAuthorityCase(){
@@ -722,9 +749,8 @@ const interactionPoints=[
  {p:new THREE.Vector3(31,0,34),title:'WELFARE SEARCH · HELP WITHOUT DISCLOSURE',text:'A family member reports concern for someone’s safety. Authorities can conduct an approved welfare search, but finding a person does not automatically disclose their precise location to the complainant.',action:'welfare'}
 ];
 const prompt=document.createElement('div');prompt.id='interactionPrompt';prompt.style.cssText="position:fixed;z-index:6;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(20,29,34,.96);border:1px solid rgba(224,234,232,.3);padding:12px 18px;color:#f0f2ed;font:10px 'IBM Plex Mono';letter-spacing:.1em;display:none;max-width:90vw;text-align:center";document.body.appendChild(prompt);
-const legend=document.createElement('div');legend.style.cssText="position:fixed;z-index:2;right:34px;bottom:175px;background:rgba(20,29,34,.84);border:1px solid rgba(224,234,232,.2);padding:10px 13px;color:#dce5e3;font:8px 'IBM Plex Mono';letter-spacing:.09em;line-height:1.8";legend.innerHTML='WORLD SYSTEMS<br><span style="color:#e05b3f">■</span> CIVIC ACCESS & RESPONSE<br><span style="color:#78b99b">■</span> PRIVATE / VERIFIED<br><span style="color:#9eb2b1">■</span> PUBLIC INTERFACES';document.body.appendChild(legend);
 let nearInteraction=-1;
-function enterWalk(){walking=true;document.body.classList.add('walking');walkHelp.style.display='block';walkHelp.innerHTML='W A S D · MOVE  /  SHIFT · RUN<br>DRAG MOUSE · ORBIT CAMERA<br>E · INTERACT  /  P · PHONE';exploreBtn.textContent='EXIT EXPLORATION';controls.enabled=false;avatar.position.set(-18,0,18);yaw=0;pitch=.24;camera.position.set(avatar.position.x,4.2,avatar.position.z-8);camera.lookAt(avatar.position.x,1.45,avatar.position.z)}
+function enterWalk(){walking=true;document.body.classList.add('walking');walkHelp.style.display='block';walkHelp.innerHTML='W A S D · MOVE  /  SHIFT · RUN<br>DRAG MOUSE · ORBIT CAMERA<br>E · INTERACT  /  P · PHONE';exploreBtn.textContent='EXIT EXPLORATION';controls.enabled=false;avatar.position.set(-18,0,18);yaw=0;pitch=.24;avatar.visible=true;camera.position.set(avatar.position.x,3.05,avatar.position.z-6.1);camera.lookAt(avatar.position.x,1.35,avatar.position.z)}
 function stopWalk(){walking=false;document.body.classList.remove('walking');walkHelp.style.display='none';prompt.style.display='none';exploreBtn.textContent='EXPLORE AS JAMES ↗';controls.enabled=true;if(document.pointerLockElement)document.exitPointerLock?.()}
 exploreBtn.addEventListener('click',()=>walking?stopWalk():enterWalk());
 function startRole(mode){
@@ -772,7 +798,7 @@ function updateWalk(dt){
   orderDestination=avatar.position.clone();if(routeMarker){routeMarker.position.copy(avatar.position)}
   const delta=new THREE.Vector3(avatar.position.x-deliveryNPC.position.x,0,avatar.position.z-deliveryNPC.position.z),dist=delta.length();
   if(dist>2.15){delta.normalize();deliveryNPC.position.addScaledVector(delta,Math.min(dt*3.6,dist-2.05));deliveryNPC.rotation.y=Math.atan2(delta.x,delta.z)}
-  if(dist<2.4){courierBanner.textContent='COURIER ARRIVED · PRESS E TO RECEIVE '+orderName.toUpperCase();nearInteraction=90;prompt.style.display='block';prompt.textContent='E  /  RECEIVE '+orderName.toUpperCase()+' FROM COURIER'}
+  if(dist<2.4){courierBanner.textContent='COURIER ARRIVED · PRESS E TO RECEIVE '+orderName.toUpperCase();document.querySelector('#jamesLiveStatus').textContent='COURIER AT YOUR PIN · PRESS E TO RECEIVE YOUR ORDER.';nearInteraction=90;prompt.style.display='block';prompt.textContent='E  /  RECEIVE '+orderName.toUpperCase()+' FROM COURIER'}
  }
  if(currentMode==='delivery'&&customerActor&&customerTarget){const t=performance.now()*.00018;customerTarget.set(18+Math.sin(t)*13,0,26+Math.cos(t*.83)*11);customerActor.position.copy(customerTarget);if(routeMarker)routeMarker.position.copy(customerTarget);const dist=avatar.position.distanceTo(customerTarget);document.querySelector('#riderPlayer').style.left=Math.max(5,Math.min(95,(avatar.position.x+100)/200*100))+'%';document.querySelector('#riderPlayer').style.top=Math.max(5,Math.min(95,(avatar.position.z+100)/200*100))+'%';document.querySelector('#riderDestination').style.left=Math.max(5,Math.min(95,(customerTarget.x+100)/200*100))+'%';document.querySelector('#riderDestination').style.top=Math.max(5,Math.min(95,(customerTarget.z+100)/200*100))+'%';document.querySelector('#riderDistance').textContent='CUSTOMER DISTANCE · '+dist.toFixed(1)+' M';document.querySelector('#deliveryPhoneTitle').textContent=orderName.toUpperCase()+' · LIVE DROP-OFF';document.querySelector('#deliveryPhonePlayer').style.left=Math.max(5,Math.min(95,(avatar.position.x+100)/200*100))+'%';document.querySelector('#deliveryPhonePlayer').style.top=Math.max(5,Math.min(95,(avatar.position.z+100)/200*100))+'%';document.querySelector('#deliveryPhoneTarget').style.left=Math.max(5,Math.min(95,(customerTarget.x+100)/200*100))+'%';document.querySelector('#deliveryPhoneTarget').style.top=Math.max(5,Math.min(95,(customerTarget.z+100)/200*100))+'%';document.querySelector('#deliveryPhoneDistance').textContent='CUSTOMER DISTANCE · '+dist.toFixed(1)+' M · E TO HAND OVER';if(dist<3){nearInteraction=91;prompt.style.display='block';prompt.textContent='E / HAND OVER ORDER TO CUSTOMER'}} 
  if(currentMode==='authority'&&caseData){document.querySelector('#caseMapPlayer').style.left=Math.max(5,Math.min(95,(avatar.position.x+100)/200*100))+'%';document.querySelector('#caseMapPlayer').style.top=Math.max(5,Math.min(95,(avatar.position.z+100)/200*100))+'%';if(caseStage==='scene'){document.querySelector('#caseMapTarget').style.left=Math.max(5,Math.min(95,(caseSceneTarget.x+100)/200*100))+'%';document.querySelector('#caseMapTarget').style.top=Math.max(5,Math.min(95,(caseSceneTarget.z+100)/200*100))+'%'}}
@@ -784,9 +810,18 @@ function updateWalk(dt){
  }
  if(routeLine&&courierMode){const p=routeLine.geometry.attributes.position;p.setXYZ(0,avatar.position.x,.22,avatar.position.z);p.needsUpdate=true;routeLine.geometry.computeBoundingSphere()}
  document.querySelector('#phoneLocation').textContent='GRID CELL '+Math.round(avatar.position.x)+' / '+Math.round(avatar.position.z)+' · LIVE';
+ if(currentMode==='james'&&orderState==='enroute'&&deliveryNPC){
+  const px=Math.max(5,Math.min(95,(avatar.position.x+100)/200*100)),py=Math.max(5,Math.min(95,(avatar.position.z+100)/200*100));
+  const cx=Math.max(5,Math.min(95,(deliveryNPC.position.x+100)/200*100)),cy=Math.max(5,Math.min(95,(deliveryNPC.position.z+100)/200*100));
+  const jm=document.querySelector('#jamesMapJames'),cm=document.querySelector('#jamesMapCourier');
+  jm.style.left=px+'%';jm.style.top=py+'%';cm.style.left=cx+'%';cm.style.top=cy+'%';
+  document.querySelector('#jamesLiveCoordinates').innerHTML='JAMES · GRID CELL '+Math.round(avatar.position.x)+' / '+Math.round(avatar.position.z)+'<br>COURIER · '+Math.round(deliveryNPC.position.distanceTo(avatar.position))+' M AWAY';
+  document.querySelector('#jamesLiveStatus').textContent='LIVE PIN UPDATED · COURIER DESTINATION FOLLOWS JAMES.';
+  document.querySelector('#phoneLocation').textContent='GRID CELL '+Math.round(avatar.position.x)+' / '+Math.round(avatar.position.z)+' · LIVE';
+ }
  if(orderState==='enroute'&&routeLine){const p=routeLine.geometry.attributes.position;p.setXYZ(0,avatar.position.x,.22,avatar.position.z);p.setXYZ(1,avatar.position.x,.22,avatar.position.z);p.needsUpdate=true;routeLine.geometry.computeBoundingSphere()}
  const target=new THREE.Vector3(avatar.position.x,1.42,avatar.position.z);
- const distance=8.2,height=3.35+pitch*2.2;const behind=new THREE.Vector3(Math.sin(yaw)*distance,height,-Math.cos(yaw)*distance);
+ const distance=6.1,height=2.85+pitch*1.9;const behind=new THREE.Vector3(Math.sin(yaw)*distance,height,-Math.cos(yaw)*distance);
  camera.position.lerp(target.clone().add(behind),1-Math.exp(-dt*7));camera.lookAt(target.clone().add(new THREE.Vector3(0,pitch*2.1,0)));
  let nearest=999;let nearestIndex=-1;
  interactionPoints.forEach((a,i)=>{const d=avatar.position.distanceTo(a.p);if(d<nearest){nearest=d;nearestIndex=i}});
