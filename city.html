@@ -755,15 +755,16 @@ let nearInteraction=-1;
 
 /* Independent playable world: separate Three.js scene; overview GLB is not altered. */
 const gameRoot=new THREE.Group();gameRoot.name='CivicLink_Playable_District';
+const gameCollisionStructures=[];
 const gm={road:new THREE.MeshStandardMaterial({color:0x20272a,roughness:.95}),side:new THREE.MeshStandardMaterial({color:0x92948a,roughness:1}),concrete:new THREE.MeshStandardMaterial({color:0x777e78,roughness:.9}),glass:new THREE.MeshStandardMaterial({color:0x263b40,metalness:.48,roughness:.28}),brick:new THREE.MeshStandardMaterial({color:0x765346,roughness:.92}),sand:new THREE.MeshStandardMaterial({color:0x9b8a6c,roughness:.95}),metal:new THREE.MeshStandardMaterial({color:0x333d3e,metalness:.72,roughness:.38})};
 function gbox(parent,x,y,z,w,h,d,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function addGameBuilding(x,z,w,d,h,m){const g=new THREE.Group();g.position.set(x,0,z);gameRoot.add(g);gbox(g,0,0,0,w,h,d,m);for(let side of [-1,1])gbox(g,0,0,side*(d/2+.04),w*.78,h*.68,.08,gm.glass);const floors=Math.max(2,Math.floor(h/3.1)),bays=Math.max(2,Math.floor(w/2.4));for(let fl=0;fl<floors;fl++){let y=1.2+fl*3.05;for(let b=0;b<bays;b++){let xx=-w/2+(b+.5)*w/bays;gbox(g,xx,y,-d/2-.06,w/bays*.72,1.25,.08,gm.glass);gbox(g,xx,y,d/2+.06,w/bays*.72,1.25,.08,gm.glass)}gbox(g,0,y-.72,0,w+.12,.12,d+.12,gm.metal)}gbox(g,0,h,0,w*.34,.8,d*.32,gm.metal);solidStructures.push({x,z,w:w+.9,d:d+.9})}
+function addGameBuilding(x,z,w,d,h,m){const g=new THREE.Group();g.position.set(x,0,z);gameRoot.add(g);gbox(g,0,0,0,w,h,d,m);for(let side of [-1,1])gbox(g,0,0,side*(d/2+.04),w*.78,h*.68,.08,gm.glass);const floors=Math.max(2,Math.floor(h/3.1)),bays=Math.max(2,Math.floor(w/2.4));for(let fl=0;fl<floors;fl++){let y=1.2+fl*3.05;for(let b=0;b<bays;b++){let xx=-w/2+(b+.5)*w/bays;gbox(g,xx,y,-d/2-.06,w/bays*.72,1.25,.08,gm.glass);gbox(g,xx,y,d/2+.06,w/bays*.72,1.25,.08,gm.glass)}gbox(g,0,y-.72,0,w+.12,.12,d+.12,gm.metal)}gbox(g,0,h,0,w*.34,.8,d*.32,gm.metal);gameCollisionStructures.push({x,z,w:w+.9,d:d+.9})}
 function buildPlayableDistrict(){
  gameScene.add(gameRoot);
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(190,190),new THREE.MeshStandardMaterial({color:0x68716d,roughness:.98}));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;gameRoot.add(ground);
  for(const [x,z,w,d] of [[0,0,190,13],[0,0,13,190],[-39,0,9,190],[39,0,9,190],[0,-39,190,9],[0,39,190,9]]){const r=new THREE.Mesh(new THREE.PlaneGeometry(w,d),gm.road);r.rotation.x=-Math.PI/2;r.position.set(x,.012,z);gameRoot.add(r)}
  for(const [x,z,w,d] of [[0,9,190,4],[0,-9,190,4],[9,0,4,190],[-9,0,4,190],[0,44,190,3],[0,-44,190,3],[44,0,3,190],[-44,0,3,190]]){const sw=new THREE.Mesh(new THREE.PlaneGeometry(w,d),gm.side);sw.rotation.x=-Math.PI/2;sw.position.set(x,.02,z);gameRoot.add(sw)}
- solidStructures.length=0;
+ gameCollisionStructures.length=0;
  [[-23,-23,19,18,18,gm.brick],[-23,23,19,18,23,gm.concrete],[23,-23,18,19,29,gm.sand],[23,23,18,18,15,gm.brick],[-62,-23,28,23,34,gm.concrete],[-62,23,28,23,25,gm.sand],[62,-23,26,22,27,gm.brick],[62,23,26,22,20,gm.concrete],[-23,-62,20,25,30,gm.sand],[23,-62,22,25,38,gm.concrete],[-23,62,20,25,24,gm.brick],[23,62,22,25,32,gm.sand]].forEach(p=>addGameBuilding(...p));
  for(let z=-76;z<=76;z+=19){const lamp=new THREE.Group();lamp.position.set(-12,0,z);gameRoot.add(lamp);gbox(lamp,0,0,0,.12,4.3,.12,gm.metal);gbox(lamp,.42,4.1,0,.9,.1,.16,gm.metal)}
  for(const [x,z] of [[-14,-15],[14,-15],[-14,15],[14,15],[-52,12],[52,-12],[-52,-52],[52,52]]){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,2.1,8),gm.brick);trunk.position.set(x,1.05,z);gameRoot.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.5,10,8),new THREE.MeshStandardMaterial({color:0x536b59,roughness:1}));crown.position.set(x,3,z);gameRoot.add(crown)}
@@ -815,7 +816,7 @@ function updateWalk(dt){
  const forward=new THREE.Vector3(-Math.sin(yaw),0,Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,Math.sin(yaw));
  const move=new THREE.Vector3().addScaledVector(forward,f).addScaledVector(right,st);if(move.lengthSq()>0)move.normalize();
  const desiredSpeed=(courierMode?7.5:speed)*(f||st?1:0);const step=move.multiplyScalar(desiredSpeed*dt);
- const nextX=Math.max(-88,Math.min(88,avatar.position.x+step.x)),nextZ=Math.max(-88,Math.min(88,avatar.position.z+step.z));const blockedX=solidStructures.some(b=>Math.abs(nextX-b.x)<b.w/2+.48&&Math.abs(avatar.position.z-b.z)<b.d/2+.48),blockedZ=solidStructures.some(b=>Math.abs(avatar.position.x-b.x)<b.w/2+.48&&Math.abs(nextZ-b.z)<b.d/2+.48);if(!blockedX)avatar.position.x=nextX;if(!blockedZ)avatar.position.z=nextZ;
+ const nextX=Math.max(-88,Math.min(88,avatar.position.x+step.x)),nextZ=Math.max(-88,Math.min(88,avatar.position.z+step.z));const blockedX=gameCollisionStructures.some(b=>Math.abs(nextX-b.x)<b.w/2+.48&&Math.abs(avatar.position.z-b.z)<b.d/2+.48),blockedZ=gameCollisionStructures.some(b=>Math.abs(avatar.position.x-b.x)<b.w/2+.48&&Math.abs(nextZ-b.z)<b.d/2+.48);if(!blockedX)avatar.position.x=nextX;if(!blockedZ)avatar.position.z=nextZ;
  if(f||st){setCharacterMotion(true);const targetHeading=Math.atan2(move.x,move.z);let turn=((targetHeading-avatar.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;avatar.rotation.y+=turn*Math.min(1,dt*12)}else setCharacterMotion(false);
  if(courierMode&&scooter){scooter.position.copy(avatar.position);scooter.rotation.y=yaw;}
  if(orderState==='enroute'&&deliveryNPC){
