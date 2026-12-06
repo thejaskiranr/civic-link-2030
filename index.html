@@ -322,7 +322,7 @@ if(dRoot){
 
 <script>
 /* Section D motion layer. The generated mesh is a replaceable stand-in for the final Sigil GLB. */
-(()=> {
+window.addEventListener('DOMContentLoaded',()=>{
  const root=document.querySelector('.sectionD');
  if(!root)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -371,13 +371,13 @@ if(dRoot){
    gsap.registerPlugin(ScrollTrigger);
    root.querySelectorAll('.d-scene').forEach((section)=>{
     const targets=section.querySelectorAll('.d-section-head,.d-scene-inner > h2,.d-scene-inner > .d-body,.d-split,.d-cards,.d-four-steps,.network,.permission-panel,.validation-grid,.d-layer-layout');
-    gsap.fromTo(targets,{y:34,opacity:0},{y:0,opacity:1,duration:.85,stagger:.09,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 72%',once:true}});
+    gsap.fromTo(targets,{y:34,opacity:0},{y:0,opacity:1,duration:.85,stagger:.09,ease:'power3.out',scrollTrigger:{scroller:root,trigger:section,start:'top 72%',once:true}});
    });
-   gsap.to(model.rotation,{y:model.rotation.y+Math.PI*1.2,x:model.rotation.x+.25,ease:'none',scrollTrigger:{trigger:'#d-form',endTrigger:'#d-construction',start:'top bottom',end:'bottom top',scrub:1}});
-   const layers=root.querySelectorAll('.layer');gsap.fromTo(layers,{x:-35,opacity:0},{x:0,opacity:1,stagger:.13,duration:.7,ease:'power2.out',scrollTrigger:{trigger:'#d-construction',start:'top 68%',once:true}});
+   gsap.to(model.rotation,{y:model.rotation.y+Math.PI*1.2,x:model.rotation.x+.25,ease:'none',scrollTrigger:{scroller:root,trigger:'#d-form',endTrigger:'#d-construction',start:'top bottom',end:'bottom top',scrub:1}});
+   const layers=root.querySelectorAll('.layer');gsap.fromTo(layers,{x:-35,opacity:0},{x:0,opacity:1,stagger:.13,duration:.7,ease:'power2.out',scrollTrigger:{scroller:root,trigger:'#d-construction',start:'top 68%',once:true}});
   }
  }catch(err){console.warn('Sigil 3D preview fallback:',err);if(renderer){renderer.dispose()}}
-})();
+});
 </script>
 
 </body></html>
