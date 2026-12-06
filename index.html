@@ -259,6 +259,8 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(42px,7vw,92px);line-height:.96;letter
 @media(max-width:900px){.sectionD .d-opening-grid{grid-template-columns:1fr;padding-right:0}.sectionD .d-rail{display:none}.sectionD .d-stage{height:440px;min-height:360px}}
 @media(prefers-reduced-motion:reduce){.sectionD .motion-ready,.sectionD .d-opening .d-opening-copy>*{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}.sectionD .sigil-fallback,.sectionD .core-ring{animation:none!important}}
 
+/* Hide the outer project chrome only while Section B is in its separate gameplay scene. */
+body.gameplay-active .masthead,body.gameplay-active .nav{display:none!important;}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
@@ -329,6 +331,11 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(42px,7vw,92px);line-height:.96;letter
 <section class="section sectionE" id="section-E"><div class="wrap"><div class="kicker">E / AI Process Documentation</div><h2>From prompt to proposition.</h2><p class="lead">Document the actual tools, prompts, iterations and critical decisions used to build this speculative world. This section will be populated with process evidence, not reconstructed claims.</p><div class="toolGrid"><article class="toolCard"><div class="mono">01 / Tools</div><h3>Platforms and workflow</h3><p>Record the AI tools and design software used for research, ideation, visualisation and implementation.</p></article><article class="toolCard"><div class="mono">02 / Iterations</div><h3>Prompt development</h3><p>Show selected prompts, generated outcomes, revisions and why particular directions were retained or rejected.</p></article><article class="toolCard"><div class="mono">03 / Evaluation</div><h3>Critical reflection</h3><p>Explain where AI outputs were useful, where they failed and how human design decisions shaped the final result.</p></article></div></div></section>
 </div>
 <script>
+
+window.addEventListener('message',event=>{
+ if(event.source!==document.getElementById('cityFrame')?.contentWindow)return;
+ if(event.data?.type==='CIVIC_LINK_GAMEPLAY')document.body.classList.toggle('gameplay-active',event.data.active===true);
+});
 window.civicShowSection=function(letter){
  const valid=['A','B','C','D','E'];if(!valid.includes(letter))return;
  document.querySelectorAll('#deck > .section').forEach(s=>s.classList.toggle('active',s.id==='section-'+letter));
