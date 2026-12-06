@@ -846,13 +846,15 @@ for (const object of [...scene.children]) {
 }
 scene.fog = null;
 scene.background = new THREE.Color(0x747b7c);
-renderer.toneMapping = THREE.NoToneMapping;
-renderer.toneMappingExposure = 1;
+// Match the restrained, material-readable look of the Blender viewport.
+// ACES prevents bright concrete and pale atlas colours from clipping to white.
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.72;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = false;
-const neutralEnvironment = new THREE.HemisphereLight(0xffffff, 0x666666, 1.15);
+const neutralEnvironment = new THREE.HemisphereLight(0xffffff, 0x55504a, 0.62);
 scene.add(neutralEnvironment);
-const neutralKey = new THREE.DirectionalLight(0xffffff, 1.0);
+const neutralKey = new THREE.DirectionalLight(0xffffff, 1.15);
 neutralKey.position.set(-45, 80, 35);
 neutralKey.castShadow = false;
 scene.add(neutralKey);
