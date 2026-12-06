@@ -872,11 +872,13 @@ cityLoader.load(replacementCityUrl, gltf => {
   vehicleLoader.load(vehicleAssetUrl, vehicleGltf => {
    const vehicleNames = ['Vehicle_Sedan','Vehicle_SUV','Vehicle_DeliveryVan','Vehicle_CityBus','Vehicle_Utility'];
    const vehiclePlacements = [
-    {name:'Vehicle_Sedan',x:-42,z:-42,yaw:Math.PI/4},
-    {name:'Vehicle_SUV',x:-18,z:-18,yaw:Math.PI/4},
-    {name:'Vehicle_DeliveryVan',x:18,z:18,yaw:Math.PI/4},
-    {name:'Vehicle_CityBus',x:42,z:42,yaw:Math.PI/4},
-    {name:'Vehicle_Utility',x:0,z:0,yaw:-Math.PI/4}
+    // Coordinates follow the imported city's scaled orthogonal road grid.
+    // Sedan/SUV use north-south streets; the remaining vehicles use east-west streets.
+    {name:'Vehicle_Sedan',x:-80,z:-42,yaw:0},
+    {name:'Vehicle_SUV',x:-40,z:39,yaw:Math.PI},
+    {name:'Vehicle_DeliveryVan',x:20,z:20,yaw:-Math.PI/2},
+    {name:'Vehicle_CityBus',x:60,z:-60,yaw:Math.PI/2},
+    {name:'Vehicle_Utility',x:-20,z:-20,yaw:-Math.PI/2}
    ];
    const vehicleGroup = new THREE.Group();
    vehicleGroup.name = 'Civic_Link_Independent_Vehicle_Pack';
@@ -892,6 +894,10 @@ cityLoader.load(replacementCityUrl, gltf => {
     // The source GLB stores the five models in a presentation lineup. Remove
     // those lineup offsets before positioning the individual vehicle instance.
     vehicle.position.set(0, 0, 0);
+    // The city is normalized to a 200-unit footprint while pedestrians retain
+    // human-scale world units. Counter-scale vehicles so road, tyre and person
+    // proportions stay physically believable in that same gameplay space.
+    vehicle.scale.setScalar(1 / scale);
     vehicle.rotation.set(0, placement.yaw, 0);
     vehicle.traverse(node => {
      if (node.isMesh) { node.castShadow = true; node.receiveShadow = true; }
