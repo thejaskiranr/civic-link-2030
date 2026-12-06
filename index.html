@@ -902,9 +902,9 @@ cityLoader.load(replacementCityUrl, gltf => {
   npcLoader.load(npcAssetUrl, npcGltf => {
    const npcScene = npcGltf.scene;
    npcScene.name = 'Civic_Link_Independent_NPC_Pack';
+   // Match the city’s placement and coordinate normalization exactly.
    npcScene.scale.setScalar(scale);
-   npcScene.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale);
-   npcScene.updateMatrixWorld(true);
+   npcScene.position.copy(replacementCity.position);
 
    // Identify independently rigged character roots.
    const hasSkinnedMesh = root => {
@@ -913,6 +913,13 @@ cityLoader.load(replacementCityUrl, gltf => {
     return found;
    };
    const roots = npcScene.children.filter(root => hasSkinnedMesh(root));
+
+   // The city is normalized to a 200-unit footprint, but the NPC pack is already
+   // authored at human scale. Counter-scale each character locally so only its
+   // world position follows the city normalization; its height remains ~1.5–1.7 units.
+   const characterScaleCompensation = 1 / scale;
+   for (const root of roots) root.scale.multiplyScalar(characterScaleCompensation);
+   npcScene.updateMatrixWorld(true);
    if (!roots.length) {
     console.error('NPC GLB loaded but no independently rigged character roots were found.');
     if (loadingLabel) loadingLabel.textContent = 'CITY LOADED · NPC PACK STRUCTURE ERROR';
