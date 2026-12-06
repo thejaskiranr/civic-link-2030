@@ -214,12 +214,12 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(42px,7vw,92px);line-height:.96;letter
 .sectionD .d-scene{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.sectionD .d-scene.in-view{opacity:1;transform:none}
 @media(max-width:900px){.sectionD .d-rail{right:8px}.sectionD .d-rail a span{display:none!important}.sectionD .d-opening-grid,.sectionD .d-split,.sectionD .d-layer-layout,.sectionD .permission-panel{grid-template-columns:1fr}.sectionD .d-stage{height:420px}.sectionD .d-opening{padding-top:100px}.sectionD .d-scene{padding:85px 28px}.sectionD .d-four-steps,.sectionD .validation-grid{grid-template-columns:1fr 1fr}.sectionD .d-bottomline{left:28px;right:28px}.sectionD .d-deployment{flex-wrap:wrap;gap:15px}.sectionD .d-utility{padding:0 18px}}
 @media(max-width:600px){.sectionD .d-rail{position:sticky;top:48px;right:auto;transform:none;flex-direction:row;overflow-x:auto;border-width:0 0 1px;padding:5px;background:#101b22}.sectionD .d-rail .rail-title{display:none}.sectionD .d-rail a{white-space:nowrap;padding:9px}.sectionD .d-opening h1{font-size:64px}.sectionD .d-stage{min-height:300px;height:330px}.sectionD .stage-core{width:135px;height:135px}.sectionD .d-scene{padding:70px 20px;min-height:auto}.sectionD .d-section-head{margin-bottom:38px}.sectionD .d-four-steps,.sectionD .network,.sectionD .oversight-grid,.sectionD .validation-grid,.sectionD .d-balance,.sectionD .address-compare{grid-template-columns:1fr}.sectionD .d-caption-row{grid-template-columns:1fr;gap:8px}.sectionD .d-deployment{display:grid;grid-template-columns:1fr 1fr}.sectionD .d-deployment>i{display:none}.sectionD .d-final-line{flex-direction:column}.sectionD .d-footer{flex-wrap:wrap;gap:14px}.sectionD .energy-path{flex-wrap:wrap}.sectionD .energy-node{width:65px;height:65px;font-size:7px}.sectionD .d-measure-visual{height:330px}.sectionD .d-utility{font-size:7px}}
-</style>
+#deck>.nav{position:fixed!important;z-index:2147483000!important;pointer-events:auto!important;isolation:isolate}#deck>.nav button{position:relative!important;z-index:1!important;pointer-events:auto!important;cursor:pointer!important}</style>
 </head>
 <body>
 <div id="deck">
 <header class="masthead"><div class="eyebrow">A speculative world · 2030</div><strong>CIVIC LINK / WORLD EXPLORER</strong></header>
-<nav class="nav" aria-label="Project sections"><span class="navLabel">SECTIONS</span><button data-section="A">A</button><button data-section="B">B</button><button data-section="C">C</button><button data-section="D" class="active">D</button><button data-section="E">E</button></nav>
+<nav class="nav" aria-label="Project sections"><span class="navLabel">SECTIONS</span><button type="button" data-section="A" onclick="window.civicShowSection(&quot;A&quot;)">A</button><button type="button" data-section="B" onclick="window.civicShowSection(&quot;B&quot;)">B</button><button type="button" data-section="C" onclick="window.civicShowSection(&quot;C&quot;)">C</button><button type="button" data-section="D" class="active" onclick="window.civicShowSection(&quot;D&quot;)">D</button><button type="button" data-section="E" onclick="window.civicShowSection(&quot;E&quot;)">E</button></nav>
 <section class="section sectionA" id="section-A"><div class="wrap"><div class="heroGrid"><div><div class="kicker">A / Future Vision Statement</div><h1>A connected world.<br>A traceable society.</h1><p class="lead">In 2030, identity is no longer something people carry. It is something they are connected to. Civic Link connects citizens to public services, emergency systems and everyday urban life.</p></div><div class="heroAside"><div class="kicker">The central question</div><p class="question">Can people be reachable when they need help, without being permanently visible to everyone?</p><p class="mono">NIFT M.DES · SMART TOOLS FOR DESIGN</p></div></div><div class="rule"></div><div class="grid"><article class="card"><div class="mono">01 / Context</div><h3>The promise of connection</h3><p>Fragmented identity, delayed emergency response and disconnected public services create the conditions for a nationwide civic infrastructure.</p></article><article class="card"><div class="mono">02 / Design intent</div><h3>Convenience has a cost</h3><p>Civic Link makes people easier to identify, serve and locate. The same capability creates new questions about privacy, authority and personal freedom.</p></article></div></div></section>
 <section class="section sectionB" id="section-B"><div class="cityNotice">B / WORLD-BUILDING VISUALS · ORIGINAL CITY EXPERIENCE</div><iframe id="cityFrame" src="city.html" title="Existing Civic Link interactive city" loading="eager"></iframe></section>
 <section class="section sectionC" id="section-C"><div class="wrap"><div class="kicker">C / Future Experience</div><h2>A day in the life.<br>James Bond, 2030.</h2><p class="lead">A storyboard following one citizen through an ordinary day inside a society connected by Civic Link.</p><div class="storyGrid"><article class="story"><b>FRAME 01 · MORNING</b><div><h3>Identity without documents</h3><p>James enters a connected public facility. His Civic Node enables an authorised identity check.</p></div></article><article class="story"><b>FRAME 02 · MIDDAY</b><div><h3>A person becomes an address</h3><p>A temporary code is generated for a delivery. The service provider receives only what it needs.</p></div></article><article class="story"><b>FRAME 03 · AFTERNOON</b><div><h3>The connected city</h3><p>Identity verification becomes almost invisible across transport, public spaces and commerce.</p></div></article><article class="story"><b>FRAME 04 · EVENING</b><div><h3>The other side of connection</h3><p>A public notice explains that authorised agencies can request protected identity and location information.</p></div></article><article class="story"><b>FRAME 05 · NIGHT</b><div><h3>Optional privacy</h3><p>James disables optional sharing with commercial services and ordinary contacts.</p></div></article><article class="story"><b>FRAME 06 · CONFLICT</b><div><h3>Always connected</h3><p>He cannot disconnect the mandatory Civic Node from the national infrastructure.</p></div></article></div></div></section>
@@ -283,58 +283,24 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(42px,7vw,92px);line-height:.96;letter
 <section class="section sectionE" id="section-E"><div class="wrap"><div class="kicker">E / AI Process Documentation</div><h2>From prompt to proposition.</h2><p class="lead">Document the actual tools, prompts, iterations and critical decisions used to build this speculative world. This section will be populated with process evidence, not reconstructed claims.</p><div class="toolGrid"><article class="toolCard"><div class="mono">01 / Tools</div><h3>Platforms and workflow</h3><p>Record the AI tools and design software used for research, ideation, visualisation and implementation.</p></article><article class="toolCard"><div class="mono">02 / Iterations</div><h3>Prompt development</h3><p>Show selected prompts, generated outcomes, revisions and why particular directions were retained or rejected.</p></article><article class="toolCard"><div class="mono">03 / Evaluation</div><h3>Critical reflection</h3><p>Explain where AI outputs were useful, where they failed and how human design decisions shaped the final result.</p></article></div></div></section>
 </div>
 <script>
-const sections=[...document.querySelectorAll('#deck > .section')];
-const buttons=[...document.querySelectorAll('.nav button')];
-function showSection(letter){
-  sections.forEach(s=>s.classList.toggle('active',s.id==='section-'+letter));
-  buttons.forEach(btn=>btn.classList.toggle('active',btn.dataset.section===letter));
-  history.replaceState(null,'','#'+letter);
-  if(letter==='B'){
-    const frame=document.getElementById('cityFrame');
-    if(frame && !frame.dataset.loaded){frame.src='city.html';frame.dataset.loaded='1';}
-  }
-}
-buttons.forEach(btn=>btn.addEventListener('click',()=>showSection(btn.dataset.section)));
+window.civicShowSection=function(letter){
+ const valid=['A','B','C','D','E'];if(!valid.includes(letter))return;
+ document.querySelectorAll('#deck > .section').forEach(s=>s.classList.toggle('active',s.id==='section-'+letter));
+ document.querySelectorAll('#deck > .nav button[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===letter));
+ try{history.replaceState(null,'','#'+letter)}catch(e){}
+ if(letter==='B'){const frame=document.getElementById('cityFrame');if(frame&&!frame.dataset.loaded){frame.src='city.html';frame.dataset.loaded='1';}}
+};
 const initial=(location.hash||'#D').replace('#','').toUpperCase();
-showSection(['A','B','C','D','E'].includes(initial)?initial:'D');
-
+window.civicShowSection(['A','B','C','D','E'].includes(initial)?initial:'D');
 const dRoot=document.querySelector('.sectionD');
 if(dRoot){
-  const dScenes=[...dRoot.querySelectorAll('.d-scene')];
-  const dLinks=[...dRoot.querySelectorAll('.d-rail a')];
-  const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        dLinks.forEach(link=>link.classList.toggle('current',link.getAttribute('href')==='#'+entry.target.id));
-      }
-    });
-  },{root:null,threshold:.15});
-  dScenes.forEach(scene=>observer.observe(scene));
-  dRoot.querySelectorAll('.layer').forEach(layer=>layer.addEventListener('click',()=>{
-    dRoot.querySelectorAll('.layer').forEach(item=>item.classList.remove('active'));
-    dRoot.querySelectorAll('.layer-detail').forEach(item=>item.classList.remove('active'));
-    layer.classList.add('active');
-    const detail=dRoot.querySelector('.layer-detail[data-layer="'+layer.dataset.layer+'"]');
-    if(detail)detail.classList.add('active');
-  }));
-  const access={
-    state:{kicker:'ONGOING GOVERNMENT AUTHORITY',title:'Government & police',description:'Civic Link holds protected identity and location records. Police request relevant information through authorised case procedures. The state retains access to its records.',id:'JB007 / PROTECTED RECORD',scope:'CASE-BASED REQUEST',expiry:'AUTHORISED ACCESS',map:'LAST AVAILABLE LOCATION',rule:'ROLE-BASED ACCESS · RECORDED REASON · AUDIT TRAIL'},
-    family:{kicker:'GUARDIAN OR ADULT-SELECTED',title:'Family & emergency contacts',description:'Parents or legal guardians can see a minor child’s address and location. From age 18, adults choose a trusted person. A selected contact can view live location, subject to the concept’s permissions.',id:'JB007 / CONTACT VIEW',scope:'SELECTED CONTACT',expiry:'UNTIL PERMISSION REMOVED',map:'LIVE LOCATION · WITH TIMESTAMP',rule:'ADULT CHOICE · CONTACT REMOVAL · WELFARE STATUS'},
-    courier:{kicker:'TEMPORARY & PURPOSE-LIMITED',title:'Delivery services',description:'A human courier sees only the temporary code and current handoff point. The recipient’s permanent identity, home address and travel history stay protected. Access expires after delivery.',id:'M06F9 / TEMPORARY CODE',scope:'ACTIVE DELIVERY',expiry:'EXPIRES ON COMPLETION',map:'CURRENT HANDOFF POINT',rule:'NO PERMANENT IDENTITY · NO TRAVEL HISTORY · EXPIRY'}
-  };
-  dRoot.querySelectorAll('[data-access]').forEach(btn=>btn.addEventListener('click',()=>{
-    dRoot.querySelectorAll('[data-access]').forEach(item=>item.classList.toggle('selected',item===btn));
-    const value=access[btn.dataset.access];
-    Object.entries({'access-kicker':'kicker','access-title':'title','access-description':'description','access-id':'id','access-scope':'scope','access-expiry':'expiry','access-map-label':'map','access-rule':'rule'}).forEach(([id,key])=>{
-      const node=dRoot.querySelector('#'+id);if(node)node.textContent=value[key];
-    });
-  }));
-  const destinationButton=dRoot.querySelector('#change-destination');
-  if(destinationButton)destinationButton.addEventListener('click',()=>{
-    const destination=dRoot.querySelector('#handoff-destination');
-    destination.textContent=destination.textContent.includes('JANPATH')?'CONNAUGHT PLACE / ZONE 02':'JANPATH / SECTOR 04';
-    destinationButton.textContent=destinationButton.textContent.includes('SIMULATE')?'RESET DESTINATION ↗':'SIMULATE DESTINATION CHANGE ↗';
-  });
+ const scenes=[...dRoot.querySelectorAll('.d-scene')],links=[...dRoot.querySelectorAll('.d-rail a')];
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+e.target.id))}),{threshold:.15});
+ scenes.forEach(s=>io.observe(s));
+ dRoot.querySelectorAll('.layer').forEach(layer=>layer.addEventListener('click',()=>{dRoot.querySelectorAll('.layer').forEach(x=>x.classList.remove('active'));dRoot.querySelectorAll('.layer-detail').forEach(x=>x.classList.remove('active'));layer.classList.add('active');const target=dRoot.querySelector('.layer-detail[data-layer="'+layer.dataset.layer+'"]');if(target)target.classList.add('active')}));
+ const access={state:{kicker:'ONGOING GOVERNMENT AUTHORITY',title:'Government & police',description:'Civic Link holds protected identity and location records. Police request relevant information through authorised case procedures. The state retains access to its records.',id:'JB007 / PROTECTED RECORD',scope:'CASE-BASED REQUEST',expiry:'AUTHORISED ACCESS',map:'LAST AVAILABLE LOCATION',rule:'ROLE-BASED ACCESS · RECORDED REASON · AUDIT TRAIL'},family:{kicker:'GUARDIAN OR ADULT-SELECTED',title:'Family & emergency contacts',description:'Parents or legal guardians can see a minor child’s address and location. From age 18, adults choose a trusted person. A selected contact can view live location, subject to the concept’s permissions.',id:'JB007 / CONTACT VIEW',scope:'SELECTED CONTACT',expiry:'UNTIL PERMISSION REMOVED',map:'LIVE LOCATION · WITH TIMESTAMP',rule:'ADULT CHOICE · CONTACT REMOVAL · WELFARE STATUS'},courier:{kicker:'TEMPORARY & PURPOSE-LIMITED',title:'Delivery services',description:'A human courier sees only the temporary code and current handoff point. The recipient’s permanent identity, home address and travel history stay protected. Access expires after delivery.',id:'M06F9 / TEMPORARY CODE',scope:'ACTIVE DELIVERY',expiry:'EXPIRES ON COMPLETION',map:'CURRENT HANDOFF POINT',rule:'NO PERMANENT IDENTITY · NO TRAVEL HISTORY · EXPIRY'}};
+ dRoot.querySelectorAll('[data-access]').forEach(btn=>btn.addEventListener('click',()=>{dRoot.querySelectorAll('[data-access]').forEach(x=>x.classList.toggle('selected',x===btn));const v=access[btn.dataset.access];Object.entries({'access-kicker':'kicker','access-title':'title','access-description':'description','access-id':'id','access-scope':'scope','access-expiry':'expiry','access-map-label':'map','access-rule':'rule'}).forEach(([id,key])=>{const n=dRoot.querySelector('#'+id);if(n)n.textContent=v[key]})}));
+ const dest=dRoot.querySelector('#change-destination');if(dest)dest.addEventListener('click',()=>{const el=dRoot.querySelector('#handoff-destination');el.textContent=el.textContent.includes('JANPATH')?'CONNAUGHT PLACE / ZONE 02':'JANPATH / SECTOR 04';dest.textContent=dest.textContent.includes('SIMULATE')?'RESET DESTINATION ↗':'SIMULATE DESTINATION CHANGE ↗'});
 }
 </script>
 </body></html>
