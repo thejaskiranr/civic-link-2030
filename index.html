@@ -508,7 +508,8 @@ window.addEventListener('load',()=>{
   }catch(e){console.warn('Sigil WebGL fallback active',e);return false}
  };
  const loadThree=async()=>{try{const [threeModule,loaderModule]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js')]);window.THREE=threeModule;window.GLTFLoader=loaderModule.GLTFLoader;if(!initThree())stage.classList.add('motion-fallback');if(window.initExplodedViewer)window.initExplodedViewer()}catch(e){console.warn('3D module load failed; showing product fallback',e);stage.classList.add('motion-fallback');const label=stage.querySelector('.label-bottom span');if(label)label.textContent='3D LIBRARY UNAVAILABLE · RETRY ONLINE'}};
- loadThree();
+ // WebGL is reserved for the Section B city iframe. Section D remains on its CSS/static fallback to prevent competing contexts.
+ stage.classList.add('motion-fallback');
  if(!reduced&&window.gsap&&window.ScrollTrigger){
   gsap.registerPlugin(ScrollTrigger);
   // Choreographed scene entrances, layered parallax and scrubbed progression.
