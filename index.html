@@ -591,7 +591,7 @@ window.addEventListener('load',()=>{
    return true;
   }catch(e){console.warn('Sigil WebGL fallback active',e);return false}
  };
- const loadThree=async()=>{try{const [threeModule,loaderModule]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js')]);window.THREE=threeModule;window.GLTFLoader=loaderModule.GLTFLoader;if(!initThree())stage.classList.add('motion-fallback');if(window.initExplodedViewer)window.initExplodedViewer()}catch(e){console.warn('3D module load failed; showing product fallback',e);stage.classList.add('motion-fallback');const label=stage.querySelector('.label-bottom span');if(label)label.textContent='3D LIBRARY UNAVAILABLE · RETRY ONLINE'}};
+ const loadThree=async()=>{try{const [threeModule,loaderModule]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js')]);window.THREE=threeModule;window.GLTFLoader=loaderModule.GLTFLoader;if(!initThree())stage.classList.add('motion-fallback');/* Exploded assembly remains a static reference to conserve a WebGL context for the city experience. */}catch(e){console.warn('3D module load failed; showing product fallback',e);stage.classList.add('motion-fallback');const label=stage.querySelector('.label-bottom span');if(label)label.textContent='3D LIBRARY UNAVAILABLE · RETRY ONLINE'}};
  loadThree();
  if(!reduced&&window.gsap&&window.ScrollTrigger){
   gsap.registerPlugin(ScrollTrigger);
