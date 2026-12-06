@@ -261,6 +261,23 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(42px,7vw,92px);line-height:.96;letter
 
 /* Hide the outer project chrome only while Section B is in its separate gameplay scene. */
 body.gameplay-active .masthead,body.gameplay-active .nav{display:none!important;}
+
+/* Section D cinematic scroll choreography */
+.sectionD{scroll-behavior:smooth}
+.sectionD .d-utility:after{content:"";position:absolute;left:0;bottom:-1px;width:var(--d-progress,0%);height:1px;background:#8bd8e6;box-shadow:0 0 12px #8bd8e6;transition:width .08s linear}
+.sectionD .d-utility{position:sticky}
+.sectionD .d-scene{isolation:isolate}
+.sectionD .d-scene:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 80% 18%,#8bd8e60d,transparent 55%);transition:opacity .8s ease}
+.sectionD .d-scene:hover:before{opacity:1}
+.sectionD .d-stage{perspective:1000px;touch-action:pan-y}
+.sectionD .sigil-canvas{touch-action:none;cursor:grab}
+.sectionD .sigil-canvas:active{cursor:grabbing}
+.sectionD .d-opening-copy>*{will-change:transform,opacity}
+.sectionD .d-rail a{position:relative}
+.sectionD .d-rail a.current:before{content:"";position:absolute;left:-9px;top:8px;bottom:8px;width:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.sectionD .d-scene .d-section-head,.sectionD .d-scene h2,.sectionD .d-scene .d-body,.sectionD .d-scene .d-split,.sectionD .d-scene .d-four-steps,.sectionD .d-scene .network,.sectionD .d-scene .permission-panel,.sectionD .d-scene .validation-grid,.sectionD .d-scene .d-layer-layout{will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){.sectionD{scroll-behavior:auto}.sectionD .d-scene:before{display:none}}
+
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"}}</script>
@@ -373,10 +390,17 @@ window.addEventListener('load',()=>{
  let dragging=false,startX=0,startY=0,rx=0,ry=0;
  const fallback=stage.querySelector('.sigil-fallback');
  const setFallback=()=>{if(fallback)fallback.style.transform='translate(-50%,-50%) rotateX('+rx+'deg) rotateY('+ry+'deg)'};
- if(canvas){canvas.style.pointerEvents='none'}
- stage.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;startY=e.clientY;stage.setPointerCapture?.(e.pointerId)});
- stage.addEventListener('pointermove',e=>{if(!dragging)return;ry+=(e.clientX-startX)*.55;rx-=(e.clientY-startY)*.4;startX=e.clientX;startY=e.clientY;setFallback()});
- stage.addEventListener('pointerup',()=>dragging=false);stage.addEventListener('pointercancel',()=>dragging=false);
+ // Pointer input belongs to exactly one surface. The stage must never capture
+ // a pointer intended for the WebGL canvas.
+ if(canvas){canvas.style.pointerEvents='none';}
+ const fallbackDragSurface=stage;
+ const onFallbackDown=e=>{if(stage.classList.contains('has-webgl'))return;dragging=true;startX=e.clientX;startY=e.clientY;fallbackDragSurface.setPointerCapture?.(e.pointerId)};
+ const onFallbackMove=e=>{if(!dragging||stage.classList.contains('has-webgl'))return;ry+=(e.clientX-startX)*.55;rx-=(e.clientY-startY)*.4;startX=e.clientX;startY=e.clientY;setFallback()};
+ const onFallbackUp=()=>{dragging=false};
+ fallbackDragSurface.addEventListener('pointerdown',onFallbackDown);
+ fallbackDragSurface.addEventListener('pointermove',onFallbackMove);
+ fallbackDragSurface.addEventListener('pointerup',onFallbackUp);
+ fallbackDragSurface.addEventListener('pointercancel',onFallbackUp);
  const initThree=()=>{
   if(!window.THREE||!canvas)return false;
   try{
@@ -422,18 +446,63 @@ window.addEventListener('load',()=>{
    const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};resize();new ResizeObserver(resize).observe(stage);
    let raf=0,visible=true;
    const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!raf)render();else if(!visible&&raf){cancelAnimationFrame(raf);raf=0}});
-   const render=()=>{raf=0;if(!visible)return;if(!reduced&&!dragging){model.rotation.y+=.003;model.rotation.x+=.0008}renderer.render(scene,camera);raf=requestAnimationFrame(render)};
+   const render=()=>{raf=0;if(!visible)return;
+    if(!dragging){
+     if(!reduced){model.rotation.y+=.0018;model.rotation.x+=.00035}
+     model.rotation.y+=velocityX;model.rotation.x+=velocityY;
+     velocityX*=.91;velocityY*=.91;
+     if(Math.abs(velocityX)<.00004)velocityX=0;
+     if(Math.abs(velocityY)<.00004)velocityY=0;
+    }
+    renderer.render(scene,camera);raf=requestAnimationFrame(render)
+   };
    io.observe(stage);canvas.style.pointerEvents='auto';
-   let px=0,py=0;
-   canvas.addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});
-   canvas.addEventListener('pointermove',e=>{if(!dragging)return;model.rotation.y+=(e.clientX-px)*.009;model.rotation.x+=(e.clientY-py)*.009;px=e.clientX;py=e.clientY});
-   canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
+   let px=0,py=0,velocityX=0,velocityY=0;
+   canvas.style.pointerEvents='auto';
+   canvas.style.touchAction='none';
+   canvas.addEventListener('pointerdown',e=>{
+    dragging=true;px=e.clientX;py=e.clientY;velocityX=0;velocityY=0;
+    canvas.setPointerCapture(e.pointerId);
+   });
+   canvas.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const dx=e.clientX-px,dy=e.clientY-py;
+    model.rotation.y+=dx*.012;model.rotation.x+=dy*.012;
+    velocityX=dx*.012;velocityY=dy*.012;px=e.clientX;py=e.clientY;
+   });
+   const releaseDrag=()=>{dragging=false};
+   canvas.addEventListener('pointerup',releaseDrag);
+   canvas.addEventListener('pointercancel',releaseDrag);
+   canvas.addEventListener('lostpointercapture',releaseDrag);
    return true;
   }catch(e){console.warn('Sigil WebGL fallback active',e);return false}
  };
  const loadThree=async()=>{try{const [threeModule,loaderModule]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js')]);window.THREE=threeModule;window.GLTFLoader=loaderModule.GLTFLoader;if(!initThree())stage.classList.add('motion-fallback')}catch(e){console.warn('3D module load failed; showing product fallback',e);stage.classList.add('motion-fallback');const label=stage.querySelector('.label-bottom span');if(label)label.textContent='3D LIBRARY UNAVAILABLE · RETRY ONLINE'}};
  loadThree();
- if(!reduced&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);root.querySelectorAll('.d-scene').forEach(section=>{const els=section.querySelectorAll('.d-section-head,h2,.d-body,.d-split,.d-cards,.d-four-steps,.network,.permission-panel,.validation-grid,.d-layer-layout');gsap.fromTo(els,{y:28,opacity:0},{y:0,opacity:1,duration:.8,stagger:.08,ease:'power3.out',scrollTrigger:{scroller:root,trigger:section,start:'top 70%',once:true}})})}
+ if(!reduced&&window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  // Choreographed scene entrances, layered parallax and scrubbed progression.
+  root.querySelectorAll('.d-scene').forEach((section,index)=>{
+   const head=section.querySelector('.d-section-head');
+   const title=section.querySelector('h1,h2');
+   const body=section.querySelector('.d-body');
+   const content=[...section.querySelectorAll('.d-split,.d-four-steps,.network,.permission-panel,.validation-grid,.d-layer-layout,.oversight-grid,.validation-table,.d-balance,.d-caption-row,.d-measure-visual')];
+   const intro=[head,title,body].filter(Boolean);
+   gsap.set(intro,{autoAlpha:0,y:34});
+   gsap.set(content,{autoAlpha:0,y:42});
+   const tl=gsap.timeline({scrollTrigger:{scroller:root,trigger:section,start:'top 76%',end:'top 28%',toggleActions:'play none none reverse'}});
+   tl.to(intro,{autoAlpha:1,y:0,duration:.85,stagger:.13,ease:'power3.out'});
+   if(content.length)tl.to(content,{autoAlpha:1,y:0,duration:.9,stagger:.11,ease:'power3.out'},'-=.42');
+   // A subtle scene-scale shift creates continuity between chapters without hijacking scroll.
+   gsap.fromTo(section,{backgroundPosition:'50% 18%'},{backgroundPosition:'50% 50%',ease:'none',scrollTrigger:{scroller:root,trigger:section,start:'top bottom',end:'bottom top',scrub:1}});
+  });
+  // Product floats at a different depth from the hero copy.
+  const heroStage=root.querySelector('.d-stage');
+  if(heroStage)gsap.fromTo(heroStage,{y:36,rotateZ:1.2},{y:-24,rotateZ:0,ease:'none',scrollTrigger:{scroller:root,trigger:heroStage,start:'top bottom',end:'bottom top',scrub:1}});
+  // Rail progress follows the actual scroll position of the Section D panel.
+  ScrollTrigger.create({scroller:root,start:0,end:()=>root.scrollHeight-root.clientHeight,onUpdate:self=>root.style.setProperty('--d-progress',(self.progress*100)+'%')});
+  ScrollTrigger.refresh();
+ }
 });</script>
 
 </body></html>
