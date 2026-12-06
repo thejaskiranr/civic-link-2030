@@ -85,7 +85,7 @@ body{background:#aab8b8;color:#26363a}
 #phoneUI{right:22px;top:50%;bottom:auto;transform:translateY(-50%);width:350px;max-height:min(82vh,760px);border-radius:22px}
 #phoneUI[style*="display: block"]{display:block}
 #phoneUI .phoneGlass{min-height:0}
-#walkHelp{left:22px;right:auto;bottom:22px;top:auto;z-index:10}
+#walkHelp{left:22px;right:auto;top:22px;bottom:auto;z-index:26;max-width:250px;background:rgba(14,23,27,.96);box-shadow:0 8px 28px rgba(0,0,0,.3)}
 #courierBanner{top:18px;left:50%;max-width:min(520px,90vw)}
 #riderHUD{right:18px;top:18px;transform:none;width:265px}
 #info{right:18px;top:18px;width:265px}
@@ -756,9 +756,45 @@ let nearInteraction=-1;
 /* Independent playable world: separate Three.js scene; overview GLB is not altered. */
 const gameRoot=new THREE.Group();gameRoot.name='CivicLink_Playable_District';
 const gameCollisionStructures=[];
+const gamePedestrians=[];const gameTraffic=[];
 const gm={road:new THREE.MeshStandardMaterial({color:0x20272a,roughness:.95}),side:new THREE.MeshStandardMaterial({color:0x92948a,roughness:1}),concrete:new THREE.MeshStandardMaterial({color:0x777e78,roughness:.9}),glass:new THREE.MeshStandardMaterial({color:0x263b40,metalness:.48,roughness:.28}),brick:new THREE.MeshStandardMaterial({color:0x765346,roughness:.92}),sand:new THREE.MeshStandardMaterial({color:0x9b8a6c,roughness:.95}),metal:new THREE.MeshStandardMaterial({color:0x333d3e,metalness:.72,roughness:.38})};
 function gbox(parent,x,y,z,w,h,d,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function addGameBuilding(x,z,w,d,h,m){const g=new THREE.Group();g.position.set(x,0,z);gameRoot.add(g);gbox(g,0,0,0,w,h,d,m);for(let side of [-1,1])gbox(g,0,0,side*(d/2+.04),w*.78,h*.68,.08,gm.glass);const floors=Math.max(2,Math.floor(h/3.1)),bays=Math.max(2,Math.floor(w/2.4));for(let fl=0;fl<floors;fl++){let y=1.2+fl*3.05;for(let b=0;b<bays;b++){let xx=-w/2+(b+.5)*w/bays;gbox(g,xx,y,-d/2-.06,w/bays*.72,1.25,.08,gm.glass);gbox(g,xx,y,d/2+.06,w/bays*.72,1.25,.08,gm.glass)}gbox(g,0,y-.72,0,w+.12,.12,d+.12,gm.metal)}gbox(g,0,h,0,w*.34,.8,d*.32,gm.metal);gameCollisionStructures.push({x,z,w:w+.9,d:d+.9})}
+
+function gamePedestrian(x,z,heading=0,coat=0x596b68,walkSpeed=1.0,axis='x',range=8,phase=0){
+ const root=new THREE.Group();root.position.set(x,0,z);root.rotation.y=heading;gameRoot.add(root);
+ const skin=new THREE.MeshStandardMaterial({color:0x987c68,roughness:.92}),cloth=new THREE.MeshStandardMaterial({color:coat,roughness:.94}),trousers=new THREE.MeshStandardMaterial({color:0x30383a,roughness:.95}),shoes=new THREE.MeshStandardMaterial({color:0x202729,roughness:.9});
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.25,.58,4,8),cloth);torso.position.y=1.18;root.add(torso);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),skin);head.position.y=1.78;root.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.175,12,8,0,Math.PI*2,0,Math.PI*.62),new THREE.MeshStandardMaterial({color:0x24292a,roughness:1}));hair.position.set(0,1.83,-.015);root.add(hair);
+ const limbs=[];
+ for(const side of [-1,1]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.085,.42,3,7),trousers);leg.position.set(side*.12,.48,0);root.add(leg);limbs.push(leg);const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.34,3,7),cloth);arm.position.set(side*.29,1.22,0);arm.rotation.z=side*.12;root.add(arm);limbs.push(arm);const shoe=new THREE.Mesh(new THREE.BoxGeometry(.17,.1,.3),shoes);shoe.position.set(side*.12,.13,.07);root.add(shoe)}
+ gamePedestrians.push({root,baseX:x,baseZ:z,axis,range,speed:walkSpeed,phase,limbs});
+}
+function gameCar(x,z,heading=0,type='car',color=0x59666a,speed=4,phase=0){
+ const root=new THREE.Group();root.position.set(x,.04,z);root.rotation.y=heading;gameRoot.add(root);
+ const bodyMat=new THREE.MeshStandardMaterial({color,roughness:.66,metalness:.22}),glassMat=new THREE.MeshStandardMaterial({color:0x18282c,roughness:.2,metalness:.35}),rubber=new THREE.MeshStandardMaterial({color:0x15191a,roughness:.95}),lamp=new THREE.MeshStandardMaterial({color:0xf4d9a4,emissive:0x6b5430,emissiveIntensity:.45});
+ const length=type==='bus'?7.6:type==='van'?5.3:4.3,width=type==='bus'?2.15:1.85,height=type==='bus'?2.7:type==='van'?2.25:1.35;
+ gbox(root,0,.42,0,width,height,length,bodyMat);
+ gbox(root,0,.42+height*.56,.05,width*.82,height*.3,length*.57,glassMat);
+ for(const side of [-1,1])for(const zOff of [-length*.32,length*.32]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.2,12),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(side*(width/2+.02),.42,zOff);root.add(wheel)}
+ for(const side of [-1,1]){const headlamp=new THREE.Mesh(new THREE.BoxGeometry(.28,.18,.08),lamp);headlamp.position.set(side*.55,.82,length/2+.05);root.add(headlamp)}
+ gameTraffic.push({root,baseX:x,baseZ:z,speed,phase,type});
+}
+function populatePlayableDistrict(){
+ const coats=[0x4d5b5a,0x875f4d,0x596878,0x9a8b70,0x37474a,0x6b6256,0x765a62,0x526b59];
+ // People on pavements and around the bus stop, not in the carriageway.
+ for(let i=0;i<22;i++){const side=i%2?1:-1;const z=-72+Math.floor(i/2)*13.2;gamePedestrian(side*11.6,z,side>0?Math.PI/2:-Math.PI/2,coats[i%coats.length],.72+(i%4)*.12,'z',5,i*.73)}
+ for(let i=0;i<12;i++){const x=-72+i*13.1;gamePedestrian(x,i%2?11.8:-11.8,i%2?0:Math.PI,coats[(i+3)%coats.length],.62+(i%3)*.14,'x',5,i*.91)}
+ // Small groups near the civic forecourt and market frontage.
+ for(const [x,z] of [[-15,13],[-12,15],[-9,13],[15,-13],[18,-13],[21,-13],[-52,12],[-49,14],[51,-12],[54,-14]])gamePedestrian(x,z,Math.PI,coats[(Math.abs(x+z))%coats.length|0],.35,'x',1.5,Math.abs(x*z)*.01);
+ // Mixed traffic on the main cross streets. Vehicles loop around the block independently of the overview GLBs.
+ const palette=[0x58666a,0x7b493b,0x333e42,0x9b8a6c,0x4e625b,0x6b6257];
+ for(let i=0;i<8;i++)gameCar(-84+i*23,-4.2,Math.PI/2,i===3?'van':'car',palette[i%palette.length],5.2+(i%3)*.8,i*17);
+ for(let i=0;i<6;i++)gameCar(78-i*27,4.2,-Math.PI/2,i===2?'bus':i===4?'van':'car',palette[(i+2)%palette.length],4.6+(i%2)*.9,i*21);
+ for(let i=0;i<4;i++)gameCar(-78+i*48,34.5,Math.PI/2,'car',palette[(i+4)%palette.length],3.8,i*27);
+}
+
 function buildPlayableDistrict(){
  gameScene.add(gameRoot);
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(190,190),new THREE.MeshStandardMaterial({color:0x68716d,roughness:.98}));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;gameRoot.add(ground);
@@ -769,6 +805,7 @@ function buildPlayableDistrict(){
  for(let z=-76;z<=76;z+=19){const lamp=new THREE.Group();lamp.position.set(-12,0,z);gameRoot.add(lamp);gbox(lamp,0,0,0,.12,4.3,.12,gm.metal);gbox(lamp,.42,4.1,0,.9,.1,.16,gm.metal)}
  for(const [x,z] of [[-14,-15],[14,-15],[-14,15],[14,15],[-52,12],[52,-12],[-52,-52],[52,52]]){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,2.1,8),gm.brick);trunk.position.set(x,1.05,z);gameRoot.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.5,10,8),new THREE.MeshStandardMaterial({color:0x536b59,roughness:1}));crown.position.set(x,3,z);gameRoot.add(crown)}
  const hemi=new THREE.HemisphereLight(0xe2e8e4,0x555b52,1.6);gameScene.add(hemi);const sun=new THREE.DirectionalLight(0xffe6c4,2.25);sun.position.set(-45,75,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);gameScene.add(sun);gameScene.add(new THREE.AmbientLight(0xffffff,.18));
+ populatePlayableDistrict();
 }
 buildPlayableDistrict();
 const overviewPropPositions=new Map([nodeReader,chargingDock,addressTerminal,lockerBank,parcel,opsRoom,authorDesk,welfareDesk].map(o=>[o,o.position.clone()]));
@@ -1085,5 +1122,5 @@ cityLoader.load(replacementCityUrl, gltf => {
  const credit = document.querySelector('#worldCredit');
  if (credit) credit.textContent = 'CITY ASSET · LOAD ERROR';
 });
-let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;if(walking)updateWalk(dt);else controls.update();if(characterMixer)characterMixer.update(dt);if(crowdMixer)crowdMixer.update(dt);for(const n of npcAnimationMixers)n.mixer.update(dt);for(const c of crowdCharacters)if(c.mixer)c.mixer.update(dt);for(const c of crowdCharacters){if(!c.root)continue;const t=now/1000+c.phase;const moving=Math.sin(t*.42)>.12;if(c.walkAction&&c.idleAction&&moving!==c.walkActionActive){c.idleAction.fadeOut(.35);if(moving)c.walkAction.reset().fadeIn(.35).play();else c.idleAction.reset().fadeIn(.35).play();c.walkActionActive=moving;}const oldX=c.root.position.x,oldZ=c.root.position.z;c.root.position.x=c.baseX+Math.cos(t*.42)*c.patrolRadius;c.root.position.z=c.baseZ+Math.sin(t*.42)*.65;c.root.rotation.y=Math.atan2(c.root.position.x-oldX,c.root.position.z-oldZ);}const nowSec=now/1000;for(const item of movingPedestrians){const route=item.route,total=route.length-1;item.progress=(item.progress+item.speed*dt*item.dir+1)%1;const scaled=item.progress*total,idx=Math.min(total-1,Math.floor(scaled)),t=scaled-idx,a=route[idx],b=route[idx+1],p=item.actor.group;p.position.x=a[0]+(b[0]-a[0])*t;p.position.z=a[1]+(b[1]-a[1])*t;p.position.y=.035+Math.abs(Math.sin(nowSec*3+idx))*.025;p.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);}renderer.render(scene,camera)}animate();
+let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;if(activeWorld==='game'){const t=now/1000;for(const p of gamePedestrians){const travel=Math.sin(t*p.speed*.22+p.phase)*p.range;p.root.position[p.axis]=p.axis==='x'?p.baseX+travel:p.baseZ+travel;const swing=Math.sin(t*p.speed*2.8+p.phase)*.32;p.limbs[0].rotation.x=swing;p.limbs[1].rotation.x=-swing;p.limbs[2].rotation.x=-swing*.7;p.limbs[3].rotation.x=swing*.7}for(const v of gameTraffic){v.root.position.x=v.baseX+(((t*v.speed+v.phase)%168+168)%168)-84;if(v.root.position.x>90)v.root.position.x=-84}}if(walking)updateWalk(dt);else controls.update();if(characterMixer)characterMixer.update(dt);if(crowdMixer)crowdMixer.update(dt);for(const n of npcAnimationMixers)n.mixer.update(dt);for(const c of crowdCharacters)if(c.mixer)c.mixer.update(dt);for(const c of crowdCharacters){if(!c.root)continue;const t=now/1000+c.phase;const moving=Math.sin(t*.42)>.12;if(c.walkAction&&c.idleAction&&moving!==c.walkActionActive){c.idleAction.fadeOut(.35);if(moving)c.walkAction.reset().fadeIn(.35).play();else c.idleAction.reset().fadeIn(.35).play();c.walkActionActive=moving;}const oldX=c.root.position.x,oldZ=c.root.position.z;c.root.position.x=c.baseX+Math.cos(t*.42)*c.patrolRadius;c.root.position.z=c.baseZ+Math.sin(t*.42)*.65;c.root.rotation.y=Math.atan2(c.root.position.x-oldX,c.root.position.z-oldZ);}const nowSec=now/1000;for(const item of movingPedestrians){const route=item.route,total=route.length-1;item.progress=(item.progress+item.speed*dt*item.dir+1)%1;const scaled=item.progress*total,idx=Math.min(total-1,Math.floor(scaled)),t=scaled-idx,a=route[idx],b=route[idx+1],p=item.actor.group;p.position.x=a[0]+(b[0]-a[0])*t;p.position.z=a[1]+(b[1]-a[1])*t;p.position.y=.035+Math.abs(Math.sin(nowSec*3+idx))*.025;p.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);}renderer.render(scene,camera)}animate();
 </script></body></html>
