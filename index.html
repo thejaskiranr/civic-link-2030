@@ -439,8 +439,25 @@ window.addEventListener('load',()=>{
      }
     });
     model.add(product);
-    if(!reduced&&window.gsap){gsap.fromTo(product.position,{y:2.8},{y:0,duration:1.45,ease:'bounce.out',delay:.18});gsap.fromTo(product.rotation,{z:-.28},{z:0,duration:1.2,ease:'power3.out',delay:.2})}else{product.position.y=0;product.rotation.z=0}
     productLoaded=true;
+    // Scroll-controlled product choreography: the Sigil drops into view, then
+    // travels through the hero composition as the opening chapter is scrolled.
+    if(!reduced&&window.gsap&&window.ScrollTrigger){
+     gsap.registerPlugin(ScrollTrigger);
+     const opening=root.querySelector('#d-opening');
+     gsap.set(product.position,{x:0,y:2.8,z:0});
+     gsap.set(product.rotation,{x:Math.PI/2,y:0,z:-.18});
+     const sigilScroll=gsap.timeline({scrollTrigger:{
+      trigger:opening,scroller:root,start:'top top',end:'+=1350',scrub:1,pin:true,
+      pinSpacing:true,anticipatePin:1,invalidateOnRefresh:true
+     }});
+     sigilScroll
+      .to(product.position,{y:0,duration:1,ease:'none'},0)
+      .to(product.rotation,{z:0,duration:1,ease:'none'},0)
+      .to(product.position,{x:.42,y:-.42,z:.12,duration:1,ease:'none'},1)
+      .to(product.rotation,{y:Math.PI*.42,z:.16,duration:1,ease:'none'},1)
+      .to(product.scale,{x:3.15,y:3.15,z:3.15,duration:1,ease:'none'},1);
+    }else{product.position.y=0;product.rotation.z=0}
     stage.classList.add('has-webgl','model-loaded');
     stage.classList.remove('motion-fallback');
     if(modelStatus)modelStatus.textContent='HERO.GLB · 165 MESHES LOADED';
