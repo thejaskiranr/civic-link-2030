@@ -134,12 +134,12 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.maxPolarAngle=Math.PI*.48;controls.minDistance=22;controls.maxDistance=145;controls.target.set(0,5,0);
 // No website-created scene lights; preserve GLB-authored data.
 const mat=(c,r=.82,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const ground= new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0x66747a));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+const ground= new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0x66747a));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
 const grid=new THREE.GridHelper(200,50,0x42545b,0x52636a);grid.position.y=-.08;grid.material.transparent=true;grid.material.opacity=.24;scene.add(grid);
 const roadMat=mat(0x303b40),walkMat=mat(0x899397),concrete=mat(0x9aa5a5),light=mat(0xc1c9c5),dark=mat(0x29363c),glass=new THREE.MeshStandardMaterial({color:0x56727a,roughness:.22,metalness:.32,transparent:true,opacity:.72}),olive=mat(0x536b62),amber=mat(0xd45d3e);
 const clickable=[];
 const paving=mat(0x899397),pavingDark=mat(0x65747a),metal=mat(0x26343a,.42,.72),warmGlass=mat(0x9eb2b1,.2,.28),foliage=mat(0x526b5e);
-function box(parent,x,y,z,w,h,d,material,name,desc,type='BUILDING'){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;o.userData={name,desc,type};parent.add(o);if(name)clickable.push(o);return o}
+function box(parent,x,y,z,w,h,d,material,name,desc,type='BUILDING'){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y+h/2,z);o.userData={name,desc,type};parent.add(o);if(name)clickable.push(o);return o}
 function road(x,z,w,d){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat);o.rotation.x=-Math.PI/2;o.position.set(x,.005,z);scene.add(o);const line=new THREE.Mesh(new THREE.PlaneGeometry(w,.12),mat(0xd5d1bd));line.rotation.x=-Math.PI/2;line.position.set(x,.018,z);scene.add(line)}
 road(0,0,210,13);road(0,0,13,210);
 const solidStructures=[];
@@ -195,7 +195,7 @@ function pavilion(x,z,w,d,h,name,desc,material=concrete){
  }
  return g
 }
-function trees(){const trunk=mat(0x554b43),canopy=mat(0x526b5e);for(let i=0;i<55;i++){let x=(Math.random()-.5)*150,z=(Math.random()-.5)*150;if(Math.abs(x)<13||Math.abs(z)<13)continue;const t=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,2.1,6),trunk);t.position.set(x,1,z);scene.add(t);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1+Math.random()*.7,1),canopy);c.position.set(x,2.8,z);c.scale.y=1.2;c.castShadow=true;scene.add(c)}}
+function trees(){const trunk=mat(0x554b43),canopy=mat(0x526b5e);for(let i=0;i<55;i++){let x=(Math.random()-.5)*150,z=(Math.random()-.5)*150;if(Math.abs(x)<13||Math.abs(z)<13)continue;const t=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,2.1,6),trunk);t.position.set(x,1,z);scene.add(t);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1+Math.random()*.7,1),canopy);c.position.set(x,2.8,z);c.scale.y=1.2;scene.add(c)}}
 trees();
 tower(-28,-25,12,13,18,light,{name:'Residential Apartments',desc:'James Bond lives here. Civic Node access is embedded into daily routines, from the building entrance to deliveries.'});
 tower(-44,-5,9,11,11,concrete,{name:'Neighbourhood Housing',desc:'Connected residential blocks combine conventional domestic life with mandatory Civic Link infrastructure.'});
@@ -406,7 +406,7 @@ architecturalBlock(48,1,10,11,9,2);
  }
  const facadeGroups=scene.children.filter(g=>g.type==='Group'&&g.children.length>15&&g.position.y===0);
  facadeGroups.forEach((g,i)=>{const main=g.children.find(c=>c.geometry&&c.geometry.type==='BoxGeometry'&&c.geometry.parameters&&c.geometry.parameters.height>7);if(main){const p=main.geometry.parameters;addFacadeLife(g,p.width,p.depth,p.height,i)}});
- function streetTree(x,z){const t=new THREE.Group();t.position.set(x,0,z);scene.add(t);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,2.5,9),mat(0x76614d,.98));trunk.position.y=1.25;t.add(trunk);for(const [dx,dy,dz,r] of [[0,3.1,0,1.15],[-.65,2.8,.1,.78],[.58,2.85,-.08,.82],[.05,3.8,-.05,.7]]){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(r,2),mat(0x647c68,.96));crown.position.set(dx,dy,dz);crown.scale.set(1,.9,.9);crown.castShadow=true;t.add(crown)}}
+ function streetTree(x,z){const t=new THREE.Group();t.position.set(x,0,z);scene.add(t);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,2.5,9),mat(0x76614d,.98));trunk.position.y=1.25;t.add(trunk);for(const [dx,dy,dz,r] of [[0,3.1,0,1.15],[-.65,2.8,.1,.78],[.58,2.85,-.08,.82],[.05,3.8,-.05,.7]]){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(r,2),mat(0x647c68,.96));crown.position.set(dx,dy,dz);crown.scale.set(1,.9,.9);t.add(crown)}}
  for(const [x,z] of [[-49,-13],[-45,-13],[-8,-14],[12,-14],[45,-13],[49,-13],[-48,30],[-4,31],[43,31],[-23,47],[25,47]])streetTree(x,z);
  function streetBench(x,z,rot=0){const b=new THREE.Group();b.position.set(x,0,z);b.rotation.y=rot;scene.add(b);const wood=mat(0x887c69,.9),legs=mat(0x485452,.7,.35);const seat=new THREE.Mesh(new THREE.BoxGeometry(2,.12,.48),wood);seat.position.y=.55;b.add(seat);const back=new THREE.Mesh(new THREE.BoxGeometry(2,.58,.1),wood);back.position.set(0,.91,-.22);b.add(back);for(const dx of [-.78,.78]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.12),legs);leg.position.set(dx,.28,0);b.add(leg)}}
  streetBench(-12,-14,.15);streetBench(13,-14,-.15);streetBench(44,29,Math.PI/2);
@@ -417,13 +417,13 @@ architecturalBlock(48,1,10,11,9,2);
   if(oldBlock)oldBlock.visible=false;
   const building=gltf.scene;building.name='Textured_Modern_Residential_Block_CC0';
   building.scale.setScalar(10.6);building.position.set(-58,0,-29);
-  building.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material&&o.material.map)o.material.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy())}});
+  building.traverse(o=>{if(o.isMesh){if(o.material&&o.material.map)o.material.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy())}});
   scene.add(building);
   const credit=document.querySelector('#worldCredit');if(credit)credit.textContent='RESIDENTIAL ASSET · MINT / CC0';
  },undefined,error=>console.warn('Residential GLB unavailable; procedural architecture remains visible.',error));
- function roadSurface(x,z,w,d){const q=new THREE.Mesh(new THREE.PlaneGeometry(w,d),asphalt);q.rotation.x=-Math.PI/2;q.position.set(x,.012,z);q.receiveShadow=true;scene.add(q)}
+ function roadSurface(x,z,w,d){const q=new THREE.Mesh(new THREE.PlaneGeometry(w,d),asphalt);q.rotation.x=-Math.PI/2;q.position.set(x,.012,z);scene.add(q)}
 roadSurface(-37,0,5.5,205);roadSurface(38,0,5.5,205);roadSurface(0,-37,205,5.5);roadSurface(0,38,205,5.5);
-function curbRun(x,z,w,d){const q=new THREE.Mesh(new THREE.BoxGeometry(w,.22,d),curb);q.position.set(x,.11,z);q.receiveShadow=true;scene.add(q)}
+function curbRun(x,z,w,d){const q=new THREE.Mesh(new THREE.BoxGeometry(w,.22,d),curb);q.position.set(x,.11,z);scene.add(q)}
 for(const x of [-41,-33,33,41])curbRun(x,0,.22,205);
 for(const z of [-41,-33,33,41])curbRun(0,z,205,.22);
 function crossing(x,z,vertical=false){
@@ -450,7 +450,7 @@ box(transitCanopy,-2,1.25,1.35,3.3,1.9,.08,deepGlass);box(transitCanopy,2,1.25,1
 box(transitCanopy,0,.22,0,8.8,.18,3,concrete);
 function animateNpcActor(actor,moving=false){if(!npcClips.length)return;const mixer=new THREE.AnimationMixer(actor);const idle=npcClips.find(a=>/idle/i.test(a.name))||npcClips[0];const walk=npcClips.find(a=>/walk/i.test(a.name))||npcClips.find(a=>/run/i.test(a.name));if(idle)mixer.clipAction(idle).play();if(moving&&walk){mixer.stopAllAction();mixer.clipAction(walk).play()}npcAnimationMixers.push({mixer,actor});}
 function detailedCitizen(x,z,coatColor=0x46565a,heading=0){
-  if(npcPrototype){const actor=SkeletonUtils.clone(npcPrototype);actor.position.set(x,0,z);actor.rotation.y=heading;actor.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(actor);animateNpcActor(actor,false);return actor}
+  if(npcPrototype){const actor=SkeletonUtils.clone(npcPrototype);actor.position.set(x,0,z);actor.rotation.y=heading;actor.traverse(o=>{if(o.isMesh){o.receiveShadow=true}});scene.add(actor);animateNpcActor(actor,false);return actor}
   const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=heading;scene.add(g);
   const coat=mat(coatColor,.86),pants=mat(0x30383a,.92),skinTone=mat(0x987b69,.9),hair=mat(0x242b2b,.94),sole=mat(0x202629,.9),trim=mat(0xc0b9a6,.82);
   const torsoMesh=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.66,5,12),coat);torsoMesh.position.y=1.18;torsoMesh.scale.set(1.08,1,.72);g.add(torsoMesh);
@@ -490,7 +490,7 @@ const windowWarm=new THREE.MeshStandardMaterial({color:0xd6b995,emissive:0x8a624
 const warning=new THREE.MeshStandardMaterial({color:0xc96c50,emissive:0x873d2d,emissiveIntensity:.45});
 function megatower(x,z,w,d,h,style=0){
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),towerSkin[style%4]);body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),towerSkin[style%4]);body.position.y=h/2;g.add(body);
  const floors=Math.floor(h/3.1),cols=Math.max(3,Math.floor(w/2.25));
  for(let f=0;f<floors;f++){
   const y=2.1+f*3.1;
@@ -557,7 +557,7 @@ camera.far=650;camera.updateProjectionMatrix();
 
 // PHASE 2 / URBAN FABRIC: pedestrian realm, civic plaza, lighting and human scale.
 
-function slab(x,z,w,d,y=.035,m=paving){const o=new THREE.Mesh(new THREE.BoxGeometry(w,.07,d),m);o.position.set(x,y,z);o.receiveShadow=true;scene.add(o);return o}
+function slab(x,z,w,d,y=.035,m=paving){const o=new THREE.Mesh(new THREE.BoxGeometry(w,.07,d),m);o.position.set(x,y,z);scene.add(o);return o}
 function streetLamp(x,z){const g=new THREE.Group();scene.add(g);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.11,5.2,8),metal);pole.position.set(x,2.6,z);g.add(pole);const arm=new THREE.Mesh(new THREE.BoxGeometry(1.1,.08,.08),metal);arm.position.set(x+.45,5.05,z);g.add(arm);const head=new THREE.Mesh(new THREE.BoxGeometry(.48,.12,.28),mat(0xd8c7a2,.35,.2));head.position.set(x+.88,4.98,z);g.add(head)}
 function bench(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);const seat=new THREE.Mesh(new THREE.BoxGeometry(2,.12,.48),mat(0x39484b));seat.position.y=.55;g.add(seat);for(const dx of [-.75,.75]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.35),metal);leg.position.set(dx,.27,0);g.add(leg)}}
 function person(x,z,coat=0x35464a){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.22,.72,3,6),mat(coat));body.position.y=.78;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.17,8,6),mat(0x9c806d));head.position.y=1.35;g.add(head);const legmat=mat(0x293237);for(const dx of [-.12,.12]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.14),legmat);leg.position.set(dx,.28,0);g.add(leg)}npcActors.push({group:g,position:g.position.clone(),rotation:0,scale:1})}
@@ -667,7 +667,7 @@ const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.15,.27,.012),screenMat);
   model.name='James_Bond_Rigged_Civilian';
   model.scale.setScalar(1.0);
   model.rotation.y=Math.PI;
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.FrontSide;if(o.material.map)o.material.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy())}}});
+  model.traverse(o=>{if(o.isMesh){if(o.material){o.material.side=THREE.FrontSide;if(o.material.map)o.material.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy())}}});
   avatar.children.forEach(o=>{o.visible=false});
   avatar.add(model);
   characterMixer=new THREE.AnimationMixer(model);
@@ -678,7 +678,7 @@ const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.15,.27,.012),screenMat);
   let handBone=null;model.traverse(o=>{if(!handBone&&o.isBone&&/(right.?hand|hand.?r|bip01.?r.?hand)/i.test(o.name))handBone=o});
   if(handBone){const handset=new THREE.Group();const shell=new THREE.Mesh(new THREE.BoxGeometry(.105,.19,.018),mat(0x202b30,.32,.3));const display=new THREE.Mesh(new THREE.PlaneGeometry(.084,.15),mat(0x9bb6b0,.22,.1));display.position.z=.011;handset.add(shell,display);handset.position.set(0,.015,.035);handset.rotation.x=-.18;handBone.add(handset)}
   // Replace every existing pedestrian/courier placeholder with the same rigged asset.
-  for(const actor of npcActors){const clone=THREE.SkeletonUtils.clone(model);clone.scale.setScalar(actor.scale||1);clone.rotation.y=actor.rotation||0;clone.position.copy(actor.position);clone.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.remove(actor.group);scene.add(clone);actor.group=clone;const mixer=new THREE.AnimationMixer(clone);const idle=gltf.animations.find(a=>/idle/i.test(a.name))||gltf.animations[0];const walk=gltf.animations.find(a=>/walk/i.test(a.name))||gltf.animations.find(a=>/run/i.test(a.name));if(idle)mixer.clipAction(idle).play();if(walk&&actor.walking){mixer.stopAllAction();mixer.clipAction(walk).play()}npcAnimationMixers.push({mixer,actor,walk,idle});}
+  for(const actor of npcActors){const clone=THREE.SkeletonUtils.clone(model);clone.scale.setScalar(actor.scale||1);clone.rotation.y=actor.rotation||0;clone.position.copy(actor.position);clone.traverse(o=>{if(o.isMesh){o.receiveShadow=true}});scene.remove(actor.group);scene.add(clone);actor.group=clone;const mixer=new THREE.AnimationMixer(clone);const idle=gltf.animations.find(a=>/idle/i.test(a.name))||gltf.animations[0];const walk=gltf.animations.find(a=>/walk/i.test(a.name))||gltf.animations.find(a=>/run/i.test(a.name));if(idle)mixer.clipAction(idle).play();if(walk&&actor.walking){mixer.stopAllAction();mixer.clipAction(walk).play()}npcAnimationMixers.push({mixer,actor,walk,idle});}
   const credit=document.querySelector('#assetCredit');if(credit)credit.textContent='ALL CITIZENS · RIGGED 3D MODEL / TEVY · CC0';
  },undefined,error=>{console.warn('Rigged character could not load; retaining local fallback.',error)});
  function setCharacterMotion(moving){
@@ -709,7 +709,7 @@ function setRoute(target){
 function showPhone(show){phoneOpen=show;phoneUI.style.display=show?'block':'none';if(show){if(currentMode==='authority'){phoneStatus.textContent='CASE DEVICE · Follow the route to the scene. Verify each code, then trace the suspect.'}else if(currentMode==='delivery'){phoneStatus.textContent='RIDER DEVICE · Keep the route open while you locate the moving customer.'}else{phoneStatus.textContent=orderState==='none'?'Select an item. Your courier receives a temporary destination token, not JB007.':orderState==='enroute'?'Courier is navigating to your live location. Keep exploring.':'Delivery complete.'}}}
 phoneButton.addEventListener('click',()=>showPhone(!phoneOpen));document.querySelector('#caseNavButton').addEventListener('click',()=>{if(caseData){setRoute(caseStage==='scene'?caseSceneTarget:caseSuspectTarget||caseSceneTarget);phoneStatus.textContent=caseStage==='scene'?'NAVIGATION ACTIVE · Reach the incident perimeter.':'TRACE ACTIVE · Follow the suspect signal.'}});
 document.querySelector('#closePhone').addEventListener('click',()=>showPhone(false));
-function makeCourier(x,z){if(npcPrototype){const g=SkeletonUtils.clone(npcPrototype);g.position.set(x,0,z);g.scale.setScalar(1);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(g);return g}
+function makeCourier(x,z){if(npcPrototype){const g=SkeletonUtils.clone(npcPrototype);g.position.set(x,0,z);g.scale.setScalar(1);g.traverse(o=>{if(o.isMesh){o.receiveShadow=true}});scene.add(g);return g}
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  const uniform=mat(0x9b4939),helmet=mat(0x252f34),skinTone=mat(0x987b69),bagMat=mat(0x35494a);
  const torsoMesh=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.68,4,8),uniform);torsoMesh.position.y=1.15;g.add(torsoMesh);
@@ -865,13 +865,8 @@ cityLoader.load(replacementCityUrl, gltf => {
  const scale = 200 / span;
  replacementCity.scale.setScalar(scale);
  replacementCity.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale);
- replacementCity.traverse(o => {
-  if (o.isMesh) {
-   if (o.material && !Array.isArray(o.material) && o.material.map) o.material.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-    if (Array.isArray(o.material)) o.material.forEach(material => { if (material && material.map) material.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy()); });
-  }
- });
- scene.add(replacementCity);
+ // Add the GLB without rewriting its authored materials or textures.
+  scene.add(replacementCity);
  controls.target.set(0, 5, 0);
  camera.position.set(78, 72, 94);
  controls.update();
