@@ -881,6 +881,9 @@ cityLoader.load(replacementCityUrl, gltf => {
    const vehicleGroup = new THREE.Group();
    vehicleGroup.name = 'Civic_Link_Independent_Vehicle_Pack';
    vehicleGroup.scale.setScalar(scale);
+   // Match the city's centering and ground-height offset as well as its scale.
+   // Without this, vehicles were placed around world origin while the city was translated.
+   vehicleGroup.position.copy(replacementCity.position);
    for (const placement of vehiclePlacements) {
     const source = vehicleGltf.scene.getObjectByName(placement.name);
     if (!source) { console.warn('Vehicle root missing:', placement.name); continue; }
