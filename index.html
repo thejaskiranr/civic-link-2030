@@ -343,6 +343,26 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
  .sectionA .a-scroll-cue{right:18px;bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){.sectionA .a-frame{transition:none}.sectionA .a-cover-copy{transition:none}}
+
+/* Section A / Selva-inspired scroll storytelling. All rules scoped to A. */
+.sectionA .a-stage{overflow:hidden}
+.sectionA .a-frame{transition:opacity .32s steps(5,end),transform .9s cubic-bezier(.18,.72,.2,1);transform-origin:50% 50%}
+.sectionA .a-frame.is-active{animation:a-stopmotion-drift 5.5s steps(18,end) both}
+@keyframes a-stopmotion-drift{0%{transform:scale(1.045) translate3d(-.8%,.35%,0)}100%{transform:scale(1.12) translate3d(.8%,-.35%,0)}}
+.sectionA .a-cover-copy{transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.sectionA .a-cover-copy.is-leaving{opacity:0;transform:translate3d(0,-22px,0)}
+.sectionA .a-narrative{position:absolute;z-index:5;left:clamp(26px,7vw,118px);top:50%;transform:translate3d(0,-44%,0);width:min(560px,46vw);color:#f5f4ef;opacity:0;visibility:hidden;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.32);transition:opacity .42s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility .42s}
+.sectionA .a-narrative.is-visible{opacity:1;visibility:visible;transform:translate3d(0,-50%,0)}
+.sectionA .a-narrative-index{font:10px 'IBM Plex Mono',monospace;letter-spacing:.19em;text-transform:uppercase;color:#f08a70;margin-bottom:22px}
+.sectionA .a-narrative h1{font-size:clamp(42px,6.2vw,88px);line-height:.91;letter-spacing:-.065em;font-weight:600;margin:0 0 24px;max-width:11ch}
+.sectionA .a-narrative p{font-size:clamp(16px,1.45vw,21px);line-height:1.65;color:rgba(250,249,245,.92);max-width:38ch;margin:0}
+.sectionA .a-frame-counter{transition:opacity .3s ease}
+.sectionA .a-scroll-cue{animation:a-scroll-pulse 1.8s steps(2,end) infinite}
+@keyframes a-scroll-pulse{0%,100%{transform:translateY(0);opacity:.72}50%{transform:translateY(5px);opacity:1}}
+.sectionA .a-progress-line{position:absolute;z-index:6;left:0;bottom:0;height:2px;width:100%;background:rgba(255,255,255,.16)}
+.sectionA .a-progress-line i{display:block;width:0;height:100%;background:#e78b70;transition:width .15s linear}
+@media(max-width:700px){.sectionA .a-narrative{left:24px;top:48%;width:calc(100% - 48px)}.sectionA .a-narrative h1{font-size:clamp(38px,11vw,64px)}.sectionA .a-narrative p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.sectionA .a-frame.is-active{animation:none}.sectionA .a-scroll-cue{animation:none}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"}}</script>
@@ -375,7 +395,14 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
     <div class="a-cover-presenter">Presented by - <strong>Ashmeet&nbsp; Nihal&nbsp; Thejas</strong></div>
    </div>
    <div class="a-frame-counter"><span>01</span><i></i><span>12</span></div>
+   <div class="a-progress-line"><i></i></div>
    <div class="a-scroll-cue">SCROLL TO EXPLORE <span>↓</span></div>
+   <div class="a-narrative" aria-live="polite">
+    <div class="a-narrative-index">01 / THE PROMISE · 2030</div>
+    <h1>A city connected.</h1>
+    <p>A future built on access, speed and seamless identity. Every service within reach. Every citizen part of one civic network.</p>
+   </div>
+
   </div>
   <div class="a-scroll-track" aria-hidden="true"><div class="a-beat" data-beat="1"></div><div class="a-beat" data-beat="2"></div><div class="a-beat" data-beat="3"></div><div class="a-beat" data-beat="4"></div><div class="a-beat" data-beat="5"></div><div class="a-beat" data-beat="6"></div><div class="a-beat" data-beat="7"></div><div class="a-beat" data-beat="8"></div><div class="a-beat" data-beat="9"></div><div class="a-beat" data-beat="10"></div><div class="a-beat" data-beat="11"></div><div class="a-beat" data-beat="12"></div></div>
  </div>
@@ -447,10 +474,70 @@ window.addEventListener('message',event=>{
  if(event.source!==document.getElementById('cityFrame')?.contentWindow)return;
  if(event.data?.type==='CIVIC_LINK_GAMEPLAY')document.body.classList.toggle('gameplay-active',event.data.active===true);
 });
+
+// Section A scroll-driven stop-motion narrative. Scoped to Section A; B and D are untouched.
+(()=>{
+ const root=document.getElementById('section-A');
+ if(!root)return;
+ const frames=[...root.querySelectorAll('.a-frame')];
+ const beats=[...root.querySelectorAll('.a-beat')];
+ const cover=root.querySelector('.a-cover-copy');
+ const narrative=root.querySelector('.a-narrative');
+ const counter=root.querySelector('.a-frame-counter');
+ const cue=root.querySelector('.a-scroll-cue');
+ const progress=root.querySelector('.a-progress-line i');
+ const index=narrative?.querySelector('.a-narrative-index');
+ const title=narrative?.querySelector('h1');
+ const body=narrative?.querySelector('p');
+ const stories=[
+  null,
+  ['02 / THE TURN','But connection has a shadow.','The same network that makes a city seamless can also make every movement visible.'],
+  ['03 / THE INFRASTRUCTURE','A city becomes a system.','Transport, public services and everyday spaces begin to speak the same digital language.'],
+  ['04 / THE PROMISE','Access becomes effortless.','Identity checks fade into the background. Services respond before citizens need to ask.'],
+  ['05 / THE HUMAN COST','What gets recorded?','A connected life leaves traces. Location, identity and behaviour become part of a growing civic record.'],
+  ['06 / THE EXCHANGE','Convenience needs permission.','A temporary access code lets a service do one task without receiving a person’s entire identity.'],
+  ['07 / THE NETWORK','Every node is connected.','People, services and public infrastructure move through one shared network, continuously exchanging information.'],
+  ['08 / THE AUTHORITY','Who can see the signal?','Authorised agencies can request protected information. Oversight becomes as important as access.'],
+  ['09 / THE BOUNDARY','Privacy becomes a choice.','Optional sharing can be switched off. Mandatory civic connectivity is harder to leave behind.'],
+  ['10 / THE DEPENDENCE','Disconnection has a cost.','When essential services depend on one system, being outside the network can mean being left behind.'],
+  ['11 / THE QUESTION','Safety or surveillance?','The same infrastructure can protect people and expose them. Its design decides who holds the power.'],
+  ['12 / THE FUTURE','A connected world. At what cost?','Civic Link asks how far a society should go to make every citizen reachable.']
+ ];
+ let active=-1,raf=0;
+ const activate=n=>{
+  n=Math.max(0,Math.min(11,n));
+  if(n===active)return;
+  active=n;
+  frames.forEach((f,i)=>{f.classList.toggle('is-active',i===n);f.style.setProperty('--frame-order',String(i));});
+  if(cover){cover.classList.toggle('is-leaving',n!==0);cover.style.visibility=n===0?'visible':'hidden';}
+  if(n===0){
+   narrative?.classList.remove('is-visible');
+  }else{
+   const s=stories[n];
+   if(s&&narrative){index.textContent=s[0];title.textContent=s[1];body.textContent=s[2];narrative.classList.add('is-visible');}
+  }
+  if(counter){const spans=counter.querySelectorAll('span');if(spans[0])spans[0].textContent=String(n+1).padStart(2,'0');}
+  if(cue)cue.innerHTML=n===11?'END OF STORY <span>✓</span>':'SCROLL TO EXPLORE <span>↓</span>';
+ };
+ const update=()=>{
+  raf=0;
+  const max=Math.max(1,root.scrollHeight-root.clientHeight);
+  const p=Math.max(0,Math.min(1,root.scrollTop/max));
+  const n=Math.min(11,Math.floor(p*12));
+  activate(n);
+  if(progress)progress.style.width=(p*100)+'%';
+ };
+ root.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(update);},{passive:true});
+ window.addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(update);},{passive:true});
+ frames.forEach(img=>{img.loading='eager';img.decoding='async';});
+ window.civicResetSectionA=()=>{root.scrollTop=0;activate(0);update();};
+ activate(0);update();
+})();
 window.civicShowSection=function(letter){
  const valid=['A','B','C','D','E'];if(!valid.includes(letter))return;
  document.querySelectorAll('#deck > .section').forEach(s=>s.classList.toggle('active',s.id==='section-'+letter));
  document.querySelectorAll('#deck > .nav button[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===letter));
+ if(letter==='A'&&window.civicResetSectionA)window.civicResetSectionA();
  try{history.replaceState(null,'','#'+letter)}catch(e){}
  if(letter==='B'){const frame=document.getElementById('cityFrame');if(frame&&!frame.dataset.loaded){frame.src='city.html';frame.dataset.loaded='1';}}
 };
