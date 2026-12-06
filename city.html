@@ -771,8 +771,9 @@ function buildPlayableDistrict(){
  const hemi=new THREE.HemisphereLight(0xe2e8e4,0x555b52,1.6);gameScene.add(hemi);const sun=new THREE.DirectionalLight(0xffe6c4,2.25);sun.position.set(-45,75,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);gameScene.add(sun);gameScene.add(new THREE.AmbientLight(0xffffff,.18));
 }
 buildPlayableDistrict();
-function activateGameWorld(){if(activeWorld==='game')return;activeWorld='game';scene=gameScene;if(avatar.parent)avatar.parent.remove(avatar);gameScene.add(avatar);for(const o of [nodeReader,chargingDock,addressTerminal,lockerBank,parcel,opsRoom,authorDesk,welfareDesk])if(o){o.parent?.remove(o);gameScene.add(o)}interactionPoints[0].p.set(-23,0,-23);interactionPoints[1].p.set(-23,0,23);interactionPoints[2].p.set(23,0,-23);interactionPoints[3].p.set(23,0,23);interactionPoints[4].p.set(-62,0,23)}
-function returnToOverview(){walking=false;activeWorld='overview';scene=overviewScene;if(avatar.parent)avatar.parent.remove(avatar);overviewScene.add(avatar);avatar.visible=false;for(const o of [nodeReader,chargingDock,addressTerminal,lockerBank,parcel,opsRoom,authorDesk,welfareDesk])if(o){o.parent?.remove(o);overviewScene.add(o)}for(const o of [deliveryNPC,routeMarker,routeLine,receiver,customerActor,suspectActor,scooter])if(o?.parent)o.parent.remove(o);deliveryNPC=routeMarker=routeLine=receiver=customerActor=suspectActor=scooter=null;document.body.classList.remove('walking','jamesMode','authorityMode','deliveryMode');document.querySelector('#phoneUI').style.display='none';document.querySelector('#riderHUD').style.display='none';document.querySelector('#authorityHUD').style.display='none';document.querySelector('#courierBanner').style.display='none';document.querySelector('#roleDock').style.display='flex';document.querySelector('#returnOverview').style.display='none';document.querySelector('#walkHelp').style.display='none';document.querySelector('#interactionPrompt')?.style.setProperty('display','none');controls.enabled=true;camera.position.set(78,72,94);controls.target.set(0,5,0);controls.update()}
+const overviewPropPositions=new Map([nodeReader,chargingDock,addressTerminal,lockerBank,parcel,opsRoom,authorDesk,welfareDesk].map(o=>[o,o.position.clone()]));
+function activateGameWorld(){if(activeWorld==='game')return;activeWorld='game';scene=gameScene;if(avatar.parent)avatar.parent.remove(avatar);gameScene.add(avatar);for(const o of [nodeReader,chargingDock,addressTerminal,lockerBank,parcel,opsRoom,authorDesk,welfareDesk])if(o){o.parent?.remove(o);gameScene.add(o)}nodeReader.position.set(-34,0,-23);chargingDock.position.set(-31,0,-23);addressTerminal.position.set(-23,0,35);lockerBank.position.set(-62,0,37);parcel.position.set(-58,0,37);opsRoom.position.set(34,0,23);authorDesk.position.set(34,0,19);welfareDesk.position.set(62,0,37);interactionPoints[0].p.set(-34,0,-23);interactionPoints[1].p.set(-23,0,35);interactionPoints[2].p.set(34,0,23);interactionPoints[3].p.set(34,0,19);interactionPoints[4].p.set(62,0,37)}
+function returnToOverview(){walking=false;activeWorld='overview';scene=overviewScene;for(const [o,p] of overviewPropPositions)o.position.copy(p);if(avatar.parent)avatar.parent.remove(avatar);overviewScene.add(avatar);avatar.visible=false;for(const o of [nodeReader,chargingDock,addressTerminal,lockerBank,parcel,opsRoom,authorDesk,welfareDesk])if(o){o.parent?.remove(o);overviewScene.add(o)}for(const o of [deliveryNPC,routeMarker,routeLine,receiver,customerActor,suspectActor,scooter])if(o?.parent)o.parent.remove(o);deliveryNPC=routeMarker=routeLine=receiver=customerActor=suspectActor=scooter=null;document.body.classList.remove('walking','jamesMode','authorityMode','deliveryMode');document.querySelector('#phoneUI').style.display='none';document.querySelector('#riderHUD').style.display='none';document.querySelector('#authorityHUD').style.display='none';document.querySelector('#courierBanner').style.display='none';document.querySelector('#roleDock').style.display='flex';document.querySelector('#returnOverview').style.display='none';document.querySelector('#walkHelp').style.display='none';document.querySelector('#interactionPrompt')?.style.setProperty('display','none');controls.enabled=true;camera.position.set(78,72,94);controls.target.set(0,5,0);controls.update()}
 
 function enterWalk(){activateGameWorld();walking=true;document.body.classList.add('walking');walkHelp.style.display='block';walkHelp.innerHTML='W A S D · MOVE  /  SHIFT · RUN<br>DRAG MOUSE · ROTATE CAMERA<br>E · INTERACT  /  P · PHONE';exploreBtn.textContent='EXIT EXPLORATION';controls.enabled=false;avatar.position.set(-12,0,0);avatar.rotation.set(0,0,0);yaw=0;pitch=.2;avatar.visible=true;camera.position.set(avatar.position.x,4.35,avatar.position.z-7.5);camera.lookAt(avatar.position.x,1.35,avatar.position.z+1.2);document.querySelector('.topbar').style.display='none';document.querySelector('.panel').style.display='none';document.querySelector('.status')?.style.setProperty('display','none','important');document.querySelector('.bottom').style.display='none';document.querySelector('#worldCredit').style.display='none';document.querySelector('#assetCredit').style.display='none';}
 function stopWalk(){returnToOverview();walking=false;document.body.classList.remove('walking');walkHelp.style.display='none';prompt.style.display='none';exploreBtn.textContent='EXPLORE AS JAMES ↗';controls.enabled=true;if(document.pointerLockElement)document.exitPointerLock?.()}
@@ -876,7 +877,7 @@ for (const object of [...scene.children]) {
 // RESTORED DAYLIGHT RIG — website-side only; GLB materials and embedded textures remain untouched.
 // Soft sky/ground fill keeps shaded facades readable; directional daylight restores shape and depth.
 const cityHemisphere = new THREE.HemisphereLight(0xe8f0ed, 0x59645e, 1.65);
-scene.add(cityHemisphere);
+overviewScene.add(cityHemisphere);
 const citySun = new THREE.DirectionalLight(0xfff0d9, 2.35);
 citySun.position.set(-85, 125, 75);
 citySun.castShadow = true;
@@ -889,10 +890,10 @@ citySun.shadow.camera.near = 1;
 citySun.shadow.camera.far = 320;
 citySun.shadow.bias = -0.00018;
 citySun.shadow.normalBias = 0.025;
-scene.add(citySun);
+overviewScene.add(citySun);
 const cityFill = new THREE.DirectionalLight(0xc9dce8, 0.48);
 cityFill.position.set(95, 65, -90);
-scene.add(cityFill);
+overviewScene.add(cityFill);
 
 // Clear old-world collision, click and ambient population data. Gameplay logic and UI remain.
 solidStructures.length = 0;
@@ -924,7 +925,7 @@ cityLoader.load(replacementCityUrl, gltf => {
    if (object.isMesh) { object.castShadow = true; object.receiveShadow = true; }
   });
   // Add the GLB without rewriting its authored materials or textures.
-  scene.add(replacementCity);
+  overviewScene.add(replacementCity);
 
   // Load the authored vehicle asset pack. City and NPC source GLBs remain untouched.
   const vehicleLoader = new GLTFLoader();
