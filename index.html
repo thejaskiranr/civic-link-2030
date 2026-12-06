@@ -128,11 +128,11 @@ import * as SkeletonUtils from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examp
 const mount=document.querySelector('#viewport');
 let characterMixer=null,characterActions={},activeCharacterAction='',npcPrototype=null,npcClips=[]; // Shared scene actors are declared before procedural city population.
 const npcActors=[];const npcAnimationMixers=[]; // Declared before early scene population calls person().
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x87959a);scene.fog=new THREE.Fog(0xaebfc1,125,270);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x747b7c);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,500);camera.position.set(78,72,94);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;mount.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));renderer.setSize(innerWidth,innerHeight);mount.appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.maxPolarAngle=Math.PI*.48;controls.minDistance=22;controls.maxDistance=145;controls.target.set(0,5,0);
-scene.add(new THREE.HemisphereLight(0xf4f1e5,0x7b8074,2.0));const sun=new THREE.DirectionalLight(0xffedcf,3.1);sun.position.set(-45,75,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;scene.add(sun);
+// No website-created scene lights; preserve GLB-authored data.
 const mat=(c,r=.82,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 const ground= new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0x66747a));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
 const grid=new THREE.GridHelper(200,50,0x42545b,0x52636a);grid.position.y=-.08;grid.material.transparent=true;grid.material.opacity=.24;scene.add(grid);
@@ -322,9 +322,7 @@ for(let i=-8;i<=8;i++)if(i%2===0){roadMark(i*2.2,0);roadMark(0,i*2.2,Math.PI/2)}
 
 
 /* DYSTOPIAN SKYLINE / megastructures, elevated infrastructure and warning beacons. */
-scene.background=new THREE.Color(0x26363d);scene.fog=new THREE.Fog(0x26363d,115,285);
-sun.color.setHex(0xb6c4c2);sun.intensity=1.35;sun.position.set(-55,105,25);
-scene.children.filter(o=>o.isHemisphereLight).forEach(o=>{o.color.setHex(0x9eafb1);o.groundColor.setHex(0x1b242a);o.intensity=1.35});
+scene.background=new THREE.Color(0x26363d);
 const megastructure=mat(0x657477,.68,.24),darkTower=mat(0x3d4c50,.56,.42),redBeacon=new THREE.MeshStandardMaterial({color:0xc96c50,emissive:0x873d2d,emissiveIntensity:.45});
 const skylineData=[[-88,-74,17,18,64],[-60,-91,19,17,78],[-24,-91,15,18,58],[18,-92,20,17,86],[60,-88,18,20,72],[91,-56,18,16,62],[94,-12,16,18,82],[91,38,20,18,68],[58,88,18,18,76],[15,91,19,17,61],[-31,91,18,19,84],[-78,70,17,18,65],[-94,20,15,18,74],[-94,-30,19,18,57]];
 for(let i=0;i<skylineData.length;i++){
@@ -348,13 +346,7 @@ for(let i=0;i<18;i++){
 /* FINAL WORLD PASS / architecture, street continuity, atmosphere and authored detail. */
 scene.remove(grid);
 scene.background=new THREE.Color(0x9aa9aa);
-scene.fog=new THREE.Fog(0x9aa9aa,125,270);
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMappingExposure=1.08;
-sun.intensity=2.25;sun.position.set(-70,95,42);
-sun.shadow.mapSize.set(1536,1536);
-sun.shadow.camera.left=-115;sun.shadow.camera.right=115;sun.shadow.camera.top=115;sun.shadow.camera.bottom=-115;
-sun.shadow.bias=-0.00018;
+// No scene lighting, tone-mapping or shadow overrides.
 const asphalt=mat(0x343d40,.96),curb=mat(0xb5b8ae,.9),brick=mat(0x77766e,.92),terracotta=mat(0x9a6653,.86),steel=mat(0x39474a,.38,.62),deepGlass=new THREE.MeshStandardMaterial({color:0x304a50,roughness:.2,metalness:.38}),litGlass=new THREE.MeshStandardMaterial({color:0xa5c0bd,roughness:.16,metalness:.2,emissive:0x344c4a,emissiveIntensity:.18});
 function architecturalBlock(x,z,w,d,h,style=0){
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);proceduralBuildingGroups.push(g);solidStructures.push({x,z,w:w+.4,d:d+.4,door:true});
@@ -491,10 +483,7 @@ camera.position.set(78,72,94);controls.target.set(0,5,0);controls.maxDistance=17
 
 /* FINAL ART DIRECTION / OVERCAST URBAN REALISM, NOT PERMANENT NIGHT */
 scene.background=new THREE.Color(0x9eafb5);
-scene.fog=new THREE.FogExp2(0x9eafb5,.0018);
-renderer.toneMappingExposure=1.12;
-sun.color.setHex(0xffe5bd);sun.intensity=2.05;sun.position.set(-42,78,28);
-scene.children.filter(o=>o.isHemisphereLight).forEach(o=>{o.color.setHex(0xe5ece9);o.groundColor.setHex(0x727d7c);o.intensity=1.8});
+// No simulated atmosphere or time-of-day lighting.
 const towerSkin=[mat(0x667477,.62,.28),mat(0x858b86,.76,.18),mat(0x4b5b60,.52,.38),mat(0x9b9d94,.84,.12)];
 const windowOff=new THREE.MeshStandardMaterial({color:0xc3d0ca,emissive:0x536d69,emissiveIntensity:.12,roughness:.3});
 const windowWarm=new THREE.MeshStandardMaterial({color:0xd6b995,emissive:0x8a6240,emissiveIntensity:.16,roughness:.3});
@@ -840,24 +829,7 @@ const replacementCityUrl = 'https://raw.githubusercontent.com/thejaskiranr/civic
 const loadingLabel = document.querySelector('#loading');
 if (loadingLabel) loadingLabel.textContent = 'CLEARING OLD WORLD · LOADING NEW CITY…';
 
-// Remove legacy/procedural lighting and fog. Keep a neutral, fixed PBR setup for the imported GLB.
-for (const object of [...scene.children]) {
- if (object.isLight) scene.remove(object);
-}
-scene.fog = null;
-scene.background = new THREE.Color(0x747b7c);
-// Match the restrained, material-readable look of the Blender viewport.
-// ACES prevents bright concrete and pale atlas colours from clipping to white.
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.72;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = false;
-const neutralEnvironment = new THREE.HemisphereLight(0xffffff, 0x55504a, 0.62);
-scene.add(neutralEnvironment);
-const neutralKey = new THREE.DirectionalLight(0xffffff, 1.15);
-neutralKey.position.set(-45, 80, 35);
-neutralKey.castShadow = false;
-scene.add(neutralKey);
+// No website-authored lights, fog, tone mapping, exposure or shadows.
 
 // Keep the existing physical interaction stations so the phone, authority and delivery
 // workflows remain wired up. Everything that formed the old city environment is removed.
@@ -866,7 +838,7 @@ const preservedWorldObjects = new Set([
  opsRoom, authorDesk, welfareDesk
 ]);
 for (const object of [...scene.children]) {
- if (!object.isLight && !preservedWorldObjects.has(object)) scene.remove(object);
+ if (!preservedWorldObjects.has(object)) scene.remove(object);
 }
 // Clear old-world collision, click and ambient population data. Gameplay logic and UI remain.
 solidStructures.length = 0;
@@ -895,15 +867,8 @@ cityLoader.load(replacementCityUrl, gltf => {
  replacementCity.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale);
  replacementCity.traverse(o => {
   if (o.isMesh) {
-   o.castShadow = true;
-   o.receiveShadow = true;
-   const tuneMaterial = source => {
-    const material = source.clone();
-    if (material.map) material.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-    // Preserve GLB base-colour values. Correct scene lighting/exposure instead of tinting assets.
-    return material;
-   };
-   o.material = Array.isArray(o.material) ? o.material.map(tuneMaterial) : tuneMaterial(o.material);
+   if (o.material && !Array.isArray(o.material) && o.material.map) o.material.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    if (Array.isArray(o.material)) o.material.forEach(material => { if (material && material.map) material.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy()); });
   }
  });
  scene.add(replacementCity);
