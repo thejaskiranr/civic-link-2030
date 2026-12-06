@@ -350,7 +350,26 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 .sectionA .a-frame.is-active{transform:none!important;animation:none!important}
 .sectionA .a-cover-vignette{position:absolute;z-index:2;inset:0;pointer-events:none;opacity:1;background:radial-gradient(ellipse at 50% 43%,rgba(0,0,0,0) 38%,rgba(0,0,0,.16) 72%,rgba(0,0,0,.42) 100%),linear-gradient(to top,rgba(0,0,0,.34),transparent 54%);transition:opacity .25s linear}
 .sectionA .a-cover-copy{z-index:4;text-shadow:0 2px 8px rgba(0,0,0,.58),0 0 24px rgba(0,0,0,.3)}
-.sectionA .a-narrative{z-index:4;text-shadow:0 2px 16px rgba(0,0,0,.52)}
+.sectionA .a-narrative{
+ position:absolute;z-index:4;left:clamp(34px,7.55vw,148px);top:9.2vh;
+ width:min(620px,43vw);color:#f4f3ef;
+ opacity:0;visibility:hidden;pointer-events:none;
+ transform:translate3d(-24px,0,0);
+ transition:opacity .48s ease,transform .62s cubic-bezier(.2,.72,.2,1),visibility .48s;
+ text-shadow:0 2px 16px rgba(0,0,0,.52)
+}
+.sectionA .a-narrative.is-visible{opacity:1;visibility:visible;transform:translate3d(0,0,0)}
+.sectionA .a-narrative-index{font:11px 'IBM Plex Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#ef826c;margin:0 0 28px}
+.sectionA .a-narrative h1{font-size:clamp(58px,7.1vw,124px);line-height:.9;letter-spacing:-.075em;font-weight:650;color:#f5f4f0;margin:0 0 30px;max-width:8ch}
+.sectionA .a-narrative p{font-size:clamp(17px,1.32vw,22px);line-height:1.72;font-weight:450;color:rgba(247,247,244,.9);margin:0;max-width:31ch}
+.sectionA .a-narrative:before{content:"";position:absolute;z-index:-1;left:-34px;top:-24px;bottom:-28px;width:min(740px,48vw);background:linear-gradient(90deg,rgba(3,8,12,.52),rgba(3,8,12,.25) 72%,transparent);filter:blur(18px);pointer-events:none}
+@media(max-width:700px){
+ .sectionA .a-narrative{left:24px;top:11vh;width:calc(100% - 48px)}
+ .sectionA .a-narrative-index{font-size:9px;margin-bottom:20px}
+ .sectionA .a-narrative h1{font-size:clamp(48px,12vw,76px);margin-bottom:22px}
+ .sectionA .a-narrative p{font-size:16px;line-height:1.6;max-width:30ch}
+ .sectionA .a-narrative:before{left:-16px;width:calc(100% + 32px)}
+}
 .sectionA .a-progress-line{z-index:6}
 .sectionA .a-scroll-cue{z-index:6}
 @media(prefers-reduced-motion:reduce){.sectionA .a-scroll-cue{animation:none}}
