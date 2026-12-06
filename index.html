@@ -578,61 +578,8 @@ const canopy=new THREE.Mesh(new THREE.BoxGeometry(4.5,.16,1.7),dark);canopy.posi
 const screen=new THREE.Mesh(new THREE.BoxGeometry(.9,1.35,.08),warmGlass);screen.position.set(-1.35,1.25,-.65);shelter.add(screen);
 for(let i=0;i<7;i++){person(-34+i*3.3,10+(i%2)*1.3,i%2?0x4a5b5d:0x8a6555)}
 person(22,-5,0x3d5155);person(35,-5,0x8a6555);person(-16,14,0x596a62);person(2,15,0x4a515b);
-// Ambient street life: lightweight traffic loops and pedestrians follow sidewalk paths.
-// City-aligned street movement for the replacement Delhi GLB.
-// Each route is a sequence of world-space road/footpath points, not the old cross-shaped loops.
+// Ambient street life: pedestrian population only. Vehicle traffic removed pending a city-matched vehicle GLB.
 const movingTraffic=[],movingPedestrians=[];
-// Routes follow the diagonal street grid visible in the replacement city.
-// u/v are map-aligned street coordinates; convert them into the city GLB's X/Z axes.
-const streetPoint=(u,v)=>[(u+v)*Math.SQRT1_2,(v-u)*Math.SQRT1_2];
-const makeStreetRoute=(fixedAxis,fixedValue,lane,reverse=false)=>{
- const values=reverse?[82,42,2,-38,-78]:[-78,-38,2,42,82];
- return {points:values.map(value=>fixedAxis==='u'
-  ? streetPoint(fixedValue+lane,value)
-  : streetPoint(value,fixedValue+lane))};
-};
-const vehicleRoutes=[
- // Parallel streets along the two diagonal grid axes, with opposing lane offsets.
- makeStreetRoute('u',-58,-2.5), makeStreetRoute('u',-58,2.5,true),
- makeStreetRoute('u',-8,-2.5),  makeStreetRoute('u',-8,2.5,true),
- makeStreetRoute('v',-58,-2.5), makeStreetRoute('v',-58,2.5,true),
- makeStreetRoute('v',-8,-2.5),  makeStreetRoute('v',-8,2.5,true)
-];
-// A subtle procedural wear map adds a used industrial finish without external assets.
-const wearCanvas=document.createElement('canvas');wearCanvas.width=wearCanvas.height=64;
-const wearCtx=wearCanvas.getContext('2d');const wearPixels=wearCtx.createImageData(64,64);
-for(let i=0;i<wearPixels.data.length;i+=4){const n=105+Math.floor(Math.random()*105);wearPixels.data[i]=wearPixels.data[i+1]=wearPixels.data[i+2]=n;wearPixels.data[i+3]=255}
-wearCtx.putImageData(wearPixels,0,0);const vehicleWear=new THREE.CanvasTexture(wearCanvas);vehicleWear.wrapS=vehicleWear.wrapT=THREE.RepeatWrapping;vehicleWear.repeat.set(2,1);
-function trafficCar(routeIndex,speed,color,kind='sedan',offset=0){
- const route=vehicleRoutes[routeIndex%vehicleRoutes.length],g=new THREE.Group();
- const points=route.points,first=points[0],second=points[1];
- const specs={sedan:{length:4.15,width:1.82,height:.78,wheel:.34,roof:1.62},utility:{length:4.7,width:1.96,height:.92,wheel:.36,roof:1.88},transit:{length:7.6,width:2.35,height:1.15,wheel:.42,roof:2.25},cargo:{length:3.55,width:1.82,height:1.05,wheel:.32,roof:1.98},pod:{length:2.8,width:1.48,height:.82,wheel:.25,roof:1.58}};
- const q=specs[kind]||specs.sedan,L=q.length,W=q.width,half=L/2;
- const bodyMat=new THREE.MeshStandardMaterial({color,roughness:.76,metalness:.2,roughnessMap:vehicleWear});
- const rubber=mat(0x171d20,.94),trim=mat(0x303a3e,.58,.42);
- const darkGlass=new THREE.MeshStandardMaterial({color:0x26383d,roughness:.24,metalness:.42});
- g.position.set(first[0],.22,first[1]);g.rotation.y=Math.atan2(-(second[1]-first[1]),second[0]-first[0]);
- const body=new THREE.Mesh(new THREE.BoxGeometry(L,.72,W),bodyMat);body.position.y=q.height*.55;g.add(body);
- const cabinLength=kind==='transit'?4.25:(kind==='cargo'?1.8:L*.53);
- const cabin=new THREE.Mesh(new THREE.BoxGeometry(cabinLength,kind==='transit'?1.18:.72,W*.86),darkGlass);cabin.position.set(kind==='cargo'?-L*.12:-.12,q.height+.32,0);g.add(cabin);
- const roof=new THREE.Mesh(new THREE.BoxGeometry(cabinLength*.94,.12,W*.88),trim);roof.position.set(cabin.position.x,q.height+.72,0);g.add(roof);
- for(const x of [-1,1]){
-  const bumper=new THREE.Mesh(new THREE.BoxGeometry(.12,.18,W*1.04),trim);bumper.position.set(x*(half-.03),.32,0);g.add(bumper);
-  for(const side of [-1,1]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.07,.14,.34),mat(x>0?0xb9c7c2:0x9b4c43,.34,.18));lamp.position.set(x*(half-.08),q.height*.62,side*W*.31);g.add(lamp)}
- }
- const grille=new THREE.Mesh(new THREE.BoxGeometry(.035,.24,W*.32),mat(0x11191c,.88,.22));grille.position.set(half+.015,.55,0);g.add(grille);
- const wheelX=kind==='transit'?[-L*.34,L*.34]:[-L*.31,L*.31];
- for(const wx of wheelX)for(const wz of [-W*.51,W*.51]){
-  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(q.wheel,q.wheel,.18,14),rubber);wheel.rotation.x=Math.PI/2;wheel.position.set(wx,q.wheel+.12,wz);g.add(wheel);
-  const hub=new THREE.Mesh(new THREE.CylinderGeometry(q.wheel*.43,q.wheel*.43,.19,12),trim);hub.rotation.x=Math.PI/2;hub.position.copy(wheel.position);g.add(hub);
- }
- if(kind==='utility'||kind==='transit'||kind==='cargo'){const sensor=new THREE.Mesh(new THREE.BoxGeometry(.48,.12,.38),trim);sensor.position.set(-L*.18,q.roof,0);g.add(sensor)}
- const marker=new THREE.Mesh(new THREE.BoxGeometry(.42,.035,.035),mat(0xc08a50,.55,.12));marker.position.set(-L*.18,q.height+.79,W*.505);g.add(marker);
- scene.add(g);
- movingTraffic.push({group:g,routeIndex,speed:Math.abs(speed),segment:0,progress:offset%1,direction:1,axis:'path'});
-}
-const fleet=[['sedan',0x566568],['utility',0x6d706b],['transit',0x46565a],['cargo',0x77776d],['pod',0x53615f],['sedan',0x817365],['utility',0x465459],['transit',0x626b68]];
-// Fleet spawning is deferred until after the replacement city has been added. The world reset below clears earlier scene objects.
 function walkingPedestrian(x,z,dir,color){
  person(x,z,color);const p=npcActors[npcActors.length-1];
  p.walking=true;p.group.userData.walking=true;
@@ -919,16 +866,7 @@ cityLoader.load(replacementCityUrl, gltf => {
   // Add the GLB without rewriting its authored materials or textures.
   scene.add(replacementCity);
 
-  // Spawn traffic AFTER the world reset and city load. Previously the fleet was
-  // created before the reset, then removed by scene.clear logic and movingTraffic.length=0.
-  // Routes use the normalized 200-unit city footprint, matching the current city transform.
-  for (let i = 0; i < vehicleRoutes.length; i++) {
-   const [kind, color] = fleet[i];
-   trafficCar(i, kind === 'transit' ? 3.1 : 4.4, color, kind, .08 + (i % 3) * .12);
-   const [kind2, color2] = fleet[(i + 3) % fleet.length];
-   trafficCar(i, kind2 === 'transit' ? 2.8 : 3.8, color2, kind2, .52 + (i % 2) * .1);
-  }
-  console.info('Dystopian traffic spawned:', movingTraffic.length);
+  // Vehicle traffic intentionally disabled. A road-matched vehicle GLB will be integrated separately.
 
   // Load the independently exported NPC pack using the exact same city normalization transform.
   // The NPC GLB contains characters only; no city geometry is loaded from this asset.
@@ -1039,5 +977,5 @@ cityLoader.load(replacementCityUrl, gltf => {
  const credit = document.querySelector('#worldCredit');
  if (credit) credit.textContent = 'CITY ASSET · LOAD ERROR';
 });
-let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;if(walking)updateWalk(dt);else controls.update();if(characterMixer)characterMixer.update(dt);if(crowdMixer)crowdMixer.update(dt);for(const n of npcAnimationMixers)n.mixer.update(dt);for(const c of crowdCharacters)if(c.mixer)c.mixer.update(dt);for(const c of crowdCharacters){if(!c.root)continue;const t=now/1000+c.phase;const moving=Math.sin(t*.42)>.12;if(c.walkAction&&c.idleAction&&moving!==c.walkActionActive){c.idleAction.fadeOut(.35);if(moving)c.walkAction.reset().fadeIn(.35).play();else c.idleAction.reset().fadeIn(.35).play();c.walkActionActive=moving;}const oldX=c.root.position.x,oldZ=c.root.position.z;c.root.position.x=c.baseX+Math.cos(t*.42)*c.patrolRadius;c.root.position.z=c.baseZ+Math.sin(t*.42)*.65;c.root.rotation.y=Math.atan2(c.root.position.x-oldX,c.root.position.z-oldZ);}for(const c of movingTraffic){const route=vehicleRoutes[c.routeIndex].points;let a=route[c.segment],b=route[(c.segment+1)%route.length];const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz)||1;c.progress+=c.speed*dt/length;if(c.progress>=1){c.progress=0;c.segment+=c.direction;if(c.segment>=route.length-1){c.segment=route.length-2;c.direction=-1}else if(c.segment<=0){c.segment=0;c.direction=1}}const from=c.direction>0?a:b,to=c.direction>0?b:a;c.group.position.y=.22;c.group.position.x=from[0]+(to[0]-from[0])*c.progress;c.group.position.z=from[1]+(to[1]-from[1])*c.progress;c.group.rotation.y=Math.atan2(-(to[1]-from[1]),to[0]-from[0]);}const nowSec=now/1000;for(const item of movingPedestrians){const route=item.route,total=route.length-1;item.progress=(item.progress+item.speed*dt*item.dir+1)%1;const scaled=item.progress*total,idx=Math.min(total-1,Math.floor(scaled)),t=scaled-idx,a=route[idx],b=route[idx+1],p=item.actor.group;p.position.x=a[0]+(b[0]-a[0])*t;p.position.z=a[1]+(b[1]-a[1])*t;p.position.y=.035+Math.abs(Math.sin(nowSec*3+idx))*.025;p.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);}renderer.render(scene,camera)}animate();
+let previousFrame=performance.now();function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;if(walking)updateWalk(dt);else controls.update();if(characterMixer)characterMixer.update(dt);if(crowdMixer)crowdMixer.update(dt);for(const n of npcAnimationMixers)n.mixer.update(dt);for(const c of crowdCharacters)if(c.mixer)c.mixer.update(dt);for(const c of crowdCharacters){if(!c.root)continue;const t=now/1000+c.phase;const moving=Math.sin(t*.42)>.12;if(c.walkAction&&c.idleAction&&moving!==c.walkActionActive){c.idleAction.fadeOut(.35);if(moving)c.walkAction.reset().fadeIn(.35).play();else c.idleAction.reset().fadeIn(.35).play();c.walkActionActive=moving;}const oldX=c.root.position.x,oldZ=c.root.position.z;c.root.position.x=c.baseX+Math.cos(t*.42)*c.patrolRadius;c.root.position.z=c.baseZ+Math.sin(t*.42)*.65;c.root.rotation.y=Math.atan2(c.root.position.x-oldX,c.root.position.z-oldZ);}const nowSec=now/1000;for(const item of movingPedestrians){const route=item.route,total=route.length-1;item.progress=(item.progress+item.speed*dt*item.dir+1)%1;const scaled=item.progress*total,idx=Math.min(total-1,Math.floor(scaled)),t=scaled-idx,a=route[idx],b=route[idx+1],p=item.actor.group;p.position.x=a[0]+(b[0]-a[0])*t;p.position.z=a[1]+(b[1]-a[1])*t;p.position.y=.035+Math.abs(Math.sin(nowSec*3+idx))*.025;p.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);}renderer.render(scene,camera)}animate();
 </script></body></html>
