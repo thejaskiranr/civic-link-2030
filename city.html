@@ -966,7 +966,7 @@ cityLoader.load(replacementCityUrl, gltf => {
     vehicle.position.set(placement.x / scale, 0, placement.z / scale);
     vehicleGroup.add(vehicle);
    }
-   scene.add(vehicleGroup);
+   overviewScene.add(vehicleGroup);
    console.info('Independent vehicle pack loaded:', {vehicles:vehicleGroup.children.length,sourceRoots:vehicleNames,scale});
    if (loadingLabel) loadingLabel.textContent = 'CITY + VEHICLES + NPCs LOADED';
   }, event => {
@@ -1061,7 +1061,7 @@ cityLoader.load(replacementCityUrl, gltf => {
     if(idle){const mixer=new THREE.AnimationMixer(clone);mixer.clipAction(idle).reset().play();extraNpcMixers.push(mixer)}
    }
    for(const mixer of extraNpcMixers) crowdCharacters.push({root:null,index:crowdCharacters.length,idleAction:null,mixer});
-   scene.add(npcScene);
+   overviewScene.add(npcScene);
    console.info('Independent NPC pack loaded:', {characters:roots.length,additionalClones:extraNpcMixers.length,animations:npcGltf.animations.length,scale});
    if (loadingLabel) loadingLabel.textContent = 'CITY + ' + roots.length + ' NPCs LOADED';
   }, event => {
