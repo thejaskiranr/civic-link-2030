@@ -866,7 +866,45 @@ cityLoader.load(replacementCityUrl, gltf => {
   // Add the GLB without rewriting its authored materials or textures.
   scene.add(replacementCity);
 
-  // Vehicle traffic intentionally disabled. A road-matched vehicle GLB will be integrated separately.
+  // Load the authored vehicle asset pack. City and NPC source GLBs remain untouched.
+  const vehicleLoader = new GLTFLoader();
+  const vehicleAssetUrl = 'https://raw.githubusercontent.com/thejaskiranr/civic-link-2030/main/civic_link_2030_vehicles_v1.glb?v=20261206-vehicles-v1';
+  vehicleLoader.load(vehicleAssetUrl, vehicleGltf => {
+   const vehicleNames = ['Vehicle_Sedan','Vehicle_SUV','Vehicle_DeliveryVan','Vehicle_CityBus','Vehicle_Utility'];
+   const vehiclePlacements = [
+    {name:'Vehicle_Sedan',x:-42,z:-42,yaw:Math.PI/4},
+    {name:'Vehicle_SUV',x:-18,z:-18,yaw:Math.PI/4},
+    {name:'Vehicle_DeliveryVan',x:18,z:18,yaw:Math.PI/4},
+    {name:'Vehicle_CityBus',x:42,z:42,yaw:Math.PI/4},
+    {name:'Vehicle_Utility',x:0,z:0,yaw:-Math.PI/4}
+   ];
+   const vehicleGroup = new THREE.Group();
+   vehicleGroup.name = 'Civic_Link_Independent_Vehicle_Pack';
+   vehicleGroup.scale.setScalar(scale);
+   for (const placement of vehiclePlacements) {
+    const source = vehicleGltf.scene.getObjectByName(placement.name);
+    if (!source) { console.warn('Vehicle root missing:', placement.name); continue; }
+    const vehicle = source.clone(true);
+    vehicle.name = placement.name + '_CityInstance';
+    // The source GLB stores the five models in a presentation lineup. Remove
+    // those lineup offsets before positioning the individual vehicle instance.
+    vehicle.position.set(0, 0, 0);
+    vehicle.rotation.set(0, placement.yaw, 0);
+    vehicle.traverse(node => {
+     if (node.isMesh) { node.castShadow = true; node.receiveShadow = true; }
+    });
+    vehicle.position.set(placement.x / scale, 0, placement.z / scale);
+    vehicleGroup.add(vehicle);
+   }
+   scene.add(vehicleGroup);
+   console.info('Independent vehicle pack loaded:', {vehicles:vehicleGroup.children.length,sourceRoots:vehicleNames,scale});
+   if (loadingLabel) loadingLabel.textContent = 'CITY + VEHICLES + NPCs LOADED';
+  }, event => {
+   if (loadingLabel && event.total) loadingLabel.textContent = 'LOADING VEHICLES · ' + Math.round(event.loaded / event.total * 100) + '%';
+  }, error => {
+   console.error('Vehicle GLB failed to load:', error);
+   if (loadingLabel) loadingLabel.textContent = 'CITY LOADED · VEHICLE PACK FAILED';
+  });
 
   // Load the independently exported NPC pack using the exact same city normalization transform.
   // The NPC GLB contains characters only; no city geometry is loaded from this asset.
