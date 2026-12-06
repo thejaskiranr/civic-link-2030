@@ -314,15 +314,15 @@ body.gameplay-active .masthead,body.gameplay-active .nav{display:none!important;
 .sectionA::-webkit-scrollbar{display:none}
 .sectionA .a-progress{position:fixed;z-index:19;top:0;left:0;right:0;height:54px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#05090de8,#05090d00);font:9px 'IBM Plex Mono';letter-spacing:.17em;color:#d8e0df;pointer-events:none}
 .sectionA .a-progress i{position:absolute;left:0;bottom:0;width:0;height:2px;background:#d84a3f;transition:width .35s}
-.sectionA .a-story{position:relative;min-height:1200vh}
-.sectionA .a-visual{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#080d12}
+.sectionA .a-story{position:relative;min-height:0}
+.sectionA .a-visual{position:sticky;top:0;height:100vh;width:100%;margin-bottom:-100vh;overflow:hidden;background:#080d12;z-index:1}
 .sectionA .a-image{position:absolute;inset:0;opacity:0;transform:scale(1.09);transition:opacity 1.15s cubic-bezier(.2,.7,.2,1),transform 7s cubic-bezier(.16,.7,.2,1);will-change:opacity,transform}
 .sectionA .a-image.is-active{opacity:1;transform:scale(1.015)}
 .sectionA .a-image img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:saturate(.82) contrast(1.08) brightness(.76)}
 .sectionA .a-image[data-frame="1"] img{filter:saturate(.82) contrast(1.02) brightness(.9)}
 .sectionA .a-grain{position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
 .sectionA .a-vignette{position:absolute;inset:0;background:linear-gradient(90deg,#03070bd9 0%,#03070b91 40%,#03070b08 100%),linear-gradient(0deg,#03070b8c 0%,transparent 45%,#03070b38 100%);pointer-events:none}
-.sectionA .a-chapters{position:absolute;inset:0;z-index:2}
+.sectionA .a-chapters{position:relative;z-index:2}
 .sectionA .a-chapter{height:100vh;min-height:620px;display:flex;align-items:center;padding:90px clamp(28px,9vw,150px);position:relative;pointer-events:none}
 .sectionA .a-copy{width:min(620px,60vw);opacity:.16;transform:translate3d(0,35px,0);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1);color:#f1f2ef}
 .sectionA .a-chapter.is-current .a-copy{opacity:1;transform:translate3d(0,0,0)}
@@ -618,8 +618,11 @@ window.initExplodedViewer=()=>{const canvas=document.querySelector('.exploded-ca
  const update=()=>{
   raf=0;
   const max=Math.max(1,root.scrollHeight-root.clientHeight);
-  const progress=Math.max(0,Math.min(1,root.scrollTop/max));
-  activate(Math.min(11,Math.floor(progress*12)));
+  const current=Math.max(0,Math.min(max,root.scrollTop));
+  const progress=current/max;
+  const chapterHeight=Math.max(1,chapters[0].getBoundingClientRect().height);
+  const chapterIndex=Math.min(11,Math.floor((current+root.clientHeight*.5)/chapterHeight));
+  activate(chapterIndex);
   if(bar)bar.style.width=(progress*100)+'%';
  };
  const requestUpdate=()=>{if(!raf)raf=requestAnimationFrame(update)};
