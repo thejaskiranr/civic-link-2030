@@ -308,6 +308,33 @@ body.gameplay-active .masthead,body.gameplay-active .nav{display:none!important;
 .sectionD .network-board img{width:100%;max-height:330px;object-fit:contain;display:block;background:#101c22}
 @media(max-width:760px){.sectionD .form-photo{height:300px}.sectionD .energy-module-image{height:120px}.sectionD .network-board img{max-height:220px}}
 
+
+/* SECTION A — cinematic 12-chapter scroll narrative */
+.sectionA{background:#05090d!important;color:#f0f1ef;overflow-y:auto!important;overflow-x:hidden;scroll-behavior:smooth;scrollbar-width:none}
+.sectionA::-webkit-scrollbar{display:none}
+.sectionA .a-progress{position:fixed;z-index:19;top:0;left:0;right:0;height:54px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#05090de8,#05090d00);font:9px 'IBM Plex Mono';letter-spacing:.17em;color:#d8e0df;pointer-events:none}
+.sectionA .a-progress i{position:absolute;left:0;bottom:0;width:0;height:2px;background:#d84a3f;transition:width .35s}
+.sectionA .a-story{position:relative;min-height:1200vh}
+.sectionA .a-visual{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#080d12}
+.sectionA .a-image{position:absolute;inset:0;opacity:0;transform:scale(1.09);transition:opacity 1.15s cubic-bezier(.2,.7,.2,1),transform 7s cubic-bezier(.16,.7,.2,1);will-change:opacity,transform}
+.sectionA .a-image.is-active{opacity:1;transform:scale(1.015)}
+.sectionA .a-image img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:saturate(.82) contrast(1.08) brightness(.76)}
+.sectionA .a-image[data-frame="1"] img{filter:saturate(.82) contrast(1.02) brightness(.9)}
+.sectionA .a-grain{position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.sectionA .a-vignette{position:absolute;inset:0;background:linear-gradient(90deg,#03070bd9 0%,#03070b91 40%,#03070b08 100%),linear-gradient(0deg,#03070b8c 0%,transparent 45%,#03070b38 100%);pointer-events:none}
+.sectionA .a-chapters{position:absolute;inset:0;z-index:2}
+.sectionA .a-chapter{height:100vh;min-height:620px;display:flex;align-items:center;padding:90px clamp(28px,9vw,150px);position:relative;pointer-events:none}
+.sectionA .a-copy{width:min(620px,60vw);opacity:.16;transform:translate3d(0,35px,0);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1);color:#f1f2ef}
+.sectionA .a-chapter.is-current .a-copy{opacity:1;transform:translate3d(0,0,0)}
+.sectionA .a-kicker{display:block;font:10px 'IBM Plex Mono';letter-spacing:.2em;color:#ff7568;margin-bottom:28px}
+.sectionA .a-copy h1,.sectionA .a-copy h2{font-size:clamp(54px,8.8vw,124px);line-height:.88;letter-spacing:-.075em;font-weight:500;margin:0 0 26px;color:#f4f3ee;text-wrap:balance}
+.sectionA .a-copy p{font-size:clamp(15px,1.5vw,19px);line-height:1.75;color:#d2d6d3;max-width:490px;margin:0}
+.sectionA .a-scroll{display:inline-block;margin-top:52px;font:9px 'IBM Plex Mono';letter-spacing:.17em;color:#f0b2a9}
+.sectionA .a-enter{pointer-events:auto;display:inline-flex;gap:35px;align-items:center;margin-top:42px;padding:17px 22px;border:1px solid #f0796b;color:#fff;text-decoration:none;font:10px 'IBM Plex Mono';letter-spacing:.15em;transition:background .3s,color .3s}
+.sectionA .a-enter:hover{background:#f0796b;color:#080d12}
+.sectionA .a-enter span{font-size:18px}
+@media(max-width:760px){.sectionA .a-progress{padding:0 16px}.sectionA .a-chapter{padding:80px 25px;min-height:560px}.sectionA .a-copy{width:92vw}.sectionA .a-copy h1,.sectionA .a-copy h2{font-size:clamp(48px,14vw,82px)}.sectionA .a-image img{object-position:58% center}.sectionA .a-vignette{background:linear-gradient(90deg,#03070bdc,#03070b6c 75%,#03070b30),linear-gradient(0deg,#03070b80,transparent 55%)}}
+@media(prefers-reduced-motion:reduce){.sectionA .a-image,.sectionA .a-copy{transition:none}.sectionA .a-image{transform:none}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"}}</script>
@@ -316,7 +343,40 @@ body.gameplay-active .masthead,body.gameplay-active .nav{display:none!important;
 <div id="deck">
 <header class="masthead"><div class="eyebrow">A speculative world · 2030</div><strong>CIVIC LINK / WORLD EXPLORER</strong></header>
 <nav class="nav" aria-label="Project sections"><span class="navLabel">SECTIONS</span><button type="button" data-section="A" onclick="window.civicShowSection(&quot;A&quot;)">A</button><button type="button" data-section="B" onclick="window.civicShowSection(&quot;B&quot;)">B</button><button type="button" data-section="C" onclick="window.civicShowSection(&quot;C&quot;)">C</button><button type="button" data-section="D" class="active" onclick="window.civicShowSection(&quot;D&quot;)">D</button><button type="button" data-section="E" onclick="window.civicShowSection(&quot;E&quot;)">E</button></nav>
-<section class="section sectionA" id="section-A"><div class="wrap"><div class="heroGrid"><div><div class="kicker">A / Future Vision Statement</div><h1>A connected world.<br>A traceable society.</h1><p class="lead">In 2030, identity is no longer something people carry. It is something they are connected to. Civic Link connects citizens to public services, emergency systems and everyday urban life.</p></div><div class="heroAside"><div class="kicker">The central question</div><p class="question">Can people be reachable when they need help, without being permanently visible to everyone?</p><p class="mono">NIFT M.DES · SMART TOOLS FOR DESIGN</p></div></div><div class="rule"></div><div class="grid"><article class="card"><div class="mono">01 / Context</div><h3>The promise of connection</h3><p>Fragmented identity, delayed emergency response and disconnected public services create the conditions for a nationwide civic infrastructure.</p></article><article class="card"><div class="mono">02 / Design intent</div><h3>Convenience has a cost</h3><p>Civic Link makes people easier to identify, serve and locate. The same capability creates new questions about privacy, authority and personal freedom.</p></article></div></div></section>
+<section class="section sectionA" id="section-A">
+ <div class="a-progress"><span> A / FUTURE VISION</span><i></i><b>01 — 12</b></div>
+ <div class="a-story">
+  <div class="a-visual" aria-hidden="true">
+   <div class="a-image is-active" data-frame="1"><img src="section-a-frame-01.jpg" alt=""></div>
+   <div class="a-image" data-frame="2"><img src="section-a-frame-02.jpg" alt=""></div>
+   <div class="a-image" data-frame="3"><img src="section-a-frame-03.jpg" alt=""></div>
+   <div class="a-image" data-frame="4"><img src="section-a-frame-04.jpg" alt=""></div>
+   <div class="a-image" data-frame="5"><img src="section-a-frame-05.jpg" alt=""></div>
+   <div class="a-image" data-frame="6"><img src="section-a-frame-06.jpg" alt=""></div>
+   <div class="a-image" data-frame="7"><img src="section-a-frame-07.jpg" alt=""></div>
+   <div class="a-image" data-frame="8"><img src="section-a-frame-08.jpg" alt=""></div>
+   <div class="a-image" data-frame="9"><img src="section-a-frame-09.jpg" alt=""></div>
+   <div class="a-image" data-frame="10"><img src="section-a-frame-10.jpg" alt=""></div>
+   <div class="a-image" data-frame="11"><img src="section-a-frame-11.jpg" alt=""></div>
+   <div class="a-image" data-frame="12"><img src="section-a-frame-12.jpg" alt=""></div>
+   <div class="a-grain"></div><div class="a-vignette"></div>
+  </div>
+  <div class="a-chapters">
+   <article class="a-chapter is-current" data-frame="1"><div class="a-copy"><span class="a-kicker">01 / THE PROMISE · 2030</span><h1>A city<br>connected.</h1><p>A future built on access, speed and seamless identity. Every service within reach. Every citizen part of one civic network.</p><span class="a-scroll">SCROLL TO ENTER THE CITY ↓</span></div></article>
+   <article class="a-chapter" data-frame="2"><div class="a-copy"><span class="a-kicker">02 / THE TURN</span><h2>But connection<br>has a shadow.</h2><p>The skyline remains. The promise changes. A system designed to protect can also become a system that watches.</p></div></article>
+   <article class="a-chapter" data-frame="3"><div class="a-copy"><span class="a-kicker">03 / THE VIEW</span><h2>Seen from<br>the inside.</h2><p>The city is no longer just a place to live. It is an environment that observes, records and responds.</p></div></article>
+   <article class="a-chapter" data-frame="4"><div class="a-copy"><span class="a-kicker">04 / THE SYSTEM</span><h2>People become<br>part of the network.</h2><p>Work, movement and access begin to pass through connected infrastructure. Convenience becomes the default.</p></div></article>
+   <article class="a-chapter" data-frame="5"><div class="a-copy"><span class="a-kicker">05 / THE HUMAN COST</span><h2>What gets<br>discarded?</h2><p>When systems define what matters, people who fall outside the model risk becoming invisible in a different way.</p></div></article>
+   <article class="a-chapter" data-frame="6"><div class="a-copy"><span class="a-kicker">06 / ISOLATION</span><h2>Connected to all.<br>Close to none.</h2><p>A network can locate a person. It cannot guarantee that someone will be there for them.</p></div></article>
+   <article class="a-chapter" data-frame="7"><div class="a-copy"><span class="a-kicker">07 / IDENTITY</span><h2>Your identity<br>becomes infrastructure.</h2><p>Documents give way to persistent digital credentials. Identity becomes easier to verify, and harder to leave behind.</p></div></article>
+   <article class="a-chapter" data-frame="8"><div class="a-copy"><span class="a-kicker">08 / CONFLICT</span><h2>When the system<br>meets reality.</h2><p>Crime, emergencies and human behaviour do not follow clean data models. Every intervention carries consequences.</p></div></article>
+   <article class="a-chapter" data-frame="9"><div class="a-copy"><span class="a-kicker">09 / POWER</span><h2>Who controls<br>the signal?</h2><p>Safety tools can become instruments of power. The question is not only who can access the network, but who can challenge them.</p></div></article>
+   <article class="a-chapter" data-frame="10"><div class="a-copy"><span class="a-kicker">10 / AUTHORITY</span><h2>Access becomes<br>authority.</h2><p>Institutions gain new ways to act. Oversight, accountability and limits must evolve with that power.</p></div></article>
+   <article class="a-chapter" data-frame="11"><div class="a-copy"><span class="a-kicker">11 / THE DECISION</span><h2>Progress needs<br>boundaries.</h2><p>A connected society must decide what it will protect, what it will expose and what it will never automate.</p></div></article>
+   <article class="a-chapter" data-frame="12"><div class="a-copy"><span class="a-kicker">12 / THE REVEAL</span><h2>Everyone is<br>within the grid.</h2><p>Civic Link imagines a city where identity and location are connected. The design challenge is making that connection useful without making freedom conditional.</p><a class="a-enter" href="#B" onclick="civicShowSection('B');return false">ENTER CIVIC LINK <span>↗</span></a></div></article>
+  </div>
+ </div>
+</section>
 <section class="section sectionB" id="section-B"><iframe id="cityFrame" src="city.html" title="Existing Civic Link interactive city" loading="eager"></iframe></section>
 <section class="section sectionC" id="section-C"><div class="wrap"><div class="kicker">C / Future Experience</div><h2>A day in the life.<br>James Bond, 2030.</h2><p class="lead">A storyboard following one citizen through an ordinary day inside a society connected by Civic Link.</p><div class="storyGrid"><article class="story"><b>FRAME 01 · MORNING</b><div><h3>Identity without documents</h3><p>James enters a connected public facility. His Civic Node enables an authorised identity check.</p></div></article><article class="story"><b>FRAME 02 · MIDDAY</b><div><h3>A person becomes an address</h3><p>A temporary code is generated for a delivery. The service provider receives only what it needs.</p></div></article><article class="story"><b>FRAME 03 · AFTERNOON</b><div><h3>The connected city</h3><p>Identity verification becomes almost invisible across transport, public spaces and commerce.</p></div></article><article class="story"><b>FRAME 04 · EVENING</b><div><h3>The other side of connection</h3><p>A public notice explains that authorised agencies can request protected identity and location information.</p></div></article><article class="story"><b>FRAME 05 · NIGHT</b><div><h3>Optional privacy</h3><p>James disables optional sharing with commercial services and ordinary contacts.</p></div></article><article class="story"><b>FRAME 06 · CONFLICT</b><div><h3>Always connected</h3><p>He cannot disconnect the mandatory Civic Node from the national infrastructure.</p></div></article></div></div></section>
 <section class="section sectionD active" id="section-D">
@@ -538,4 +598,24 @@ window.addEventListener('load',()=>{
 window.initExplodedViewer=()=>{const canvas=document.querySelector('.exploded-canvas');if(!canvas||!window.THREE||!window.GLTFLoader)return;try{const T=window.THREE;const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));const scene=new T.Scene();const camera=new T.PerspectiveCamera(34,1,.1,100);camera.position.set(0,0,7);scene.add(new T.AmbientLight(0xc9f4fa,1.8));const key=new T.DirectionalLight(0xffffff,2.8);key.position.set(3,4,5);scene.add(key);const rim=new T.PointLight(0x50d5e8,12,14);rim.position.set(-3,-2,3);scene.add(rim);const root=new T.Group();scene.add(root);let dragging=false,px=0,py=0;canvas.addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!dragging)return;root.rotation.y+=(e.clientX-px)*.009;root.rotation.x+=(e.clientY-py)*.009;px=e.clientX;py=e.clientY});const stop=()=>dragging=false;canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);const resize=()=>{const w=canvas.clientWidth||480,h=canvas.clientHeight||280;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);resize();new window.GLTFLoader().load('EXPLODED.glb',g=>{const obj=g.scene;obj.updateMatrixWorld(true);const box=new T.Box3().setFromObject(obj),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());obj.position.sub(center);obj.scale.setScalar(4.4/(Math.max(size.x,size.y,size.z)||1));obj.traverse(o=>{if(o.isMesh&&o.material){o.material.side=T.DoubleSide;if(o.material.roughness!==undefined)o.material.roughness=Math.min(o.material.roughness??.4,.5)}});root.add(obj);canvas.dataset.loaded='true'},undefined,e=>{console.error('EXPLODED.glb failed',e);canvas.dataset.error='true'});const tick=()=>{if(!dragging)root.rotation.y+=.002;renderer.render(scene,camera);requestAnimationFrame(tick)};tick()}catch(e){console.error('Exploded viewer init failed',e)}};
 </script>
 
+
+/* Section A scroll choreography — scoped to A only */
+(()=>{
+ const root=document.getElementById('section-A');if(!root)return;
+ const chapters=[...root.querySelectorAll('.a-chapter')],frames=[...root.querySelectorAll('.a-image')],bar=root.querySelector('.a-progress i'),counter=root.querySelector('.a-progress b');
+ const activate=(n)=>{
+  frames.forEach((f,i)=>f.classList.toggle('is-active',i===n));
+  chapters.forEach((s,i)=>s.classList.toggle('is-current',i===n));
+  if(counter)counter.textContent=String(n+1).padStart(2,'0')+' — 12';
+ };
+ const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){const n=chapters.indexOf(e.target);activate(n)}});
+ },{root,threshold:.58});
+ chapters.forEach(s=>io.observe(s));
+ root.addEventListener('scroll',()=>{
+  const max=root.scrollHeight-root.clientHeight;
+  if(bar)bar.style.width=(max>0?root.scrollTop/max*100:0)+'%';
+ },{passive:true});
+ activate(0);
+})();
 </body></html>
