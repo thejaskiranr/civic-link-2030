@@ -629,7 +629,7 @@ function trafficCar(routeIndex,speed,color,kind='sedan',offset=0){
  movingTraffic.push({group:g,routeIndex,speed:Math.abs(speed),segment:0,progress:offset%1,direction:1,axis:'path'});
 }
 const fleet=[['sedan',0x566568],['utility',0x6d706b],['transit',0x46565a],['cargo',0x77776d],['pod',0x53615f],['sedan',0x817365],['utility',0x465459],['transit',0x626b68]];
-for(let i=0;i<vehicleRoutes.length;i++){const [kind,color]=fleet[i];trafficCar(i,kind==='transit'?3.1:4.4,color,kind,.08+(i%3)*.12);const [kind2,color2]=fleet[(i+3)%fleet.length];trafficCar(i,kind2==='transit'?2.8:3.8,color2,kind2,.52+(i%2)*.1)}
+// Fleet spawning is deferred until after the replacement city has been added. The world reset below clears earlier scene objects.
 function walkingPedestrian(x,z,dir,color){
  person(x,z,color);const p=npcActors[npcActors.length-1];
  p.walking=true;p.group.userData.walking=true;
@@ -915,6 +915,17 @@ cityLoader.load(replacementCityUrl, gltf => {
   });
   // Add the GLB without rewriting its authored materials or textures.
   scene.add(replacementCity);
+
+  // Spawn traffic AFTER the world reset and city load. Previously the fleet was
+  // created before the reset, then removed by scene.clear logic and movingTraffic.length=0.
+  // Routes use the normalized 200-unit city footprint, matching the current city transform.
+  for (let i = 0; i < vehicleRoutes.length; i++) {
+   const [kind, color] = fleet[i];
+   trafficCar(i, kind === 'transit' ? 3.1 : 4.4, color, kind, .08 + (i % 3) * .12);
+   const [kind2, color2] = fleet[(i + 3) % fleet.length];
+   trafficCar(i, kind2 === 'transit' ? 2.8 : 3.8, color2, kind2, .52 + (i % 2) * .1);
+  }
+  console.info('Dystopian traffic spawned:', movingTraffic.length);
 
   // Load the independently exported NPC pack using the exact same city normalization transform.
   // The NPC GLB contains characters only; no city geometry is loaded from this asset.
