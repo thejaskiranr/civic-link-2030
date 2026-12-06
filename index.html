@@ -838,7 +838,7 @@ const cycleSeconds=1,cycleStart=performance.now();const fixedDaySky=new THREE.Co
 function updateDayCycle(now){scene.background.copy(fixedDaySky);scene.fog.color.copy(fixedDaySky);sun.intensity=0.78;sun.color.setHex(0xffffff);sun.position.set(-42,92,28);scene.children.filter(o=>o.isHemisphereLight).forEach(o=>{o.intensity=0.48;o.color.setHex(0xdce5e3);o.groundColor.setHex(0x555d5b)});renderer.toneMappingExposure=0.78;windowOff.emissiveIntensity=.05;windowWarm.emissiveIntensity=.08;warning.emissiveIntensity=.22;const el=document.querySelector('#timeOfDay');if(el)el.textContent='DAYLIGHT · 12:00'}
 // NEW WORLD RESET: remove the complete legacy city environment while preserving Civic Link systems.
 const cityLoader = new GLTFLoader();
-const replacementCityUrl = 'https://raw.githubusercontent.com/thejaskiranr/civic-link-2030/main/civic_link_2030_city.glb?v=20261206';
+const replacementCityUrl = 'https://raw.githubusercontent.com/thejaskiranr/civic-link-2030/main/civic_link_2030_city_v2.glb?v=20261206';
 const loadingLabel = document.querySelector('#loading');
 if (loadingLabel) loadingLabel.textContent = 'CLEARING OLD WORLD · LOADING NEW CITY…';
 
