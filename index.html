@@ -486,7 +486,7 @@ window.addEventListener('message',event=>{
  if(event.data?.type==='CIVIC_LINK_GAMEPLAY')document.body.classList.toggle('gameplay-active',event.data.active===true);
 });
 
-// Section A / scroll-linked cinematic sequence. Scoped exclusively to A.
+// Section A: window-scroll-driven image sequence and visible chapter text.
 (()=>{
  const root=document.getElementById('section-A');
  if(!root)return;
@@ -500,7 +500,6 @@ window.addEventListener('message',event=>{
  const index=narrative?.querySelector('.a-narrative-index');
  const title=narrative?.querySelector('h1');
  const body=narrative?.querySelector('p');
- // Frame 1 is the cover. Frames 2–12 follow the exact supplied image order.
  const stories=[
   null,
   ['02 / THE NEW NORMAL','A city built around AI.','By 2030, artificial intelligence is woven into the city’s infrastructure, services and everyday decisions.'],
@@ -520,40 +519,43 @@ window.addEventListener('message',event=>{
   n=Math.max(0,Math.min(frames.length-1,n));
   if(n===active)return;
   active=n;
-  if(cover){cover.classList.toggle('is-leaving',n!==0);cover.style.visibility=n===0?'visible':'hidden';}
-  if(n===0)narrative?.classList.remove('is-visible');
+  if(cover){cover.style.opacity=n===0?'1':'0';cover.style.visibility=n===0?'visible':'hidden';}
+  if(n===0){narrative?.classList.remove('is-visible');}
   else{
    const s=stories[n];
-   if(s&&narrative){index.textContent=s[0];title.textContent=s[1];body.textContent=s[2];narrative.classList.add('is-visible');}
+   if(s&&narrative&&index&&title&&body){
+    index.textContent=s[0];title.textContent=s[1];body.textContent=s[2];
+    narrative.classList.add('is-visible');
+   }
   }
   if(counter){const spans=counter.querySelectorAll('span');if(spans[0])spans[0].textContent=String(n+1).padStart(2,'0');}
   if(cue)cue.innerHTML=n===frames.length-1?'END OF STORY <span>✓</span>':'SCROLL TO EXPLORE <span>↓</span>';
  };
  const update=()=>{
   raf=0;
-  const max=Math.max(1,root.scrollHeight-root.clientHeight);
-  const p=Math.max(0,Math.min(1,root.scrollTop/max));
+  // The document scrolls; .a-story is a tall track with a sticky viewport.
+  const track=root.querySelector('.a-story');
+  const rect=track.getBoundingClientRect();
+  const max=Math.max(1,track.offsetHeight-window.innerHeight);
+  const p=Math.max(0,Math.min(1,-rect.top/max));
   const position=p*(frames.length-1);
-  const from=Math.floor(position);
-  const mix=position-from;
-  const to=Math.min(frames.length-1,from+1);
+  const from=Math.floor(position),mix=position-from,to=Math.min(frames.length-1,from+1);
   frames.forEach((img,i)=>{
    const opacity=i===from?1-mix:(i===to?mix:0);
    img.style.opacity=String(opacity);
-   // Tiny lateral camera drift only. No scale-up or random zoom.
-   const drift=(i===from?mix:(i===to?1-mix:0))*.22;
-   img.style.transform='translate3d('+drift+'%,0,0)';
+   img.style.transform='translate3d(0,0,0)';
    img.style.zIndex=(i===from||i===to)?'2':'0';
   });
-  setActive(Math.min(frames.length-1,Math.round(position)));
+  setActive(Math.round(position));
   if(vignette)vignette.style.opacity=String(Math.max(0,1-position));
   if(progress)progress.style.width=(p*100)+'%';
  };
- root.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(update);},{passive:true});
- window.addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(update);},{passive:true});
+ const requestUpdate=()=>{if(!raf)raf=requestAnimationFrame(update);};
+ window.addEventListener('scroll',requestUpdate,{passive:true});
+ window.addEventListener('resize',requestUpdate,{passive:true});
  frames.forEach(img=>{img.loading='eager';img.decoding='async';});
- window.civicResetSectionA=()=>{root.scrollTop=0;setActive(0);update();};
- setActive(0);update();
+ window.civicResetSectionA=()=>{setActive(0);requestUpdate();};
+ setActive(0);requestUpdate();
 })();
 window.civicShowSection=function(letter){
  const valid=['A','B','C','D','E'];if(!valid.includes(letter))return;
