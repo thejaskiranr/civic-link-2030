@@ -486,7 +486,7 @@ window.addEventListener('message',event=>{
  if(event.data?.type==='CIVIC_LINK_GAMEPLAY')document.body.classList.toggle('gameplay-active',event.data.active===true);
 });
 
-// Section A: window-scroll-driven image sequence and visible chapter text.
+// Section A: scroll within the active section panel (the site shell locks body scroll).
 (()=>{
  const root=document.getElementById('section-A');
  if(!root)return;
@@ -520,24 +520,18 @@ window.addEventListener('message',event=>{
   if(n===active)return;
   active=n;
   if(cover){cover.style.opacity=n===0?'1':'0';cover.style.visibility=n===0?'visible':'hidden';}
-  if(n===0){narrative?.classList.remove('is-visible');}
+  if(n===0)narrative?.classList.remove('is-visible');
   else{
    const s=stories[n];
-   if(s&&narrative&&index&&title&&body){
-    index.textContent=s[0];title.textContent=s[1];body.textContent=s[2];
-    narrative.classList.add('is-visible');
-   }
+   if(s&&narrative&&index&&title&&body){index.textContent=s[0];title.textContent=s[1];body.textContent=s[2];narrative.classList.add('is-visible');}
   }
   if(counter){const spans=counter.querySelectorAll('span');if(spans[0])spans[0].textContent=String(n+1).padStart(2,'0');}
   if(cue)cue.innerHTML=n===frames.length-1?'END OF STORY <span>✓</span>':'SCROLL TO EXPLORE <span>↓</span>';
  };
  const update=()=>{
   raf=0;
-  // The document scrolls; .a-story is a tall track with a sticky viewport.
-  const track=root.querySelector('.a-story');
-  const rect=track.getBoundingClientRect();
-  const max=Math.max(1,track.offsetHeight-window.innerHeight);
-  const p=Math.max(0,Math.min(1,-rect.top/max));
+  const max=Math.max(1,root.scrollHeight-root.clientHeight);
+  const p=Math.max(0,Math.min(1,root.scrollTop/max));
   const position=p*(frames.length-1);
   const from=Math.floor(position),mix=position-from,to=Math.min(frames.length-1,from+1);
   frames.forEach((img,i)=>{
@@ -551,10 +545,10 @@ window.addEventListener('message',event=>{
   if(progress)progress.style.width=(p*100)+'%';
  };
  const requestUpdate=()=>{if(!raf)raf=requestAnimationFrame(update);};
- window.addEventListener('scroll',requestUpdate,{passive:true});
+ root.addEventListener('scroll',requestUpdate,{passive:true});
  window.addEventListener('resize',requestUpdate,{passive:true});
  frames.forEach(img=>{img.loading='eager';img.decoding='async';});
- window.civicResetSectionA=()=>{setActive(0);requestUpdate();};
+ window.civicResetSectionA=()=>{root.scrollTop=0;setActive(0);requestUpdate();};
  setActive(0);requestUpdate();
 })();
 window.civicShowSection=function(letter){
