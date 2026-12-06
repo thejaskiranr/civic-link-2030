@@ -880,7 +880,25 @@ cityLoader.load(replacementCityUrl, gltf => {
   if (o.isMesh) {
    o.castShadow = true;
    o.receiveShadow = true;
-   if (o.material && o.material.map) o.material.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+   const tuneMaterial = source => {
+    const material = source.clone();
+    if (material.map) material.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    // The exported ground/podium atlas is still too close to white in the browser.
+    // Gently neutralise near-white base colours without flattening darker tower materials.
+    if (material.color) {
+     const c = material.color;
+     const luminance = 0.2126*c.r + 0.7152*c.g + 0.0722*c.b;
+     const label = (material.name || '').toLowerCase();
+     const isGlass = /glass|window|glazing/.test(label);
+     if (luminance > 0.78 && !isGlass) {
+      const factor = luminance > 0.94 ? 0.58 : 0.70;
+      c.multiplyScalar(factor);
+      material.needsUpdate = true;
+     }
+    }
+    return material;
+   };
+   o.material = Array.isArray(o.material) ? o.material.map(tuneMaterial) : tuneMaterial(o.material);
   }
  });
  scene.add(replacementCity);
