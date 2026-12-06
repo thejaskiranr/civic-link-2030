@@ -128,11 +128,11 @@ import * as SkeletonUtils from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examp
 const mount=document.querySelector('#viewport');
 let characterMixer=null,characterActions={},activeCharacterAction='',npcPrototype=null,npcClips=[]; // Shared scene actors are declared before procedural city population.
 const npcActors=[];const npcAnimationMixers=[]; // Declared before early scene population calls person().
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x747b7c);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9eafb5);scene.fog=new THREE.Fog(0x9eafb5,155,330);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,500);camera.position.set(78,72,94);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));renderer.setSize(innerWidth,innerHeight);mount.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;mount.appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.maxPolarAngle=Math.PI*.48;controls.minDistance=22;controls.maxDistance=145;controls.target.set(0,5,0);
-// No website-created scene lights; preserve GLB-authored data.
+// Lighting is restored after the legacy world reset so it remains active with the replacement GLB.
 const mat=(c,r=.82,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 const ground= new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0x66747a));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
 const grid=new THREE.GridHelper(200,50,0x42545b,0x52636a);grid.position.y=-.08;grid.material.transparent=true;grid.material.opacity=.24;scene.add(grid);
@@ -825,7 +825,7 @@ setTimeout(()=>{document.querySelector('#loading').style.opacity=0;setTimeout(()
 // No simulated time-of-day or animated lighting. The city uses one fixed neutral setup.
 // NEW WORLD RESET: remove the complete legacy city environment while preserving Civic Link systems.
 const cityLoader = new GLTFLoader();
-const replacementCityUrl = 'https://raw.githubusercontent.com/thejaskiranr/civic-link-2030/main/civic_link_2030_city_v2.glb?v=20261206';
+const replacementCityUrl = 'https://raw.githubusercontent.com/thejaskiranr/civic-link-2030/main/civic_link_2030_city_v3.glb?v=20261206-final';
 const loadingLabel = document.querySelector('#loading');
 if (loadingLabel) loadingLabel.textContent = 'CLEARING OLD WORLD · LOADING NEW CITY…';
 
@@ -840,6 +840,28 @@ const preservedWorldObjects = new Set([
 for (const object of [...scene.children]) {
  if (!preservedWorldObjects.has(object)) scene.remove(object);
 }
+
+// RESTORED DAYLIGHT RIG — website-side only; GLB materials and embedded textures remain untouched.
+// Soft sky/ground fill keeps shaded facades readable; directional daylight restores shape and depth.
+const cityHemisphere = new THREE.HemisphereLight(0xe8f0ed, 0x59645e, 1.65);
+scene.add(cityHemisphere);
+const citySun = new THREE.DirectionalLight(0xfff0d9, 2.35);
+citySun.position.set(-85, 125, 75);
+citySun.castShadow = true;
+citySun.shadow.mapSize.set(1024, 1024);
+citySun.shadow.camera.left = -125;
+citySun.shadow.camera.right = 125;
+citySun.shadow.camera.top = 125;
+citySun.shadow.camera.bottom = -125;
+citySun.shadow.camera.near = 1;
+citySun.shadow.camera.far = 320;
+citySun.shadow.bias = -0.00018;
+citySun.shadow.normalBias = 0.025;
+scene.add(citySun);
+const cityFill = new THREE.DirectionalLight(0xc9dce8, 0.48);
+cityFill.position.set(95, 65, -90);
+scene.add(cityFill);
+
 // Clear old-world collision, click and ambient population data. Gameplay logic and UI remain.
 solidStructures.length = 0;
 clickable.length = 0;
@@ -865,7 +887,11 @@ cityLoader.load(replacementCityUrl, gltf => {
  const scale = 200 / span;
  replacementCity.scale.setScalar(scale);
  replacementCity.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale);
- // Add the GLB without rewriting its authored materials or textures.
+ // Restore shadow participation without changing any GLB material, colour, texture or geometry.
+  replacementCity.traverse(object => {
+   if (object.isMesh) { object.castShadow = true; object.receiveShadow = true; }
+  });
+  // Add the GLB without rewriting its authored materials or textures.
   scene.add(replacementCity);
  controls.target.set(0, 5, 0);
  camera.position.set(78, 72, 94);
