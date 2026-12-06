@@ -918,8 +918,19 @@ cityLoader.load(replacementCityUrl, gltf => {
    // authored at human scale. Counter-scale each character locally so only its
    // world position follows the city normalization; its height remains ~1.5–1.7 units.
    const characterScaleCompensation = 1 / scale;
-   for (const root of roots) root.scale.multiplyScalar(characterScaleCompensation);
-   npcScene.updateMatrixWorld(true);
+   for (const root of roots) {
+    root.scale.multiplyScalar(characterScaleCompensation);
+    npcScene.updateMatrixWorld(true);
+
+    // The authored armature origins sit slightly below each mesh's sole. After
+    // preserving human scale, lower each root by that measured local foot offset
+    // so the character stands on the same transformed sidewalk as the city.
+    const characterBounds = new THREE.Box3().setFromObject(root, true);
+    const rootWorldPosition = root.getWorldPosition(new THREE.Vector3());
+    const footOffsetWorld = Math.max(0, characterBounds.min.y - rootWorldPosition.y);
+    root.position.y -= footOffsetWorld / scale;
+    npcScene.updateMatrixWorld(true);
+   }
    if (!roots.length) {
     console.error('NPC GLB loaded but no independently rigged character roots were found.');
     if (loadingLabel) loadingLabel.textContent = 'CITY LOADED · NPC PACK STRUCTURE ERROR';
