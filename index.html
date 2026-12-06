@@ -361,18 +361,18 @@ body.a-opening .masthead{display:none!important;}
  <div class="a-progress"><span> A / FUTURE VISION</span><i></i><b>01 — 12</b></div>
  <div class="a-story">
   <div class="a-visual" aria-hidden="true">
-   <div class="a-image is-active" data-frame="1"><img src="/civic-link-2030/section-a-frame-01.jpg?v=2" alt=""></div>
-   <div class="a-image" data-frame="2"><img src="/civic-link-2030/section-a-frame-02.jpg?v=2" alt=""></div>
-   <div class="a-image" data-frame="3"><img src="/civic-link-2030/section-a-frame-03.jpg?v=2" alt=""></div>
-   <div class="a-image" data-frame="4"><img src="/civic-link-2030/section-a-frame-04.jpg?v=2" alt=""></div>
-   <div class="a-image" data-frame="5"><img src="/civic-link-2030/section-a-frame-05.jpg?v=2" alt=""></div>
-   <div class="a-image" data-frame="6"><img src="/civic-link-2030/section-a-frame-06.jpg?v=2" alt=""></div>
-   <div class="a-image" data-frame="7"><img src="/civic-link-2030/section-a-frame-07.jpg?v=2" alt=""></div>
-   <div class="a-image" data-frame="8"><img src="/civic-link-2030/section-a-frame-08.jpg?v=2" alt=""></div>
-   <div class="a-image" data-frame="9"><img src="/civic-link-2030/section-a-frame-09.jpg?v=2" alt=""></div>
-   <div class="a-image" data-frame="10"><img src="/civic-link-2030/section-a-frame-10.jpg?v=2" alt=""></div>
-   <div class="a-image" data-frame="11"><img src="/civic-link-2030/section-a-frame-11.jpg?v=2" alt=""></div>
-   <div class="a-image" data-frame="12"><img src="/civic-link-2030/section-a-frame-12.jpg?v=2" alt=""></div>
+   <div class="a-image is-active" data-frame="1"><img src="/civic-link-2030/section-a-frame-01.jpg?v=3" alt=""></div>
+   <div class="a-image" data-frame="2"><img src="/civic-link-2030/section-a-frame-02.jpg?v=3" alt=""></div>
+   <div class="a-image" data-frame="3"><img src="/civic-link-2030/section-a-frame-03.jpg?v=3" alt=""></div>
+   <div class="a-image" data-frame="4"><img src="/civic-link-2030/section-a-frame-04.jpg?v=3" alt=""></div>
+   <div class="a-image" data-frame="5"><img src="/civic-link-2030/section-a-frame-05.jpg?v=3" alt=""></div>
+   <div class="a-image" data-frame="6"><img src="/civic-link-2030/section-a-frame-06.jpg?v=3" alt=""></div>
+   <div class="a-image" data-frame="7"><img src="/civic-link-2030/section-a-frame-07.jpg?v=3" alt=""></div>
+   <div class="a-image" data-frame="8"><img src="/civic-link-2030/section-a-frame-08.jpg?v=3" alt=""></div>
+   <div class="a-image" data-frame="9"><img src="/civic-link-2030/section-a-frame-09.jpg?v=3" alt=""></div>
+   <div class="a-image" data-frame="10"><img src="/civic-link-2030/section-a-frame-10.jpg?v=3" alt=""></div>
+   <div class="a-image" data-frame="11"><img src="/civic-link-2030/section-a-frame-11.jpg?v=3" alt=""></div>
+   <div class="a-image" data-frame="12"><img src="/civic-link-2030/section-a-frame-12.jpg?v=3" alt=""></div>
    <div class="a-grain"></div><div class="a-vignette"></div>
   </div>
   <div class="a-chapters">
@@ -645,9 +645,12 @@ window.initExplodedViewer=()=>{const canvas=document.querySelector('.exploded-ca
  const requestUpdate=()=>{if(!raf)raf=requestAnimationFrame(update)};
  root.addEventListener('scroll',requestUpdate,{passive:true});
  window.addEventListener('resize',requestUpdate,{passive:true});
- frames.forEach((frame)=>{
+ frames.forEach((frame,index)=>{
   const img=frame.querySelector('img');
-  if(img){img.loading='eager';img.decoding='async';}
+  if(img){
+   img.loading='eager';img.decoding='async';
+   img.dataset.storyFrame=String(index+1).padStart(2,'0');
+  }
  });
  activate(0);requestUpdate();
  window.civicResetSectionA=()=>{root.scrollTop=0;activate(0);requestUpdate()};
