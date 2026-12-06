@@ -278,6 +278,13 @@ body.gameplay-active .masthead,body.gameplay-active .nav{display:none!important;
 .sectionD .d-scene .d-section-head,.sectionD .d-scene h2,.sectionD .d-scene .d-body,.sectionD .d-scene .d-split,.sectionD .d-scene .d-four-steps,.sectionD .d-scene .network,.sectionD .d-scene .permission-panel,.sectionD .d-scene .validation-grid,.sectionD .d-scene .d-layer-layout{will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){.sectionD{scroll-behavior:auto}.sectionD .d-scene:before{display:none}}
 
+
+/* Make the WebGL surface the topmost interactive layer of the Sigil stage. */
+.sectionD .d-stage{position:relative;isolation:isolate}
+.sectionD .sigil-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:4!important;display:block;pointer-events:auto!important;touch-action:none!important;cursor:grab}
+.sectionD .sigil-canvas:active{cursor:grabbing}
+.sectionD .stage-grid,.sectionD .stage-orbit,.sectionD .stage-core,.sectionD .stage-label,.sectionD .stage-cross,.sectionD .stage-hint{pointer-events:none!important}
+
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"}}</script>
@@ -392,7 +399,7 @@ window.addEventListener('load',()=>{
  const setFallback=()=>{if(fallback)fallback.style.transform='translate(-50%,-50%) rotateX('+rx+'deg) rotateY('+ry+'deg)'};
  // Pointer input belongs to exactly one surface. The stage must never capture
  // a pointer intended for the WebGL canvas.
- if(canvas){canvas.style.pointerEvents='none';}
+ if(canvas){canvas.style.pointerEvents='auto';canvas.style.touchAction='none';}
  const fallbackDragSurface=stage;
  const onFallbackDown=e=>{if(stage.classList.contains('has-webgl'))return;dragging=true;startX=e.clientX;startY=e.clientY;fallbackDragSurface.setPointerCapture?.(e.pointerId)};
  const onFallbackMove=e=>{if(!dragging||stage.classList.contains('has-webgl'))return;ry+=(e.clientX-startX)*.55;rx-=(e.clientY-startY)*.4;startX=e.clientX;startY=e.clientY;setFallback()};
@@ -422,8 +429,9 @@ window.addEventListener('load',()=>{
     product.position.sub(center);
     const maxDim=Math.max(size.x,size.y,size.z)||1;
     product.scale.setScalar(2.65/maxDim);
+    product.position.y=2.8;product.rotation.z=-.08;
     // The source model is laid flat in X/Z; turn its face toward the hero camera.
-    product.rotation.x=-Math.PI/2;
+    product.rotation.x=Math.PI/2;
     product.traverse(obj=>{
      if(obj.isMesh){
       obj.castShadow=false;obj.receiveShadow=false;
@@ -431,6 +439,7 @@ window.addEventListener('load',()=>{
      }
     });
     model.add(product);
+    if(!reduced&&window.gsap){gsap.fromTo(product.position,{y:2.8},{y:0,duration:1.45,ease:'bounce.out',delay:.18});gsap.fromTo(product.rotation,{z:-.28},{z:0,duration:1.2,ease:'power3.out',delay:.2})}else{product.position.y=0;product.rotation.z=0}
     productLoaded=true;
     stage.classList.add('has-webgl','model-loaded');
     stage.classList.remove('motion-fallback');
@@ -456,13 +465,11 @@ window.addEventListener('load',()=>{
     }
     renderer.render(scene,camera);raf=requestAnimationFrame(render)
    };
-   io.observe(stage);canvas.style.pointerEvents='auto';
+   io.observe(stage);canvas.style.pointerEvents='auto';canvas.style.touchAction='none';canvas.style.cursor='grab';
    let px=0,py=0,velocityX=0,velocityY=0;
-   canvas.style.pointerEvents='auto';
-   canvas.style.touchAction='none';
    canvas.addEventListener('pointerdown',e=>{
-    dragging=true;px=e.clientX;py=e.clientY;velocityX=0;velocityY=0;
-    canvas.setPointerCapture(e.pointerId);
+    e.preventDefault();e.stopPropagation();dragging=true;px=e.clientX;py=e.clientY;velocityX=0;velocityY=0;
+    canvas.style.cursor='grabbing';canvas.setPointerCapture(e.pointerId);
    });
    canvas.addEventListener('pointermove',e=>{
     if(!dragging)return;
@@ -470,7 +477,7 @@ window.addEventListener('load',()=>{
     model.rotation.y+=dx*.012;model.rotation.x+=dy*.012;
     velocityX=dx*.012;velocityY=dy*.012;px=e.clientX;py=e.clientY;
    });
-   const releaseDrag=()=>{dragging=false};
+   const releaseDrag=()=>{dragging=false;canvas.style.cursor='grab'};
    canvas.addEventListener('pointerup',releaseDrag);
    canvas.addEventListener('pointercancel',releaseDrag);
    canvas.addEventListener('lostpointercapture',releaseDrag);
