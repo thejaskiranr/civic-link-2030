@@ -991,7 +991,7 @@ cityLoader.load(replacementCityUrl, gltf => {
     clone.position.x+=spawn.dx; clone.position.z+=spawn.dz; clone.userData.populationClone=true;
     clone.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true}});
     npcScene.add(clone);
-    const sourceId=sourceRoot.name.match(/NPC[_ -]?(\\d+)/i)?.[1]?.padStart(2,'0');
+    const sourceId=sourceRoot.name.match(/(\d+)/)?.[1]?.padStart(2,'0');
     const idle=sourceId?npcGltf.animations.find(clip=>clip.name.toLowerCase().includes('npc_'+sourceId+'_')&&/idle/i.test(clip.name)):null;
     if(idle){const mixer=new THREE.AnimationMixer(clone);mixer.clipAction(idle).reset().play();extraNpcMixers.push(mixer)}
    }
