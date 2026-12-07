@@ -373,6 +373,100 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 .sectionA .a-progress-line{z-index:6}
 .sectionA .a-scroll-cue{z-index:6}
 @media(prefers-reduced-motion:reduce){.sectionA .a-scroll-cue{animation:none}}
+
+/* SECTION E / PROCESS DOCUMENTARY — isolated from Sections A–D */
+#section-E.sectionE{background:#080d12!important;color:#edf2f2;overflow-y:auto!important;overflow-x:hidden!important;scroll-behavior:smooth;scrollbar-width:none}
+#section-E::-webkit-scrollbar{display:none}
+#section-E .e-shell{--e-cyan:#8bd8e6;--e-cyan2:#b9f2f6;--e-ink:#091219;--e-muted:#a5b4ba;--e-line:#29383f;min-height:100%;background:#080d12}
+#section-E .e-topbar{position:sticky;top:0;z-index:20;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,44px);background:#080d12e8;border-bottom:1px solid #26343a;backdrop-filter:blur(16px);font:9px 'IBM Plex Mono';letter-spacing:.15em;color:#82949b}
+#section-E .e-topbar b{color:#8bd8e6;font-weight:400}
+#section-E .e-rail{position:sticky;top:48px;z-index:18;display:flex;justify-content:center;gap:5px;padding:8px 12px;background:#0b141bdc;border-bottom:1px solid #26343a;backdrop-filter:blur(14px)}
+#section-E .e-rail a{padding:8px 11px;border:1px solid transparent;color:#81969e;text-decoration:none;font:8px 'IBM Plex Mono';letter-spacing:.1em;white-space:nowrap;transition:.25s}
+#section-E .e-rail a:hover,#section-E .e-rail a.current{color:#dffaff;border-color:#42616b;background:#142832}
+#section-E .e-scene{position:relative;min-height:78vh;padding:clamp(76px,9vw,126px) clamp(26px,8vw,140px);border-bottom:1px solid #25343a;overflow:hidden;scroll-margin-top:100px}
+#section-E .e-inner{max-width:1280px;margin:0 auto;position:relative;z-index:2}
+#section-E .e-opening{min-height:calc(100vh - 96px);display:flex;align-items:center;background:radial-gradient(ellipse at 77% 48%,#173642 0%,#0d1c25 32%,#080d12 72%)}
+#section-E .e-opening:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#080d12 0%,transparent 78%),repeating-linear-gradient(0deg,transparent 0 78px,#ffffff08 79px),repeating-linear-gradient(90deg,transparent 0 78px,#ffffff08 79px);mask-image:linear-gradient(90deg,#000,transparent 92%)}
+#section-E .e-opening-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:5vw;align-items:center;width:100%}
+#section-E .e-kicker{font:9px 'IBM Plex Mono';letter-spacing:.2em;color:#83d2df;text-transform:uppercase}
+#section-E .e-kicker i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8fe6ef;box-shadow:0 0 12px #8fe6ef;margin-right:10px}
+#section-E .e-opening h1{font-size:clamp(58px,8.2vw,120px);line-height:.88;letter-spacing:-.075em;font-weight:500;color:#f0f5f4;margin:42px 0 26px;max-width:9ch}
+#section-E .e-opening h1 em,#section-E .e-scene h2 em{font-family:Georgia,serif;font-weight:400;color:#8bd8e6;letter-spacing:-.06em}
+#section-E .e-deck{font-size:16px;line-height:1.75;color:#a9b9bf;max-width:470px}
+#section-E .e-open-meta{display:flex;gap:30px;border-top:1px solid #35464e;padding-top:17px;margin-top:35px}
+#section-E .e-open-meta span{font:8px 'IBM Plex Mono';color:#71858d;letter-spacing:.12em}
+#section-E .e-open-meta b{display:block;color:#d3e4e7;font-weight:400;margin-top:8px;font-size:10px}
+#section-E .e-orbit-stage{height:min(62vh,590px);min-height:390px;position:relative;border:1px solid #31505b;background:radial-gradient(circle at 50% 50%,#1b4552 0%,#102833 30%,#0a171f 68%);box-shadow:0 35px 100px #0008,inset 0 0 80px #5ccde51a;overflow:hidden;isolation:isolate}
+#section-E .e-orbit-grid{position:absolute;inset:0;background:linear-gradient(#8edce40b 1px,transparent 1px),linear-gradient(90deg,#8edce40b 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse,#000,transparent 75%)}
+#section-E .e-orbit{position:absolute;left:50%;top:50%;border:1px solid #83d5e44d;border-radius:50%;transform:translate(-50%,-50%);aspect-ratio:1}
+#section-E .e-orbit.o1{width:74%;animation:eOrbit 34s linear infinite}
+#section-E .e-orbit.o2{width:56%;transform:translate(-50%,-50%) rotateX(67deg) rotate(35deg);border-color:#a4f0f35c}
+#section-E .e-orbit.o3{width:92%;transform:translate(-50%,-50%) rotateX(70deg) rotate(-35deg);border-style:dashed;border-color:#74c8d53b}
+@keyframes eOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#section-E .e-core{position:absolute;left:50%;top:50%;width:clamp(120px,15vw,190px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#9cebf0 0%,#367f8e 4%,#142d38 32%,#09151d 70%);box-shadow:0 0 28px #80e6f188,0 0 100px #49cce955,inset 0 0 35px #b5faff55;animation:eBreath 5s ease-in-out infinite}
+@keyframes eBreath{50%{box-shadow:0 0 45px #80e6f1aa,0 0 130px #49cce977,inset 0 0 45px #b5faff77}}
+#section-E .e-core:after{content:"HUMAN\A +\A MACHINE";white-space:pre;text-align:center;font:9px/1.8 'IBM Plex Mono';letter-spacing:.13em;color:#e4ffff}
+#section-E .e-stage-label{position:absolute;font:8px 'IBM Plex Mono';letter-spacing:.15em;color:#9bb9c0}
+#section-E .e-stage-label b{color:#8ff1e0;font-weight:400;margin-left:10px}
+#section-E .e-stage-top{top:20px;left:20px}#section-E .e-stage-bottom{bottom:20px;left:20px}
+#section-E .e-cross{position:absolute;color:#82d4e1;font:18px 'IBM Plex Mono'}#section-E .e-cross.x1{top:22%;right:17%}#section-E .e-cross.x2{bottom:22%;left:16%}
+#section-E .e-scroll{margin-top:45px;font:8px 'IBM Plex Mono';letter-spacing:.16em;color:#78919a}
+#section-E .e-scroll span{color:#8bd8e6;margin-left:12px}
+#section-E .e-dark{background:#0b1319}#section-E .e-mid{background:#101e25}#section-E .e-light{background:#e9eeeb;color:#17282d}
+#section-E .e-light .e-kicker{color:#427b86}#section-E .e-light h2{color:#17282d}#section-E .e-light h2 em{color:#397d89}#section-E .e-light .e-body{color:#5a6c70}#section-E .e-light .e-section-head{border-color:#c4cfcc}#section-E .e-light .e-side{color:#71858a}
+#section-E .e-section-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff24;padding-bottom:16px;margin-bottom:52px}
+#section-E .e-side{font:8px 'IBM Plex Mono';letter-spacing:.15em;color:#789098}
+#section-E .e-scene h2{font-size:clamp(42px,6vw,82px);line-height:.98;letter-spacing:-.07em;font-weight:500;color:#eef3f2;margin:0 0 20px}
+#section-E .e-body{max-width:650px;font-size:15px;line-height:1.8;color:#a7b7bc;margin:0 0 30px}
+#section-E .e-split{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+#section-E .e-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:40px;background:#40515a;border:1px solid #40515a}
+#section-E .e-step{padding:22px;background:#14232b;min-height:180px}
+#section-E .e-step b{font:8px 'IBM Plex Mono';color:#82d6e3;letter-spacing:.12em}
+#section-E .e-step h3{font-size:19px;font-weight:500;color:#e6eff0;margin:30px 0 10px}
+#section-E .e-step p{font-size:12px;line-height:1.7;color:#9eafb5;margin:0}
+#section-E .e-light .e-step{background:#f1f4f1;border-color:#c4d0cb}#section-E .e-light .e-step h3{color:#233b40}#section-E .e-light .e-step p{color:#637579}#section-E .e-light .e-step b{color:#3d818c}
+#section-E .e-tool-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;margin-top:38px}
+#section-E .e-tool-list{display:flex;flex-direction:column;gap:7px}
+#section-E .e-tool-list button{display:flex;align-items:center;gap:16px;padding:16px 18px;text-align:left;border:1px solid #344b54;background:#111e25;color:#9eb0b6;font:9px 'IBM Plex Mono';letter-spacing:.08em;cursor:pointer;transition:.25s}
+#section-E .e-tool-list button b{color:#80d1df;font-weight:400}
+#section-E .e-tool-list button:hover,#section-E .e-tool-list button.active{background:#19323b;border-color:#80d8e5;color:#e5f4f4;transform:translateX(5px)}
+#section-E .e-tool-detail{min-height:310px;padding:clamp(22px,4vw,44px);border:1px solid #344b54;background:radial-gradient(ellipse at 90% 0%,#1a3c47,#111e25 60%)}
+#section-E .e-tool-detail .e-detail-index{font:8px 'IBM Plex Mono';color:#82d6e3;letter-spacing:.16em}
+#section-E .e-tool-detail h3{font-size:clamp(28px,4vw,48px);font-weight:500;letter-spacing:-.05em;color:#eef4f3;margin:26px 0 14px}
+#section-E .e-tool-detail p{font-size:14px;line-height:1.8;color:#aabac0;max-width:650px}
+#section-E .e-detail-output{border-top:1px solid #3b5058;padding-top:15px;margin-top:22px;font:8px/1.8 'IBM Plex Mono';letter-spacing:.1em;color:#83cbd7}
+#section-E .e-visual-row{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:38px}
+#section-E .e-visual-card{min-height:290px;padding:28px;border:1px solid #31464e;background:linear-gradient(145deg,#14252d,#0d171e);position:relative;overflow:hidden}
+#section-E .e-visual-card .e-number{font:9px 'IBM Plex Mono';color:#82d6e3}
+#section-E .e-visual-card h3{font-size:clamp(25px,3vw,42px);font-weight:500;letter-spacing:-.05em;color:#edf3f3;margin:38px 0 12px}
+#section-E .e-visual-card p{font-size:13px;line-height:1.75;color:#a6b6bc;max-width:480px}
+#section-E .e-visual-card .e-ghost{position:absolute;right:12px;bottom:-45px;font:clamp(100px,16vw,210px) 'IBM Plex Mono';color:#ffffff08;line-height:1}
+#section-E .e-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:42px;background:#38515a;border:1px solid #38515a}
+#section-E .e-flow article{background:#101c23;padding:20px;min-height:170px}
+#section-E .e-flow b{font:8px 'IBM Plex Mono';color:#82d6e3}
+#section-E .e-flow h3{font-size:17px;font-weight:500;color:#e8f1f2;margin:25px 0 9px}
+#section-E .e-flow p{font-size:11px;line-height:1.65;color:#9eafb5;margin:0}
+#section-E .e-reflection{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:35px}
+#section-E .e-reflection article{padding:25px;border:1px solid #34464e;background:#122029}
+#section-E .e-reflection article:last-child{background:#2a211d;border-color:#745340}
+#section-E .e-reflection span{font:8px 'IBM Plex Mono';letter-spacing:.14em;color:#85d4df}
+#section-E .e-reflection article:last-child span{color:#d7a17e}
+#section-E .e-reflection h3{font-size:24px;font-weight:500;color:#edf4f3;margin:22px 0 10px}
+#section-E .e-reflection p{font-size:12px;line-height:1.75;color:#a7b7bc;margin:0}
+#section-E .e-evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+#section-E .e-evidence article{padding:22px;border:1px solid #c1ceca;background:#f0f4f1}
+#section-E .e-evidence b{font:8px 'IBM Plex Mono';color:#3d818c;letter-spacing:.1em}
+#section-E .e-evidence h3{font-size:18px;color:#233b40;margin:20px 0 8px}
+#section-E .e-evidence p{font-size:11px;line-height:1.7;color:#637579;margin:0}
+#section-E .e-note{padding:18px 22px;margin-top:26px;border-left:2px solid #c48c69;background:#17232a;color:#aebcc0;font-size:12px;line-height:1.75}
+#section-E .e-footer{display:flex;justify-content:space-between;gap:18px;padding:25px clamp(26px,8vw,140px);background:#080d12;font:8px 'IBM Plex Mono';letter-spacing:.13em;color:#779099}
+#section-E .e-footer a{color:#9adce4;text-decoration:none}
+#section-E .e-reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+#section-E .e-reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){#section-E .e-opening-grid,#section-E .e-split,#section-E .e-tool-layout,#section-E .e-visual-row{grid-template-columns:1fr}#section-E .e-orbit-stage{min-height:320px;height:48vh}#section-E .e-steps,#section-E .e-flow{grid-template-columns:repeat(2,1fr)}#section-E .e-rail{justify-content:flex-start;overflow-x:auto}#section-E .e-rail a{flex:none}}
+@media(max-width:600px){#section-E .e-scene{padding:72px 21px;min-height:auto}#section-E .e-opening{min-height:auto;padding-top:75px;padding-bottom:65px}#section-E .e-opening h1{font-size:64px}#section-E .e-orbit-stage{min-height:290px;height:360px}#section-E .e-steps,#section-E .e-flow,#section-E .e-reflection,#section-E .e-evidence{grid-template-columns:1fr}#section-E .e-section-head{align-items:flex-start;gap:15px;flex-direction:column;margin-bottom:36px}#section-E .e-footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){#section-E *,#section-E *:before,#section-E *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}#section-E .e-reveal{opacity:1!important;transform:none!important}}
+
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"}}</script>
@@ -483,7 +577,125 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 </div></section>
 <footer class="d-footer"><span>CIVIC LINK / 2030</span><span>SIGIL — DESIGN INTERVENTION</span><a href="#d-opening">BACK TO BEGIN ↑</a></footer>
 </main></div></section>
-<section class="section sectionE" id="section-E"><div class="wrap"><div class="kicker">E / AI Process Documentation</div><h2>From prompt to proposition.</h2><p class="lead">Document the actual tools, prompts, iterations and critical decisions used to build this speculative world. This section will be populated with process evidence, not reconstructed claims.</p><div class="toolGrid"><article class="toolCard"><div class="mono">01 / Tools</div><h3>Platforms and workflow</h3><p>Record the AI tools and design software used for research, ideation, visualisation and implementation.</p></article><article class="toolCard"><div class="mono">02 / Iterations</div><h3>Prompt development</h3><p>Show selected prompts, generated outcomes, revisions and why particular directions were retained or rejected.</p></article><article class="toolCard"><div class="mono">03 / Evaluation</div><h3>Critical reflection</h3><p>Explain where AI outputs were useful, where they failed and how human design decisions shaped the final result.</p></article></div></div></section>
+<section class="section sectionE" id="section-E" aria-label="Section E: AI-assisted design process">
+<div class="e-shell">
+<div class="e-topbar"><span>CIVIC LINK <b>/</b> 2030</span><span>PROCESS DOCUMENTARY <b>·</b> HUMAN-DIRECTED / AI-ASSISTED</span></div>
+<nav class="e-rail" aria-label="Process chapters">
+<a href="#e-opening" class="current">00 / OVERVIEW</a><a href="#e-research">01 / RESEARCH</a><a href="#e-story">02 / STORY</a><a href="#e-tools">03 / TOOLCHAIN</a><a href="#e-world">04 / 3D WORLD</a><a href="#e-build">05 / WEB</a><a href="#e-review">06 / REVIEW</a>
+</nav>
+<main class="e-content">
+<section class="e-scene e-opening" id="e-opening">
+<div class="e-inner e-opening-grid">
+<div class="e-opening-copy">
+<div class="e-kicker"><i></i> THE MAKING OF CIVIC LINK 2030</div>
+<h1>Behind the<br><em>future.</em></h1>
+<p class="e-deck">A record of the research, visual decisions, AI-assisted workflows and technical iterations that shaped an interactive speculative world. Not one prompt. A chain of decisions, hand-offs and human review.</p>
+<div class="e-open-meta"><span>PROCESS RECORD<b>01 / 05 WORKSTREAMS</b></span><span>DESIGN METHOD<b>HUMAN-LED / AI-ASSISTED</b></span></div>
+<div class="e-scroll">SCROLL TO TRACE THE PROCESS <span>↓</span></div>
+</div>
+<div class="e-orbit-stage" aria-label="Abstract visualisation of connected design and technology workflows">
+<div class="e-orbit-grid"></div><div class="e-orbit o1"></div><div class="e-orbit o2"></div><div class="e-orbit o3"></div><div class="e-core"></div>
+<div class="e-stage-label e-stage-top">CIVIC LINK / PROCESS NETWORK <b>2030</b></div><div class="e-stage-label e-stage-bottom">RESEARCH → DESIGN → BUILD → REVIEW</div><div class="e-cross x1">+</div><div class="e-cross x2">+</div>
+</div>
+</div>
+</section>
+<section class="e-scene e-light" id="e-research">
+<div class="e-inner">
+<div class="e-section-head"><div class="e-kicker">01 / RESEARCH THE FUTURE</div><span class="e-side">QUESTION → EVIDENCE → SCENARIO</span></div>
+<div class="e-split">
+<div><h2>Start with a<br><em>question.</em></h2><p class="e-body">The project began by asking how AI-driven job displacement could affect unemployment, inequality, crime and civil unrest by 2030. ChatGPT helped structure the research brief; Consensus AI was used to locate relevant academic and institutional material; the findings were reviewed and highlighted against the design question.</p>
+<p class="e-body">The aim was not to prove that unrest would happen. It was to build a plausible speculative scenario while separating documented evidence, forecasts and hypothetical developments.</p></div>
+<div class="e-steps">
+<article class="e-step"><b>01 / FRAME</b><h3>Design question</h3><p>Define the 2030 context: work, inequality, public safety and civic infrastructure.</p></article>
+<article class="e-step"><b>02 / SEARCH</b><h3>Consensus AI</h3><p>Find research relevant to automation, labour displacement and social consequences.</p></article>
+<article class="e-step"><b>03 / SYNTHESISE</b><h3>ChatGPT</h3><p>Extract relevant findings and organise them around the research topic.</p></article>
+<article class="e-step"><b>04 / POSITION</b><h3>Future vision</h3><p>Translate evidence into a speculative 2030 narrative, not a factual prediction.</p></article>
+</div>
+</div>
+</div>
+</section>
+<section class="e-scene e-dark" id="e-story">
+<div class="e-inner">
+<div class="e-section-head"><div class="e-kicker">02 / VISUALISE THE NARRATIVE</div><span class="e-side">REFERENCE → STORYBOARD → ART DIRECTION</span></div>
+<h2>From rough frames<br>to a <em>visual language.</em></h2>
+<p class="e-body">Rough sketches and references were assembled into a storyboard. Claude was first asked to generate the sequence from the supplied frames. The results were then reviewed and revised. When changing the prompt only shifted the colour palette instead of the underlying art style, the workflow moved to ChatGPT to push the visual treatment closer to the intended dystopian direction.</p>
+<div class="e-visual-row">
+<article class="e-visual-card"><span class="e-number">01 / HUMAN INPUT</span><h3>Sketches and visual references set the direction.</h3><p>The uploaded frames remained the narrative source. AI was used to explore and refine their presentation, not to replace the project’s core sequence with an unrelated story.</p><span class="e-ghost">01</span></article>
+<article class="e-visual-card"><span class="e-number">02 / ITERATION</span><h3>Art direction required correction.</h3><p>Outputs were compared against the desired visual language. A palette change alone was not accepted as a genuine style change.</p><span class="e-ghost">02</span></article>
+</div>
+<div class="e-note">The storyboard process is documented in the Smart Tools Jury Section A source: sketches and references → Claude output → revision request → ChatGPT art-direction correction → Emergent AI website prompt.</div>
+</div>
+</section>
+<section class="e-scene e-mid" id="e-tools">
+<div class="e-inner">
+<div class="e-section-head"><div class="e-kicker">03 / THE TOOLCHAIN</div><span class="e-side">SELECT A WORKSTREAM TO INSPECT</span></div>
+<h2>Different tools.<br><em>Different jobs.</em></h2>
+<p class="e-body">The workflow was not a single connected AI system. Each application handled a specific task; prompts, images, code and exported assets moved between environments through deliberate hand-offs.</p>
+<div class="e-tool-layout">
+<div class="e-tool-list" role="tablist" aria-label="Toolchain workstreams">
+<button class="active" type="button" role="tab" aria-selected="true" data-e-tool="research"><b>01</b> RESEARCH</button>
+<button type="button" role="tab" aria-selected="false" data-e-tool="story"><b>02</b> STORY + ART DIRECTION</button>
+<button type="button" role="tab" aria-selected="false" data-e-tool="product"><b>03</b> PRODUCT ASSETS</button>
+<button type="button" role="tab" aria-selected="false" data-e-tool="city"><b>04</b> 3D CITY</button>
+<button type="button" role="tab" aria-selected="false" data-e-tool="web"><b>05</b> WEBSITE</button>
+<button type="button" role="tab" aria-selected="false" data-e-tool="visual"><b>06</b> VISUAL + VIDEO</button>
+</div>
+<div class="e-tool-detail" role="tabpanel" aria-live="polite">
+<div class="e-detail-index" id="e-detail-index">WORKSTREAM 01 / RESEARCH</div><h3 id="e-detail-title">ChatGPT + Consensus AI</h3><p id="e-detail-copy">ChatGPT structured the research question and helped interpret relevant findings. Consensus AI was used to search academic material related to AI, employment and social consequences.</p><div class="e-detail-output" id="e-detail-output">HAND-OFF / RESEARCH QUESTION → PAPERS + FINDINGS → SYNTHESISED NOTES</div>
+</div>
+</div>
+<div class="e-note">Explored tools such as Aimeta Sam3D, Cuberta, Sketchfab and Emergent / Floot are not presented as confirmed final-production tools where the available record does not establish a completed deliverable.</div>
+</div>
+</section>
+<section class="e-scene e-dark" id="e-world">
+<div class="e-inner">
+<div class="e-section-head"><div class="e-kicker">04 / BUILD THE WORLD + OBJECTS</div><span class="e-side">3D PRODUCTION PIPELINE</span></div>
+<div class="e-split">
+<div><h2>A city built<br><em>in stages.</em></h2><p class="e-body">Blender 4.5.2 LTS was the primary 3D production environment. Antigravity coordinated modelling tasks and script batches; Blender MCP connected the AI-assisted workflow to the active Blender scene; Blender held the actual geometry, lighting and camera work.</p><p class="e-body">Product assets followed a separate route: reference images guided the Codex-assisted workflow, with Blender used for inspection and preparation before GLB export.</p></div>
+<div class="e-flow">
+<article><b>01 / COORDINATE</b><h3>Antigravity</h3><p>Break modelling into manageable batches and coordinate scripts.</p></article>
+<article><b>02 / CONNECT</b><h3>Blender MCP</h3><p>Inspect and operate on the active Blender scene.</p></article>
+<article><b>03 / MODEL</b><h3>Blender</h3><p>Build districts, roads, buildings, landmarks, details and lighting.</p></article>
+<article><b>04 / EXPORT</b><h3>GLB</h3><p>Prepare portable city and product assets for the website.</p></article>
+<article><b>05 / REVIEW</b><h3>Human check</h3><p>Inspect geometry, appearance, loading and performance before integration.</p></article>
+</div>
+</div>
+<div class="e-note">Recorded Blender checkpoint: 4.5.2 LTS · 87 mesh collections · 356,336 triangles · 239,134 vertices · exported city asset: civic_link_2030_phase9.glb. These are recorded checkpoint values, not a claim about the current deployed model.</div>
+</div>
+</section>
+<section class="e-scene e-light" id="e-build">
+<div class="e-inner">
+<div class="e-section-head"><div class="e-kicker">05 / MAKE IT INTERACTIVE</div><span class="e-side">CODE → RENDER → VERSION → PUBLISH</span></div>
+<h2>From assets to<br><em>an experience.</em></h2>
+<p class="e-body">The website evolved from a conventional presentation into an interactive digital experience. HTML, CSS and JavaScript structure the interface; Three.js renders browser-based 3D assets; GitHub stores the source and assets, tracks changes and supports restoration; GitHub Pages provides the publishing route.</p>
+<div class="e-steps">
+<article class="e-step"><b>01 / IMPLEMENT</b><h3>Code assistance</h3><p>Codex and ChatGPT supported implementation, prompt writing and debugging.</p></article>
+<article class="e-step"><b>02 / RENDER</b><h3>Three.js</h3><p>Load and display GLB assets in the browser experience.</p></article>
+<article class="e-step"><b>03 / VERSION</b><h3>GitHub</h3><p>Track source, assets, commits and recover stable versions.</p></article>
+<article class="e-step"><b>04 / PUBLISH</b><h3>GitHub Pages</h3><p>Deploy the website and test asset paths, loading and behaviour.</p></article>
+</div>
+<div class="e-note">Figma Make remained a separate workspace for interface and visual exploration. Work inside Figma Make was not treated as direct editing of the GitHub website. Adobe Firefly was used to explore a short cinematic city sequence with a five-second output constraint.</div>
+</div>
+</section>
+<section class="e-scene e-light" id="e-review">
+<div class="e-inner">
+<div class="e-section-head"><div class="e-kicker">06 / ITERATION + EVALUATION</div><span class="e-side">HUMAN JUDGEMENT REMAINS CENTRAL</span></div>
+<h2>AI can accelerate.<br><em>It cannot decide.</em></h2>
+<p class="e-body">The designer remained responsible for the concept, visual direction, reference selection, evaluation of outputs, implementation priorities and final testing. AI supported exploration and execution, but its outputs were repeatedly reviewed and corrected.</p>
+<div class="e-reflection">
+<article><span>HUMAN-LED RESPONSIBILITIES</span><h3>Direction, selection and validation.</h3><p>Define the intent. Choose references. Set the visual language. Reject unsuitable outputs. Decide what to implement. Test the final experience.</p></article>
+<article><span>AI-ASSISTED RESPONSIBILITIES</span><h3>Exploration, production and support.</h3><p>Structure research prompts. Explore visual variations. Assist with modelling scripts and code. Suggest debugging approaches. Support documentation.</p></article>
+</div>
+<div class="e-evidence">
+<article><b>ITERATION / SECTION A</b><h3>Cinematic narrative</h3><p>Recorded commits show a 12-frame story, scroll-linked transitions, caption corrections and restored scrolling behaviour.</p></article>
+<article><b>ITERATION / SECTION D</b><h3>Interactive product</h3><p>Recorded commits show Sigil imagery integration, corrected asset paths, exploded-model initialisation fixes and restored model motion.</p></article>
+<article><b>LIMITATIONS / VALIDATION</b><h3>Evidence over assumption</h3><p>A commit records a code change, not universal device testing. Explored tools and proposed features are not described as completed outputs.</p></article>
+</div>
+<div class="e-note">The working loop: human brief → AI exploration → review output → refine / correct → implement → test and document. This is the central method behind Civic Link 2030.</div>
+</div>
+</section>
+<footer class="e-footer"><span>CIVIC LINK / 2030</span><span>AI USAGE · TOOLS · WORKFLOWS · DEVELOPMENT</span><a href="#e-opening">BACK TO BEGIN ↑</a></footer>
+</main></div></section>
 </div>
 <script>
 
@@ -753,6 +965,39 @@ window.initExplodedViewer=()=>{const canvas=document.querySelector('.exploded-ca
  observer.observe(root,{attributes:true,attributeFilter:['class']});
  document.body.classList.toggle('a-section-active',root.classList.contains('active'));
  document.body.classList.toggle('a-section-opening',root.classList.contains('active')&&active===0);
+})();
+</script>
+
+<script>
+/* Section E only: chapter tracking, toolchain tabs and restrained reveal motion. */
+(()=>{
+ const root=document.getElementById('section-E');if(!root)return;
+ const rail=[...root.querySelectorAll('.e-rail a')],scenes=[...root.querySelectorAll('.e-scene')];
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){rail.forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+entry.target.id));}
+ }),{root:root,rootMargin:'-18% 0px -58% 0px',threshold:0});
+ scenes.forEach(scene=>io.observe(scene));
+ const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');reveal.unobserve(entry.target)}}),{root:root,threshold:.12});
+ root.querySelectorAll('.e-section-head,.e-split,.e-steps,.e-visual-row,.e-tool-layout,.e-flow,.e-reflection,.e-evidence,.e-note').forEach(el=>{el.classList.add('e-reveal');if(reduced)el.classList.add('visible');else reveal.observe(el)});
+ const data={
+  research:{index:'WORKSTREAM 01 / RESEARCH',title:'ChatGPT + Consensus AI',copy:'ChatGPT structured the research question and helped interpret relevant findings. Consensus AI was used to search academic material related to AI, employment and social consequences.',output:'HAND-OFF / RESEARCH QUESTION → PAPERS + FINDINGS → SYNTHESISED NOTES'},
+  story:{index:'WORKSTREAM 02 / STORY + ART DIRECTION',title:'Claude + ChatGPT + Emergent AI',copy:'Sketches and references were supplied to Claude for storyboard exploration. The outputs were reviewed and revised; ChatGPT was then used to push the visual style beyond a palette-only change. Emergent AI received the selected narrative and website requirements.',output:'HAND-OFF / SKETCHES + REFERENCES → STORYBOARD → STYLE REVISION → WEBSITE PROMPT'},
+  product:{index:'WORKSTREAM 03 / PRODUCT ASSETS',title:'ChatGPT + Codex + Blender',copy:'Product reference images guided the separate asset workflow. Codex assisted with generating assembled and exploded product outputs; Blender was used for inspection and preparation before the assets were integrated into the website.',output:'OUTPUT / hero.glb + exploded.glb → BLENDER INSPECTION → WEBSITE'},
+  city:{index:'WORKSTREAM 04 / 3D CITY',title:'Antigravity + Blender MCP + Blender',copy:'Antigravity coordinated staged modelling tasks. Blender MCP provided the connection to the active Blender scene. Blender remained the production environment for geometry, scene organisation, lighting and cameras.',output:'OUTPUT / CHECKPOINTED .BLEND SCENES → civic_link_2030_phase9.glb'},
+  web:{index:'WORKSTREAM 05 / WEBSITE',title:'Codex + Three.js + GitHub',copy:'HTML, CSS and JavaScript formed the website structure and interaction. Three.js displayed the exported 3D assets. GitHub held source code and assets, recorded commits and supported publishing through GitHub Pages.',output:'OUTPUT / VERSIONED SOURCE + ASSETS → PUBLISHED INTERACTIVE WEBSITE'},
+  visual:{index:'WORKSTREAM 06 / VISUAL + VIDEO',title:'Figma Make + Adobe Firefly',copy:'Figma Make was used as a separate workspace for image-led interface exploration. Adobe Firefly was used to explore a short cinematic city sequence. These workflows remained distinct from direct GitHub website editing.',output:'OUTPUT / VISUAL EXPLORATION + FIVE-SECOND CINEMATIC VIDEO STUDY'}
+ };
+ const buttons=[...root.querySelectorAll('[data-e-tool]')];
+ const fields={index:root.querySelector('#e-detail-index'),title:root.querySelector('#e-detail-title'),copy:root.querySelector('#e-detail-copy'),output:root.querySelector('#e-detail-output')};
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  const item=data[btn.dataset.eTool];if(!item)return;
+  buttons.forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});
+  Object.keys(fields).forEach(k=>{if(fields[k])fields[k].textContent=item[k]});
+ }));
+ root.querySelectorAll('.e-rail a').forEach(a=>a.addEventListener('click',e=>{
+  const target=root.querySelector(a.getAttribute('href'));if(target){e.preventDefault();target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})}
+ }));
 })();
 </script>
 </body></html>
