@@ -417,6 +417,9 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 #section-E .e-section-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff24;padding-bottom:16px;margin-bottom:52px}
 #section-E .e-side{font:8px 'IBM Plex Mono';letter-spacing:.15em;color:#789098}
 #section-E .e-scene h2{font-size:clamp(42px,6vw,82px);line-height:.98;letter-spacing:-.07em;font-weight:500;color:#eef3f2;margin:0 0 20px}
+#section-E .e-light h2{color:#17282d}
+#section-E .e-light h2 em{color:#397d89}
+
 #section-E .e-body{max-width:650px;font-size:15px;line-height:1.8;color:#a7b7bc;margin:0 0 30px}
 #section-E .e-split{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
 #section-E .e-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:40px;background:#40515a;border:1px solid #40515a}
@@ -467,6 +470,49 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 @media(max-width:600px){#section-E .e-scene{padding:72px 21px;min-height:auto}#section-E .e-opening{min-height:auto;padding-top:75px;padding-bottom:65px}#section-E .e-opening h1{font-size:64px}#section-E .e-orbit-stage{min-height:290px;height:360px}#section-E .e-steps,#section-E .e-flow,#section-E .e-reflection,#section-E .e-evidence{grid-template-columns:1fr}#section-E .e-section-head{align-items:flex-start;gap:15px;flex-direction:column;margin-bottom:36px}#section-E .e-footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#section-E *,#section-E *:before,#section-E *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}#section-E .e-reveal{opacity:1!important;transform:none!important}}
 
+
+
+#section-E .e-map-scene{background:radial-gradient(ellipse at 50% 48%,#132b35 0%,#0b151c 58%,#080d12 100%)}
+#section-E .e-map-intro{max-width:760px;color:#a9b9bf;font-size:15px;line-height:1.8;margin:0 0 28px}
+#section-E .e-map-controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+#section-E .e-map-controls button{border:1px solid #3b5963;background:#101f27;color:#a9bec4;padding:10px 13px;font:8px 'IBM Plex Mono';letter-spacing:.1em;cursor:pointer}
+#section-E .e-map-controls button.active,#section-E .e-map-controls button:hover{border-color:#8bd8e6;background:#193541;color:#eaffff}
+#section-E .e-map-board{position:relative;isolation:isolate;padding:clamp(16px,3vw,34px);border:1px solid #35505a;background:linear-gradient(145deg,#0c1920ef,#0a1319f5),repeating-linear-gradient(0deg,transparent 0 39px,#8bd8e608 40px),repeating-linear-gradient(90deg,transparent 0 39px,#8bd8e608 40px);box-shadow:inset 0 0 90px #54c5dc0b}
+#section-E .e-map-label{font:8px 'IBM Plex Mono';letter-spacing:.18em;color:#81cbd8;text-transform:uppercase;margin:0 0 14px}
+#section-E .e-map-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;padding-bottom:56px}
+#section-E .e-map-source{position:relative;min-height:190px;padding:20px;border:1px solid #3b5963;background:linear-gradient(145deg,#172c35,#101d24);transition:opacity .25s,border-color .25s,transform .25s}
+#section-E .e-map-source:after{content:"";position:absolute;left:50%;bottom:-57px;width:1px;height:56px;background:linear-gradient(#72cbd9,#72cbd955)}
+#section-E .e-map-source .e-map-index{font:8px 'IBM Plex Mono';letter-spacing:.14em;color:#8bd8e6}
+#section-E .e-map-source h3{font-size:clamp(18px,2vw,25px);font-weight:500;letter-spacing:-.035em;color:#edf5f5;margin:18px 0 9px}
+#section-E .e-map-source p{font-size:11px;line-height:1.7;color:#a4b7bd;margin:0}
+#section-E .e-map-source small{display:block;margin-top:14px;color:#7d9ba4;font:8px 'IBM Plex Mono';letter-spacing:.08em}
+#section-E .e-map-junction{position:relative;max-width:760px;margin:0 auto 48px;padding:20px 24px;text-align:center;border:1px solid #70c7d4;background:radial-gradient(ellipse at 50% 0%,#1b4552,#10212a 72%);box-shadow:0 0 40px #4dc8dd18}
+#section-E .e-map-junction:after{content:"";position:absolute;left:50%;bottom:-49px;height:48px;width:1px;background:linear-gradient(#80d8e4,#80d8e455)}
+#section-E .e-map-junction b{font:9px 'IBM Plex Mono';letter-spacing:.16em;color:#9cebf2;font-weight:400}
+#section-E .e-map-junction h3{font-size:clamp(21px,3vw,32px);font-weight:500;color:#f0f6f5;margin:10px 0 6px}
+#section-E .e-map-junction p{font-size:11px;line-height:1.65;color:#a9c0c5;margin:0}
+#section-E .e-map-branches{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:20px}
+#section-E .e-map-branches:before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,#4b9aa9,#9b7d65,#4b9aa9)}
+#section-E .e-map-branch{position:relative;min-height:228px;padding:18px 16px;border:1px solid #344c55;background:#111f27;transition:opacity .25s,border-color .25s,transform .25s}
+#section-E .e-map-branch:before{content:"";position:absolute;top:-21px;left:50%;height:20px;width:1px;background:#65b8c5}
+#section-E .e-map-branch .e-map-index{font:8px 'IBM Plex Mono';letter-spacing:.13em;color:#8bd8e6}
+#section-E .e-map-branch h3{font-size:19px;font-weight:500;color:#eef4f3;margin:22px 0 8px}
+#section-E .e-map-branch p{font-size:11px;line-height:1.7;color:#a4b6bc;margin:0}
+#section-E .e-map-branch .e-map-chain{border-top:1px solid #344c55;margin-top:15px;padding-top:12px;color:#8fd4df;font:8px/1.8 'IBM Plex Mono';letter-spacing:.04em}
+#section-E .e-map-branch[data-map-origin~="log"]{border-top:2px solid #83d2df}
+#section-E .e-map-branch[data-map-origin~="section-a"]{border-top:2px solid #d6a47f}
+#section-E .e-map-branch[data-map-origin~="brief"]{border-top:2px solid #a4c69e}
+#section-E .e-map-merge{position:relative;margin:50px auto 0;max-width:900px;padding:22px;text-align:center;border:1px solid #80cbd8;background:linear-gradient(90deg,#132a33,#1b3d47,#132a33)}
+#section-E .e-map-merge:before{content:"";position:absolute;left:50%;top:-51px;height:50px;width:1px;background:linear-gradient(#6ebdc9,#6ebdc955)}
+#section-E .e-map-merge b{font:8px 'IBM Plex Mono';letter-spacing:.16em;color:#8bd8e6}
+#section-E .e-map-merge h3{font-size:clamp(24px,4vw,42px);font-weight:500;letter-spacing:-.045em;color:#f0f7f6;margin:10px 0}
+#section-E .e-map-merge p{font-size:11px;line-height:1.7;color:#b0c3c8;margin:0}
+#section-E .e-map-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;color:#77949d;font:8px 'IBM Plex Mono';letter-spacing:.1em}
+#section-E .e-map-node{transition:opacity .25s,filter .25s,border-color .25s}
+#section-E .e-map-node.is-dim{opacity:.24;filter:saturate(.35)}
+#section-E .e-map-node.is-related{border-color:#a3eaf0;box-shadow:0 0 22px #5ed7e31c}
+@media(max-width:900px){#section-E .e-map-branches{grid-template-columns:repeat(2,minmax(0,1fr))}#section-E .e-map-branches:before{display:none}#section-E .e-map-branch:before{display:none}}
+@media(max-width:600px){#section-E .e-map-sources{grid-template-columns:1fr;padding-bottom:36px}#section-E .e-map-source{min-height:0}#section-E .e-map-source:after{bottom:-37px;height:36px}#section-E .e-map-junction{margin-bottom:36px}#section-E .e-map-junction:after{bottom:-37px;height:36px}#section-E .e-map-branches{grid-template-columns:1fr;padding-top:0}#section-E .e-map-merge{margin-top:28px}#section-E .e-map-merge:before{top:-29px;height:28px}}
 
 /* Section E / process archive access */
 #section-E .e-archive-link{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:30px;padding:26px 28px;background:#0c1a21;border:1px solid #38515a;border-left:3px solid #8bd8e6;color:#e9f2f2}
@@ -621,7 +667,7 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 <div class="e-shell">
 <div class="e-topbar"><span>CIVIC LINK <b>/</b> 2030</span><span>PROCESS DOCUMENTARY <b>·</b> HUMAN-DIRECTED / AI-ASSISTED</span></div>
 <nav class="e-rail" aria-label="Process chapters">
-<a href="#e-opening" class="current">00 / OVERVIEW</a><a href="#e-research">01 / RESEARCH</a><a href="#e-story">02 / STORY</a><a href="#e-tools">03 / TOOLCHAIN</a><a href="#e-world">04 / 3D WORLD</a><a href="#e-build">05 / WEB</a><a href="#e-review">06 / REVIEW</a><a href="#e-evidence-gallery">07 / EVIDENCE</a>
+<a href="#e-opening" class="current">00 / OVERVIEW</a><a href="#e-research">01 / RESEARCH</a><a href="#e-story">02 / STORY</a><a href="#e-gigamap">03 / GIGAMAP</a><a href="#e-tools">04 / TOOLCHAIN</a><a href="#e-world">05 / 3D WORLD</a><a href="#e-build">06 / WEB</a><a href="#e-review">07 / REVIEW</a><a href="#e-evidence-gallery">08 / EVIDENCE</a>
 </nav>
 <main class="e-content">
 <section class="e-scene e-opening" id="e-opening">
@@ -666,9 +712,74 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 <div class="e-note">The storyboard process is documented in the Smart Tools Jury Section A source: sketches and references → Claude output → revision request → ChatGPT art-direction correction → Emergent AI website prompt.</div>
 </div>
 </section>
+<section class="e-scene e-map-scene" id="e-gigamap">
+<div class="e-inner">
+<div class="e-section-head"><div class="e-kicker">03 / THREE DOCUMENTS · ONE PRODUCTION NETWORK</div><span class="e-side">SOURCE → HAND-OFF → OUTPUT</span></div>
+<h2>Three records.<br><em>One connected system.</em></h2>
+<p class="e-map-intro">The three documents record different layers of the same project. The jury brief defines what must be designed. Section A records the research and visual-story development. The AI usage log traces how those ideas were translated into 3D assets, product models and a published interactive experience. They connect through human decisions and manual hand-offs, not one automatic AI pipeline.</p>
+<div class="e-map-controls" role="group" aria-label="Highlight workflow from a source document">
+<button type="button" class="active" data-map-focus="all">SHOW FULL NETWORK</button>
+<button type="button" data-map-focus="brief">01 / JURY BRIEF</button>
+<button type="button" data-map-focus="section-a">02 / SECTION A</button>
+<button type="button" data-map-focus="log">03 / DEVELOPMENT LOG</button>
+</div>
+<div class="e-map-board">
+<div class="e-map-label">SOURCE DOCUMENTS / THREE INPUT LAYERS</div>
+<div class="e-map-sources">
+<article class="e-map-source e-map-node" data-map-origin="brief">
+<div class="e-map-index">DOC 01 / DESIGN MISSION</div><h3>Jury brief</h3>
+<p>Defines the 2030 challenge and asks for a future vision, world-building visuals, a day-in-the-life storyboard, a design intervention and AI process documentation.</p>
+<small>ROLE / SCOPE · INTENT · DELIVERABLES</small>
+</article>
+<article class="e-map-source e-map-node" data-map-origin="section-a">
+<div class="e-map-index">DOC 02 / PART A</div><h3>Research + story evidence</h3>
+<p>Records the research prompt, Consensus AI search, highlighted findings, sketches and references, Claude storyboard exploration, art-direction correction and Emergent prompt.</p>
+<small>ROLE / EVIDENCE → NARRATIVE → VISUAL DIRECTION</small>
+</article>
+<article class="e-map-source e-map-node" data-map-origin="log">
+<div class="e-map-index">DOC 03 / PROCESS RECORD</div><h3>AI usage + development log</h3>
+<p>Records tool responsibilities, production phases, prompt examples, Blender and product pipelines, website development, iteration and limitations.</p>
+<small>ROLE / TOOLCHAIN · HAND-OFFS · TECHNICAL RECORD</small>
+</article>
+</div>
+<div class="e-map-junction e-map-node" data-map-origin="brief section-a log">
+<b>THE HUMAN DESIGN CONTROL LAYER</b><h3>Interpret → Select → Direct → Validate</h3>
+<p>The designer connects the documents: sets the concept and visual language, chooses references, evaluates AI output, moves files between tools, decides what to build and tests the result.</p>
+</div>
+<div class="e-map-label">PRODUCTION NETWORK / PARALLEL WORKSTREAMS</div>
+<div class="e-map-branches">
+<article class="e-map-branch e-map-node" data-map-origin="brief section-a log">
+<div class="e-map-index">STREAM 01 / STORY + VISUALS</div><h3>Build the narrative</h3>
+<p>Research findings and rough references inform the storyboard. Claude explores the frames; ChatGPT helps correct the art direction. Figma Make remains a separate visual-exploration workspace.</p>
+<div class="e-map-chain">CHATGPT → CONSENSUS AI → SKETCHES → CLAUDE → CHATGPT → FIGMA MAKE</div>
+</article>
+<article class="e-map-branch e-map-node" data-map-origin="brief log">
+<div class="e-map-index">STREAM 02 / 3D CITY</div><h3>Build the world</h3>
+<p>Antigravity coordinates modelling tasks, Blender MCP connects to the active scene, and Blender produces the city geometry, lighting and camera work.</p>
+<div class="e-map-chain">CHATGPT → ANTIGRAVITY → BLENDER MCP → BLENDER → CITY GLB</div>
+</article>
+<article class="e-map-branch e-map-node" data-map-origin="brief log">
+<div class="e-map-index">STREAM 03 / PRODUCT</div><h3>Develop the intervention</h3>
+<p>Product references guide a separate model workflow. Codex or image-to-3D tools assist; Blender is used to inspect and prepare the assembled and exploded assets.</p>
+<div class="e-map-chain">CHATGPT / IMAGE GEN → REFERENCES → CODEX / IMAGE-TO-3D → BLENDER → HERO + EXPLODED GLB</div>
+</article>
+<article class="e-map-branch e-map-node" data-map-origin="brief log">
+<div class="e-map-index">STREAM 04 / DIGITAL EXPERIENCE</div><h3>Make it interactive</h3>
+<p>Codex supports code implementation; Three.js renders browser-based 3D; GitHub versions source and assets; GitHub Pages publishes the experience. Firefly is a separate video exploration.</p>
+<div class="e-map-chain">CODEX → HTML / CSS / JS → THREE.JS → GITHUB → GITHUB PAGES</div>
+</article>
+</div>
+<div class="e-map-merge e-map-node" data-map-origin="brief section-a log">
+<b>CONVERGENCE / CIVIC LINK 2030</b><h3>One interactive speculative world</h3>
+<p>Research + visual narrative + city environment + product intervention + interactive website + process evidence.</p>
+</div>
+<div class="e-map-foot"><span>CONTINUOUS LOOP / HUMAN BRIEF → AI EXPLORATION → REVIEW → REFINE → IMPLEMENT → TEST</span><span>HAND-OFFS ARE MANUAL / TOOLS ARE NOT ONE INTEGRATED SYSTEM</span></div>
+</div>
+</div>
+</section>
 <section class="e-scene e-mid" id="e-tools">
 <div class="e-inner">
-<div class="e-section-head"><div class="e-kicker">03 / THE TOOLCHAIN</div><span class="e-side">SELECT A WORKSTREAM TO INSPECT</span></div>
+<div class="e-section-head"><div class="e-kicker">04 / THE TOOLCHAIN</div><span class="e-side">SELECT A WORKSTREAM TO INSPECT</span></div>
 <h2>Different tools.<br><em>Different jobs.</em></h2>
 <p class="e-body">The workflow was not a single connected AI system. Each application handled a specific task; prompts, images, code and exported assets moved between environments through deliberate hand-offs.</p>
 <div class="e-tool-layout">
@@ -689,7 +800,7 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 </section>
 <section class="e-scene e-dark" id="e-world">
 <div class="e-inner">
-<div class="e-section-head"><div class="e-kicker">04 / BUILD THE WORLD + OBJECTS</div><span class="e-side">3D PRODUCTION PIPELINE</span></div>
+<div class="e-section-head"><div class="e-kicker">05 / BUILD THE WORLD + OBJECTS</div><span class="e-side">3D PRODUCTION PIPELINE</span></div>
 <div class="e-split">
 <div><h2>A city built<br><em>in stages.</em></h2><p class="e-body">Blender 4.5.2 LTS was the primary 3D production environment. Antigravity coordinated modelling tasks and script batches; Blender MCP connected the AI-assisted workflow to the active Blender scene; Blender held the actual geometry, lighting and camera work.</p><p class="e-body">Product assets followed a separate route: reference images guided the Codex-assisted workflow, with Blender used for inspection and preparation before GLB export.</p></div>
 <div class="e-flow">
@@ -705,7 +816,7 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 </section>
 <section class="e-scene e-light" id="e-build">
 <div class="e-inner">
-<div class="e-section-head"><div class="e-kicker">05 / MAKE IT INTERACTIVE</div><span class="e-side">CODE → RENDER → VERSION → PUBLISH</span></div>
+<div class="e-section-head"><div class="e-kicker">06 / MAKE IT INTERACTIVE</div><span class="e-side">CODE → RENDER → VERSION → PUBLISH</span></div>
 <h2>From assets to<br><em>an experience.</em></h2>
 <p class="e-body">The website evolved from a conventional presentation into an interactive digital experience. HTML, CSS and JavaScript structure the interface; Three.js renders browser-based 3D assets; GitHub stores the source and assets, tracks changes and supports restoration; GitHub Pages provides the publishing route.</p>
 <div class="e-steps">
@@ -719,7 +830,7 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 </section>
 <section class="e-scene e-light" id="e-review">
 <div class="e-inner">
-<div class="e-section-head"><div class="e-kicker">06 / ITERATION + EVALUATION</div><span class="e-side">HUMAN JUDGEMENT REMAINS CENTRAL</span></div>
+<div class="e-section-head"><div class="e-kicker">07 / ITERATION + EVALUATION</div><span class="e-side">HUMAN JUDGEMENT REMAINS CENTRAL</span></div>
 <h2>AI can accelerate.<br><em>It cannot decide.</em></h2>
 <p class="e-body">The designer remained responsible for the concept, visual direction, reference selection, evaluation of outputs, implementation priorities and final testing. AI supported exploration and execution, but its outputs were repeatedly reviewed and corrected.</p>
 <div class="e-reflection">
@@ -737,7 +848,7 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 </section>
 <section class="e-scene e-dark" id="e-evidence-gallery">
 <div class="e-inner">
-<div class="e-section-head"><div class="e-kicker">07 / VISUAL EVIDENCE ARCHIVE</div><span class="e-side">ORIGINAL PROJECT ASSETS · SELECT TO INSPECT</span></div>
+<div class="e-section-head"><div class="e-kicker">08 / VISUAL EVIDENCE ARCHIVE</div><span class="e-side">ORIGINAL PROJECT ASSETS · SELECT TO INSPECT</span></div>
 <h2>The work, <em>unfiltered.</em></h2>
 <p class="e-body">A visual archive of the original project material: storyboard frames, product references, research and prompt pages, development-log evidence, working screenshots and visual process boards. Select any image to open it in the full-screen viewer.</p>
 <div class="e-gallery-filters" role="group" aria-label="Filter visual evidence">
@@ -1125,6 +1236,17 @@ window.initExplodedViewer=()=>{const canvas=document.querySelector('.exploded-ca
   web:{index:'WORKSTREAM 05 / WEBSITE',title:'Codex + Three.js + GitHub',copy:'HTML, CSS and JavaScript formed the website structure and interaction. Three.js displayed the exported 3D assets. GitHub held source code and assets, recorded commits and supported publishing through GitHub Pages.',output:'OUTPUT / VERSIONED SOURCE + ASSETS → PUBLISHED INTERACTIVE WEBSITE'},
   visual:{index:'WORKSTREAM 06 / VISUAL + VIDEO',title:'Figma Make + Adobe Firefly',copy:'Figma Make was used as a separate workspace for image-led interface exploration. Adobe Firefly was used to explore a short cinematic city sequence. These workflows remained distinct from direct GitHub website editing.',output:'OUTPUT / VISUAL EXPLORATION + FIVE-SECOND CINEMATIC VIDEO STUDY'}
  };
+ const mapNodes=[...root.querySelectorAll('.e-map-node')],mapButtons=[...root.querySelectorAll('[data-map-focus]')];
+ mapButtons.forEach(btn=>btn.addEventListener('click',()=>{
+  const focus=btn.dataset.mapFocus;
+  mapButtons.forEach(b=>b.classList.toggle('active',b===btn));
+  mapNodes.forEach(node=>{
+   const origins=(node.dataset.mapOrigin||'').split(/\s+/);
+   const related=focus==='all'||origins.includes(focus);
+   node.classList.toggle('is-dim',!related);
+   node.classList.toggle('is-related',focus!=='all'&&related);
+  });
+ }));
  const buttons=[...root.querySelectorAll('[data-e-tool]')];
  const fields={index:root.querySelector('#e-detail-index'),title:root.querySelector('#e-detail-title'),copy:root.querySelector('#e-detail-copy'),output:root.querySelector('#e-detail-output')};
  buttons.forEach(btn=>btn.addEventListener('click',()=>{
