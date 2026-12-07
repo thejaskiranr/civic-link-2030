@@ -467,6 +467,15 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 @media(max-width:600px){#section-E .e-scene{padding:72px 21px;min-height:auto}#section-E .e-opening{min-height:auto;padding-top:75px;padding-bottom:65px}#section-E .e-opening h1{font-size:64px}#section-E .e-orbit-stage{min-height:290px;height:360px}#section-E .e-steps,#section-E .e-flow,#section-E .e-reflection,#section-E .e-evidence{grid-template-columns:1fr}#section-E .e-section-head{align-items:flex-start;gap:15px;flex-direction:column;margin-bottom:36px}#section-E .e-footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#section-E *,#section-E *:before,#section-E *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}#section-E .e-reveal{opacity:1!important;transform:none!important}}
 
+
+/* Section E / process archive access */
+#section-E .e-archive-link{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:30px;padding:26px 28px;background:#0c1a21;border:1px solid #38515a;border-left:3px solid #8bd8e6;color:#e9f2f2}
+#section-E .e-archive-link span{font:8px 'IBM Plex Mono';letter-spacing:.15em;color:#8bd8e6}
+#section-E .e-archive-link h3{font-size:clamp(22px,3vw,34px);font-weight:500;margin:12px 0 7px;color:#eef4f3}
+#section-E .e-archive-link p{font-size:12px;line-height:1.7;color:#a7b7bc;margin:0;max-width:650px}
+#section-E .e-archive-link a{flex:none;padding:14px 17px;border:1px solid #78cbd8;color:#b8f0f4;text-decoration:none;font:8px 'IBM Plex Mono';letter-spacing:.1em;transition:.2s}
+#section-E .e-archive-link a:hover{background:#173640;color:white}
+@media(max-width:700px){#section-E .e-archive-link{align-items:flex-start;flex-direction:column}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"}}</script>
@@ -692,6 +701,7 @@ body.a-section-opening #deck>.nav{opacity:0;pointer-events:none;transition:opaci
 <article><b>LIMITATIONS / VALIDATION</b><h3>Evidence over assumption</h3><p>A commit records a code change, not universal device testing. Explored tools and proposed features are not described as completed outputs.</p></article>
 </div>
 <div class="e-note">The working loop: human brief → AI exploration → review output → refine / correct → implement → test and document. This is the central method behind Civic Link 2030.</div>
+<div class="e-archive-link"><div><span>PROCESS ARCHIVE / EXTENDED DOCUMENTATION</span><h3>Explore the complete workflow.</h3><p>Open the supporting process dossier for the full tool hand-offs, project stages, recorded production details and evaluation notes.</p></div><a href="process-documentation.html" target="_blank" rel="noopener">OPEN PROCESS ARCHIVE ↗</a></div>
 </div>
 </section>
 <footer class="e-footer"><span>CIVIC LINK / 2030</span><span>AI USAGE · TOOLS · WORKFLOWS · DEVELOPMENT</span><a href="#e-opening">BACK TO BEGIN ↑</a></footer>
