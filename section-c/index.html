@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIVIC LINK 2030 / A Day in the Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e9e8e1;--ink:#1c2b32;--muted:#64747a;--line:#b8c0bb;--rust:#b65d43;--blue:#435e6d;--dark:#101a20}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,Arial,sans-serif}
+button,a{font:inherit}.mono{font:9px 'IBM Plex Mono',monospace;letter-spacing:.15em;text-transform:uppercase}
+.top{height:58px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:#e9e8e1eF;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{font-size:12px;font-weight:700;letter-spacing:.12em}.brand span{color:var(--rust);padding:0 9px}.topright{display:flex;align-items:center;gap:20px;color:var(--muted)}
+.topright a{color:inherit;text-decoration:none}.topright a:hover{color:var(--rust)}
+.hero{min-height:86vh;padding:8vh 7vw 7vh;display:grid;grid-template-columns:.8fr 1.2fr;gap:5vw;align-items:center;background:linear-gradient(125deg,#e9e8e1,#dce1dc)}
+.eyebrow{color:var(--rust);margin-bottom:22px}.hero h1{font-size:clamp(54px,8vw,112px);line-height:.88;letter-spacing:-.075em;font-weight:600;margin:0 0 28px;max-width:8ch}
+.hero h1 em{font-family:Georgia,serif;font-weight:400;color:var(--rust)}
+.hero p{max-width:440px;color:#52636a;line-height:1.75;font-size:16px}
+.heroMeta{display:flex;gap:25px;border-top:1px solid #b7c1bc;padding-top:18px;margin-top:35px}.heroMeta span{font:8px 'IBM Plex Mono';letter-spacing:.1em;color:#718087}.heroMeta b{display:block;color:#263941;font-size:10px;font-weight:500;margin-top:7px}
+.heroArt{position:relative;min-height:510px;background:#26333a;overflow:hidden;box-shadow:0 28px 80px #24353a30}
+.heroArt img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:saturate(.72)}
+.heroArt:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14232a38,transparent 65%),linear-gradient(0deg,#101a2066,transparent 55%)}
+.heroStamp{position:absolute;z-index:2;left:24px;bottom:22px;color:#f2f0e8}.heroStamp b{display:block;font-size:23px;font-weight:500}.heroStamp span{color:#c4d0ce}
+.scroll{display:inline-flex;gap:18px;align-items:center;margin-top:38px;color:var(--ink);text-decoration:none}.scroll i{font-style:normal;color:var(--rust);font-size:20px}
+.timelineBar{position:sticky;top:58px;z-index:15;background:#17252b;color:#e5e8e3;display:flex;align-items:center;gap:0;padding:0 4vw;overflow:auto}
+.timelineBar .label{flex:none;color:#8ea0a3;margin-right:22px}
+.timelineBar button{flex:none;padding:17px 18px;border:0;border-bottom:2px solid transparent;background:transparent;color:#aab8b8;cursor:pointer;font:9px 'IBM Plex Mono';letter-spacing:.1em}
+.timelineBar button:hover,.timelineBar button.active{color:#fff;border-color:#d17a5c}
+main{padding-bottom:80px}.chapter{padding:92px 7vw 78px;border-bottom:1px solid #c5ccc7;scroll-margin-top:118px}
+.chapterHead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.chapterNo{color:var(--rust);margin-bottom:12px}.chapter h2{font-size:clamp(38px,5vw,68px);letter-spacing:-.065em;line-height:.94;font-weight:500;margin:0}
+.chapterMeta{text-align:right;color:#617278;line-height:1.9}
+.chapterIntro{max-width:760px;color:#53646b;line-height:1.75;font-size:15px;margin:0 0 30px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shot{background:#f2f1eb;border:1px solid #b8c2bd;cursor:pointer;transition:transform .25s,box-shadow .25s;min-width:0}
+.shot:hover{transform:translateY(-4px);box-shadow:0 16px 36px #23383a20}
+.shotVisual{height:clamp(190px,24vw,330px);position:relative;overflow:hidden;background:#45545c}
+.shotVisual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.shot:hover .shotVisual img{transform:scale(1.035)}
+.shotVisual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101a2040,transparent 48%);pointer-events:none}
+.shotText{padding:17px 18px 19px}.shotText b{font:9px 'IBM Plex Mono';color:var(--rust);letter-spacing:.1em}.shotText h3{font-size:19px;line-height:1.15;margin:11px 0 8px;font-weight:600}.shotText p{font-size:12px;line-height:1.65;color:#5d6c70;margin:0}
+.shotText .time{display:block;margin-top:12px;color:#738187;font:8px 'IBM Plex Mono'}
+.quote{margin-top:24px;padding:23px 26px;background:#dce2dc;border-left:3px solid var(--rust);display:grid;grid-template-columns:180px 1fr;gap:25px;align-items:center}
+.quote span{font:9px 'IBM Plex Mono';letter-spacing:.12em;color:#9a543f}.quote blockquote{margin:0;font-family:Georgia,serif;font-size:clamp(18px,2vw,25px);line-height:1.45;color:#34464d}
+.singleShot{grid-template-columns:repeat(2,minmax(0,1fr))}
+.endcard{padding:120px 7vw;background:#111c22;color:#edf0e9;min-height:55vh;display:flex;flex-direction:column;justify-content:center}
+.endcard .mono{color:#9dc1c2}.endcard h2{font-size:clamp(38px,6vw,82px);line-height:1;letter-spacing:-.06em;max-width:900px;font-weight:500;margin:28px 0}.endcard h2 em{font-family:Georgia,serif;color:#d17a5c;font-weight:400}.endcard p{color:#aab8b8;max-width:520px;line-height:1.7}
+.modal{position:fixed;inset:0;z-index:50;background:#071117eF;display:none;align-items:center;justify-content:center;padding:5vw}.modal.open{display:flex}
+.modal figure{margin:0;width:min(1100px,100%);max-height:90vh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#e9e8e1}
+.modal img{width:100%;height:100%;max-height:76vh;object-fit:contain;background:#18242a}
+.modal figcaption{padding:17px 22px;display:flex;justify-content:space-between;gap:20px;align-items:center}.modal figcaption b{font-size:15px}.modal button{border:1px solid #8b9997;background:transparent;padding:9px 14px;cursor:pointer;color:#263941}
+.progress{position:fixed;z-index:30;top:58px;left:0;height:2px;background:var(--rust);width:0;pointer-events:none}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:90px 6vw 55px}.heroArt{min-height:360px}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter{padding:70px 6vw}.quote{grid-template-columns:1fr;gap:10px}}
+@media(max-width:560px){.top{padding:0 16px}.topright{gap:9px}.topright .hideSmall{display:none}.hero h1{font-size:60px}.heroArt{min-height:290px}.shots,.singleShot{grid-template-columns:1fr}.shotVisual{height:250px}.chapterHead{display:block}.chapterMeta{text-align:left;margin-top:15px}.timelineBar{padding:0 10px}.timelineBar .label{display:none}.timelineBar button{padding:15px 12px}.quote{padding:20px}.modal{padding:12px}.modal figcaption{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="top"><div class="brand">CIVIC LINK <span>/</span> WORLD 2030</div><div class="topright mono"><a href="../index.html">PROJECT HOME</a><span class="hideSmall">SECTION C / FUTURE EXPERIENCE</span></div></header>
+<section class="hero" id="top">
+<div><div class="eyebrow mono">A DAY IN THE LIFE / WORLD 2030</div><h1>The day<br>everything<br><em>knows you.</em></h1><p>One ordinary day in Lia’s life. A connected identity system makes movement safer, services faster and everyday routines almost effortless. The same system quietly records where she goes.</p>
+<div class="heroMeta"><span>SUBJECT<b>LIA / NYC</b></span><span>TIMEFRAME<b>07:30 AM — 12:15 AM</b></span><span>STORY<b>07 CHAPTERS</b></span></div><a class="scroll mono" href="#chapter-01">ENTER THE DAY <i>↓</i></a></div>
+<div class="heroArt"><img src="../section-a-frame-02.jpg" alt="Cinematic future city reference"><div class="heroStamp"><span class="mono">WORLD 2030 / FIELD RECORD 001</span><b>The Ambient Routine</b></div></div>
+</section>
+<nav class="timelineBar"><span class="label mono">DAY TIMELINE</span>
+<button class="active" data-target="chapter-01">01 / 07:30</button><button data-target="chapter-02">02 / 08:30</button><button data-target="chapter-03">03 / 09:15</button><button data-target="chapter-04">04 / 14:30</button><button data-target="chapter-05">05 / 18:45</button><button data-target="chapter-06">06 / 23:45</button><button data-target="chapter-07">07 / 00:15</button>
+</nav>
+<main>
+<section class="chapter" id="chapter-01"><div class="chapterHead"><div><div class="chapterNo mono">FRAME 01 / 07:30 AM</div><h2>The Ambient Routine</h2></div><div class="chapterMeta mono">INT. LIA’S APARTMENT, NYC<br>MORNING / 00:00–00:14</div></div><p class="chapterIntro">The day begins quietly. Lia brushes her teeth, puts on her blazer and moves through a routine that no longer requires her to check for keys or carry a visible identity card.</p>
+<div class="shots">
+<article class="shot" data-title="01A / Wide establishing" data-caption="From the bedroom, Lia is seen brushing her teeth. Office towers crowd the window in flat blue-grey light."><div class="shotVisual"><img src="../section-a-frame-03.jpg" alt="Morning apartment establishing view"></div><div class="shotText"><b>01A / WIDE ESTABLISHING</b><h3>The morning routine</h3><p>From the bedroom, Lia is seen brushing her teeth. Office towers crowd the window.</p><span class="time">00:00–00:04 / 4 SEC</span></div></article>
+<article class="shot" data-title="01B / Medium profile" data-caption="Lia puts down her toothbrush. Light catches the patch at the top of her sternum, just below where the collarbones meet."><div class="shotVisual"><img src="../section-a-frame-04.jpg" alt="Lia in the bathroom"></div><div class="shotText"><b>01B / MEDIUM PROFILE</b><h3>The patch is revealed</h3><p>Light catches the identity patch just below the collarbones.</p><span class="time">00:04–00:09 / 5 SEC</span></div></article>
+<article class="shot" data-title="01C / Medium close-up" data-caption="Lia takes her blazer from the hook. The patch is briefly visible as she turns."><div class="shotVisual"><img src="../section-a-frame-05.jpg" alt="Lia reaches for her blazer"></div><div class="shotText"><b>01C / MEDIUM CLOSE-UP</b><h3>Ready to leave</h3><p>Lia takes her blazer from the hook. The patch is briefly visible as she turns.</p><span class="time">00:09–00:14 / 5 SEC</span></div></article>
+</div><div class="quote"><span>LIA / VOICEOVER</span><blockquote>“I used to check for my keys before I left. I still reach for them sometimes.”</blockquote></div></section>
+<section class="chapter" id="chapter-02"><div class="chapterHead"><div><div class="chapterNo mono">FRAME 02 / 08:30 AM</div><h2>The Morning Metro</h2></div><div class="chapterMeta mono">INT. NYC SUBWAY STATION & TRAIN<br>MORNING / 00:14–00:32</div></div><p class="chapterIntro">Commuters pass through flush floor-mounted fare readers without slowing. A public-safety alert appears above the carriage door, and passengers connect the result to the identity patch.</p><div class="shots singleShot">
+<article class="shot" data-title="02A / Station entrance" data-caption="Commuters walk between flush floor-mounted fare readers without slowing."><div class="shotVisual"><img src="../section-a-frame-06.jpg" alt="Subway station entrance"></div><div class="shotText"><b>02A / WIDE / STATION ENTRANCE</b><h3>Movement without a pause</h3><p>Commuters walk between flush floor-mounted fare readers.</p><span class="time">00:14–00:18 / 4 SEC</span></div></article>
+<article class="shot" data-title="02B / Subway interior" data-caption="Lia glances at the news display above the carriage door. It reads: MISSING CHILD FOUND SAFE • SUSPECT IN CUSTODY."><div class="shotVisual"><img src="../section-a-frame-07.jpg" alt="Subway carriage and public safety display"></div><div class="shotText"><b>02B / WIDE / SUBWAY INTERIOR</b><h3>A system credited with safety</h3><p>A news display reports a missing child found safe and a suspect in custody.</p><span class="time">00:18–00:32 / 14 SEC</span></div></article>
+</div><div class="quote"><span>BACKGROUND DIALOGUE</span><blockquote>“They said it was the patch that led them there.”</blockquote></div></section>
+<section class="chapter" id="chapter-03"><div class="chapterHead"><div><div class="chapterNo mono">FRAME 03 / 09:15 AM</div><h2>Touchless Office Arrival</h2></div><div class="chapterMeta mono">INT. CORPORATE OFFICE LOBBY<br>MORNING / 00:32–00:45</div></div><p class="chapterIntro">Lia walks through three identical sensor arches with coffee in hand. At the security desk, Ray’s display logs an address match. A doorway has become an identity checkpoint.</p><div class="shots singleShot">
+<article class="shot" data-title="03A / Eye-level wide" data-caption="Lia walks straight through the middle of three identical sensor arches, coffee in hand."><div class="shotVisual"><img src="../section-a-frame-08.jpg" alt="Office lobby sensor arches"></div><div class="shotText"><b>03A / EYE-LEVEL WIDE / LOBBY</b><h3>Access without a badge</h3><p>Lia walks through the sensor arches without breaking stride.</p><span class="time">00:32–00:38 / 6 SEC</span></div></article>
+<article class="shot" data-title="03B / Security desk" data-caption="Lia greets Ray. His display logs the address match at 09:14:52."><div class="shotVisual"><img src="../section-a-frame-09.jpg" alt="Lia speaks with security at the office"></div><div class="shotText"><b>03B / MEDIUM / SECURITY DESK</b><h3>Every doorway is logged</h3><p>Ray’s display records Lia’s address match at 09:14:52.</p><span class="time">00:38–00:45 / 7 SEC</span></div></article>
+</div><div class="quote"><span>LIA / VOICEOVER</span><blockquote>“I used to badge in once. Now it logs every time I cross a doorway.”</blockquote></div></section>
+<section class="chapter" id="chapter-04"><div class="chapterHead"><div><div class="chapterNo mono">FRAME 04 / 02:30 PM</div><h2>A Delivery for Devon</h2></div><div class="chapterMeta mono">INT. OPEN-PLAN OFFICE<br>AFTERNOON / 00:45–01:02</div></div><p class="chapterIntro">An autonomous courier cart stops beside Devon. The system routes a confidential legal envelope to the right person, while the office treats the interaction as ordinary convenience.</p><div class="shots singleShot">
+<article class="shot" data-title="04A / Workstations" data-caption="Lia watches her workflow queue as an autonomous courier cart stops beside Devon."><div class="shotVisual"><img src="../section-a-frame-10.jpg" alt="Office workstations and autonomous courier"></div><div class="shotText"><b>04A / MEDIUM WIDE / WORKSTATIONS</b><h3>Delivery inside the office</h3><p>Lia watches her workflow queue as a courier cart arrives beside Devon.</p><span class="time">00:45–00:50 / 5 SEC</span></div></article>
+<article class="shot" data-title="04B / Courier pickup" data-caption="Devon lifts the hatch and pulls out an envelope marked CONFIDENTIAL — LEGAL."><div class="shotVisual"><img src="../section-a-frame-11.jpg" alt="Confidential envelope inside courier cart"></div><div class="shotText"><b>04B / CLOSE-UP INSERT / COURIER PICKUP</b><h3>A verified hand-off</h3><p>Devon retrieves the envelope marked “CONFIDENTIAL — LEGAL”.</p><span class="time">00:50–01:02 / 12 SEC</span></div></article>
+</div><div class="quote"><span>DEVON</span><blockquote>“Estate papers. I’m glad these didn’t sit in my lobby all afternoon.”</blockquote></div></section>
+<section class="chapter" id="chapter-05"><div class="chapterHead"><div><div class="chapterNo mono">FRAME 05 / 06:45 PM</div><h2>Seven Minutes</h2></div><div class="chapterMeta mono">EXT. NEIGHBORHOOD LIBRARY<br>DUSK / 01:02–01:16</div></div><p class="chapterIntro">Outside the neighborhood library, Lia confirms a pickup pin. Seven minutes later a courier arrives by motorbike. Speed and convenience have become part of the city's ambient infrastructure.</p><div class="shots singleShot">
+<article class="shot" data-title="05A / Library bench" data-caption="Still in her charcoal blazer and grey top, Lia confirms the pickup pin outside her neighborhood library."><div class="shotVisual"><img src="../section-a-frame-12.jpg" alt="Lia at the neighborhood library"></div><div class="shotText"><b>05A / MEDIUM WIDE / LIBRARY BENCH</b><h3>Request confirmed</h3><p>Lia confirms the pickup pin outside the library.</p><span class="time">01:02–01:07 / 5 SEC</span></div></article>
+<article class="shot" data-title="05B / Pickup" data-caption="Seven minutes later, a courier on a motorbike checks Lia’s name and hands her the bag."><div class="shotVisual"><img src="../section-a-frame-02.jpg" alt="Courier delivery in the city"></div><div class="shotText"><b>05B / MEDIUM LOW ANGLE / PICKUP</b><h3>Seven minutes later</h3><p>The courier checks Lia’s name and hands her the bag.</p><span class="time">01:07–01:16 / 9 SEC</span></div></article>
+</div><div class="quote"><span>LIA / TO HERSELF</span><blockquote>“Seven minutes.”</blockquote></div></section>
+<section class="chapter" id="chapter-06"><div class="chapterHead"><div><div class="chapterNo mono">FRAME 06 / 11:45 PM</div><h2>The Park After Dark</h2></div><div class="chapterMeta mono">EXT. NYC NEIGHBORHOOD PARK<br>NIGHT / 01:16–01:29</div></div><p class="chapterIntro">Children play catch near a bench. Lia walks through the park as joggers pass in the opposite direction. The system's promise of safety changes how she chooses her route home.</p><div class="shots singleShot">
+<article class="shot" data-title="06A / Park establishing" data-caption="A group of children plays catch near the bench. Lia walks past behind them."><div class="shotVisual"><img src="../section-a-frame-03.jpg" alt="Neighborhood park at night"></div><div class="shotText"><b>06A / WIDE ESTABLISHING / PARK</b><h3>A different route home</h3><p>Children play catch while Lia walks past the bench.</p><span class="time">01:16–01:23 / 7 SEC</span></div></article>
+<article class="shot" data-title="06B / Park path" data-caption="Lia keeps walking screen-right. Two joggers pass her heading screen-left."><div class="shotVisual"><img src="../section-a-frame-04.jpg" alt="Lia and joggers on the park path"></div><div class="shotText"><b>06B / MEDIUM TRACKING / PARK PATH</b><h3>Comfort through connection</h3><p>Lia walks as two joggers pass in the opposite direction.</p><span class="time">01:23–01:29 / 6 SEC</span></div></article>
+</div><div class="quote"><span>LIA / VOICEOVER</span><blockquote>“I used to take the long way home because it stayed on the avenue. Now I cut through the park.”</blockquote></div></section>
+<section class="chapter" id="chapter-07"><div class="chapterHead"><div><div class="chapterNo mono">FRAME 07 / 12:15 AM</div><h2>The Quiet Doubt</h2></div><div class="chapterMeta mono">INT. LIA’S APARTMENT, NYC<br>AFTER MIDNIGHT / 01:29–01:45</div></div><p class="chapterIntro">Back at home, Lia sees a location archive notice. The log records her office entry and her walk through the park. She is grateful for the safety, but begins to question whether any part of her day was truly private.</p><div class="shots singleShot">
+<article class="shot" data-title="07A / Match to opening" data-caption="From the opening angle, Lia sits beside the window. Her phone lights up with a location archive notice."><div class="shotVisual"><img src="../section-a-frame-05.jpg" alt="Lia back in her apartment at night"></div><div class="shotText"><b>07A / WIDE / MATCH TO OPENING</b><h3>The archive notification</h3><p>Lia sits beside the window as her phone lights up.</p><span class="time">01:29–01:35 / 6 SEC</span></div></article>
+<article class="shot" data-title="07B / Phone and Lia" data-caption="The log records her office entry at 09:14:52 and the park at 11:45 PM. Lia sets her phone down and looks at her reflection."><div class="shotVisual"><img src="../section-a-frame-06.jpg" alt="Lia looks at her reflection"></div><div class="shotText"><b>07B / CLOSE-UP / PHONE AND LIA</b><h3>The cost of being found</h3><p>Her office and park locations are recorded in the archive.</p><span class="time">01:35–01:45 / 10 SEC</span></div></article>
+</div><div class="quote"><span>LIA / VOICEOVER</span><blockquote>“I’m glad I can walk home through the park. I wish the walk could just be mine.”</blockquote></div></section>
+</main>
+<footer class="endcard"><div class="mono">A DAY IN THE LIFE / WORLD 2030</div><h2>When everyone can be found in seconds,<br><em>what happens to our right to be unobserved?</em></h2><p>End of sequence / 01:45–01:50. Civic Link makes the trade-off visible through one ordinary day.</p><a class="scroll mono" href="#top">RETURN TO BEGINNING <i>↑</i></a></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Storyboard frame viewer"><figure><img id="modalImg" alt=""><figcaption><div><b id="modalTitle"></b><div class="mono" id="modalCaption"></div></div><button id="closeModal">CLOSE ×</button></figcaption></figure></div>
+<script>
+const buttons=[...document.querySelectorAll('.timelineBar button')];
+buttons.forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth'})));
+const chapters=[...document.querySelectorAll('.chapter')];
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));}}),{rootMargin:'-25% 0px -60% 0px'});
+chapters.forEach(c=>observer.observe(c));
+document.querySelectorAll('.shot').forEach(card=>card.addEventListener('click',()=>{const img=card.querySelector('img');document.getElementById('modalImg').src=img.src;document.getElementById('modalImg').alt=img.alt;document.getElementById('modalTitle').textContent=card.dataset.title;document.getElementById('modalCaption').textContent=card.dataset.caption;document.getElementById('modal').classList.add('open')}));
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('closeModal').addEventListener('click',closeModal);
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%'},{passive:true});
+</script>
+</body></html>
